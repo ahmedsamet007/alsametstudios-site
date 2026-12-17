@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alsamet Studio — binnenkort</title>
+<meta name="claude:search" content="Coming-soon page for Alsamet Studio, a design and fabrication studio opening in early January at H20 Campus in Purmerend. Shows the logo, a short note, a link to the H20 neighbours page and contact options. Navy and bronze, centred, minimal holding page.">
+<meta name="description" content="Alsamet Studio opent begin januari in unit 1.J, H20 Campus, Purmerend.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1A1640;--navy:#29235C;--bronze:#C4A273;--plaster:#F4F1EC;--muted:#B9B5CC}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--night);color:var(--plaster);font:400 1rem/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template-rows:1fr auto;min-height:100svh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{display:grid;place-content:center;justify-items:center;text-align:center;padding:3rem 1.5rem;gap:2rem}
+.logo{width:min(260px,62vw);height:auto}
+.logo .a{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.4s ease-out .2s forwards,fillA .5s ease 1.3s forwards;fill:transparent;stroke:#fff;stroke-width:3}
+.logo .s{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.4s ease-out .5s forwards,fillS .5s ease 1.6s forwards;fill:transparent;stroke:var(--bronze);stroke-width:3}
+.logo .w{opacity:0;animation:fade .7s ease 1.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillA{to{fill:#fff;stroke-width:0}}
+@keyframes fillS{to{fill:var(--bronze);stroke-width:0}}
+@keyframes fade{to{opacity:1}}
+h1{font-weight:600;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;letter-spacing:-.01em;max-width:20ch}
+p{color:var(--muted);max-width:34ch}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:.95rem;padding:.85rem 1.35rem;border:1px solid var(--bronze);background:var(--bronze);color:var(--night)}
+.btn:hover{background:var(--plaster);border-color:var(--plaster)}
+.btn.ghost{background:transparent;color:var(--plaster);border-color:rgba(244,241,236,.4)}
+.btn.ghost:hover{background:var(--plaster);color:var(--night)}
+footer{padding:1.5rem;text-align:center;font-size:.8rem;color:var(--muted);border-top:1px solid rgba(244,241,236,.12)}
+.lang{position:fixed;top:1rem;right:1rem;display:flex;border:1px solid rgba(244,241,236,.28)}
+.lang button{all:unset;cursor:pointer;font-size:.75rem;font-weight:600;padding:.35rem .55rem;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--plaster);color:var(--night)}
+.lang button:focus-visible{outline:2px solid var(--bronze)}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Taal / Language">
+  <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<main>
+  <svg class="logo" viewBox="140 180 450 480" role="img" aria-label="Alsamet Studio">
+    <path class="a" d="M168 442L325.71 199L394.5 199L464.8 286L409 286L360.89 226.46L221 442Z"/>
+    <path class="s" d="M333.86 302L499.82 302L558 374L505 374L475.91 338L367.5 338L451.53 442L428.16 478L272.09 478L243 442L394.53 442L310.5 338Z"/>
+    <g class="w" fill="#F4F1EC" font-family="Montserrat,sans-serif" text-anchor="middle">
+      <text x="363" y="575" font-size="66" font-weight="500" letter-spacing="17">ALSAMET</text>
+      <text x="363" y="630" font-size="24" font-weight="500" letter-spacing="30" fill="#B9B5CC">STUDIO</text>
+    </g>
+  </svg>
+  <h1 data-en="Our new studio opens in early January">Onze nieuwe studio opent begin januari</h1>
+  <p data-en="Design and custom fabrication: awards, corporate gifts, team wear, signs and interiors. Unit 1.J, H20 Campus, Purmerend.">Ontwerp en maatwerk: awards, relatiegeschenken, teamkleding, borden en interieurs. Unit 1.J, H20 Campus, Purmerend.</p>
+  <div class="row">
+    <a class="btn" href="/h20/" data-en="Work at H20? See your offer">Werk je op H20? Bekijk je voordeel</a>
+    <a class="btn ghost" id="wa" href="https://wa.me/31681977222">WhatsApp</a>
+  </div>
+</main>
+<footer>
+  <a href="mailto:info@alsametstudios.com">info@alsametstudios.com</a> · +31 6 8197 7222 · KVK 91637740
+</footer>
+<script>
+const tr=[...document.querySelectorAll('[data-en]')];tr.forEach(e=>e.dataset.nl=e.textContent);
+function setLang(l){document.documentElement.lang=l;tr.forEach(e=>e.textContent=e.dataset[l]);
+document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+document.title=l==='nl'?'Alsamet Studio — binnenkort':'Alsamet Studio — coming soon';
+try{localStorage.setItem('alsamet-lang',l)}catch(e){}}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let s=null;try{s=localStorage.getItem('alsamet-lang')}catch(e){}
+setLang(s==='en'||(!s&&!/^nl/i.test(navigator.language||'nl'))?'en':'nl');
+</script>
+</body>
+</html>
