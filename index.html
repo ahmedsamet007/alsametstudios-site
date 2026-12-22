@@ -1,77 +1,85 @@
-<!DOCTYPE html>
-<html lang="nl">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alsamet Studio — binnenkort</title>
-<meta name="claude:search" content="Coming-soon page for Alsamet Studio, a design and fabrication studio opening in early January at H20 Campus in Purmerend. Shows the logo, a short note, a link to the H20 neighbours page and contact options. Navy and bronze, centred, minimal holding page.">
-<meta name="description" content="Alsamet Studio opent begin januari in unit 1.J, H20 Campus, Purmerend.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--night:#1A1640;--navy:#29235C;--bronze:#C4A273;--plaster:#F4F1EC;--muted:#B9B5CC}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{background:var(--night);color:var(--plaster);font:400 1rem/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template-rows:1fr auto;min-height:100svh}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-main{display:grid;place-content:center;justify-items:center;text-align:center;padding:3rem 1.5rem;gap:2rem}
-.logo{width:min(260px,62vw);height:auto}
-.logo .a{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.4s ease-out .2s forwards,fillA .5s ease 1.3s forwards;fill:transparent;stroke:#fff;stroke-width:3}
-.logo .s{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.4s ease-out .5s forwards,fillS .5s ease 1.6s forwards;fill:transparent;stroke:var(--bronze);stroke-width:3}
-.logo .w{opacity:0;animation:fade .7s ease 1.8s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fillA{to{fill:#fff;stroke-width:0}}
-@keyframes fillS{to{fill:var(--bronze);stroke-width:0}}
-@keyframes fade{to{opacity:1}}
-h1{font-weight:600;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;letter-spacing:-.01em;max-width:20ch}
-p{color:var(--muted);max-width:34ch}
-.row{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:.95rem;padding:.85rem 1.35rem;border:1px solid var(--bronze);background:var(--bronze);color:var(--night)}
-.btn:hover{background:var(--plaster);border-color:var(--plaster)}
-.btn.ghost{background:transparent;color:var(--plaster);border-color:rgba(244,241,236,.4)}
-.btn.ghost:hover{background:var(--plaster);color:var(--night)}
-footer{padding:1.5rem;text-align:center;font-size:.8rem;color:var(--muted);border-top:1px solid rgba(244,241,236,.12)}
-.lang{position:fixed;top:1rem;right:1rem;display:flex;border:1px solid rgba(244,241,236,.28)}
-.lang button{all:unset;cursor:pointer;font-size:.75rem;font-weight:600;padding:.35rem .55rem;color:var(--muted)}
-.lang button[aria-pressed="true"]{background:var(--plaster);color:var(--night)}
-.lang button:focus-visible{outline:2px solid var(--bronze)}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alsamet Studio | Interior design and workshop in Purmerend</title>
+<meta name="description" content="We design restaurants, shops, offices and homes, and make what goes in them. Interior design, brand identity, signs, wall art and custom pieces from one studio in Purmerend.">
+<link rel="canonical" href="https://alsametstudios.com/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alsamet Studio">
+<meta property="og:title" content="Alsamet Studio | Interior design and workshop in Purmerend"><meta property="og:description" content="We design restaurants, shops, offices and homes, and make what goes in them. Interior design, brand identity, signs, wall art and custom pieces from one studio in Purmerend.">
+<meta property="og:url" content="https://alsametstudios.com/"><meta property="og:image" content="https://alsametstudios.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script defer src="/assets/site.js?v=1"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Alsamet Studio", "url": "https://alsametstudios.com", "logo": "https://alsametstudios.com/assets/logo/alsamet.svg", "image": "https://alsametstudios.com/assets/img/og.jpg", "email": "info@alsametstudios.com", "telephone": "+31681977222", "founder": {"@type": "Person", "name": "Ahmed Alsamet"}, "address": {"@type": "PostalAddress", "streetAddress": "Spinnekop 2, unit 1.J", "postalCode": "1444 GN", "addressLocality": "Purmerend", "addressCountry": "NL"}, "description": "Interior design studio and workshop for restaurants, shops, offices and homes."}</script>
 </head>
 <body>
-<div class="lang" role="group" aria-label="Taal / Language">
-  <button type="button" data-lang="nl" aria-pressed="true">NL</button>
-  <button type="button" data-lang="en" aria-pressed="false">EN</button>
-</div>
-<main>
-  <svg class="logo" viewBox="140 180 450 480" role="img" aria-label="Alsamet Studio">
-    <path class="a" d="M168 442L325.71 199L394.5 199L464.8 286L409 286L360.89 226.46L221 442Z"/>
-    <path class="s" d="M333.86 302L499.82 302L558 374L505 374L475.91 338L367.5 338L451.53 442L428.16 478L272.09 478L243 442L394.53 442L310.5 338Z"/>
-    <g class="w" fill="#F4F1EC" font-family="Montserrat,sans-serif" text-anchor="middle">
-      <text x="363" y="575" font-size="66" font-weight="500" letter-spacing="17">ALSAMET</text>
-      <text x="363" y="630" font-size="24" font-weight="500" letter-spacing="30" fill="#B9B5CC">STUDIO</text>
-    </g>
-  </svg>
-  <h1 data-en="Our new studio opens in early January">Onze nieuwe studio opent begin januari</h1>
-  <p data-en="Design and custom fabrication: awards, corporate gifts, team wear, signs and interiors. Unit 1.J, H20 Campus, Purmerend.">Ontwerp en maatwerk: awards, relatiegeschenken, teamkleding, borden en interieurs. Unit 1.J, H20 Campus, Purmerend.</p>
-  <div class="row">
-    <a class="btn" href="/h20/" data-en="Work at H20? See your offer">Werk je op H20? Bekijk je voordeel</a>
-    <a class="btn ghost" id="wa" href="https://wa.me/31681977222">WhatsApp</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/"><img src="/assets/logo/alsamet.svg" width="206" height="51" alt="Alsamet Studio, home"></a>
+  <nav aria-label="Main"><a href="/projects/">Projects</a><a href="/identity/">Identity</a><a href="/workshop/">Workshop</a><a href="/360/">360°</a><a href="/studio/">Studio</a>
+    <div class="brands"><a class="t" href="/tiala/"><img src="/assets/logo/tiala.svg" width="80" height="23" alt="Tiala"></a><a class="d" href="/dot/"><img src="/assets/logo/dot.svg" width="49" height="25" alt="Dot"></a><a class="y" href="/yamanat/"><img src="/assets/logo/yamanat-latin.svg" width="88" height="13" alt="Yamanat"></a></div>
+  </nav>
+  <a class="btn" href="https://wa.me/31681977222?text=Hi%20Alsamet%20Studio%21%20I%27d%20like%20to%20talk%20about%20a%20project."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.55 17.1a9.9 9.9 0 1 1 3.55 3.48L2 22z"/><path stroke="none" fill="currentColor" d="M8.2 6.7c.28-.03.72-.04.91.42l1.07 2.45c.13.34.06.55-.19.85l-.73.9c-.17.21-.11.43.03.66a9.2 9.2 0 0 0 3.83 3.18c.29.13.46.07.65-.15l1.11-1.36c.18-.21.39-.25.69-.12l2.53 1.21c.29.15.39.31.36.64-.19 1.83-1.69 2.93-3.54 2.65-2.27-.37-4.34-1.74-5.73-3.06C7.6 13.41 6.18 11.32 6.2 9.7c.02-1.48.86-2.87 2-3z"/></svg>WhatsApp</a>
+  <button class="menu-btn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+</header>
+<dialog class="menu" aria-label="Menu">
+  <div class="row"><img src="/assets/logo/alsamet-light.svg" width="150" height="37" alt=""><button class="menu-btn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="big"><a href="/projects/">Projects</a><a href="/identity/">Identity</a><a href="/workshop/">Workshop</a><a href="/360/">360°</a><a href="/studio/">Studio</a></div>
+  <div class="tiles"><a class="t" href="/tiala/"><img src="/assets/logo/tiala-light.svg" width="80" height="23" alt="Tiala"></a><a class="d" href="/dot/"><img src="/assets/logo/dot.svg" width="55" height="28" alt="Dot"></a><a class="y" href="/yamanat/"><img src="/assets/logo/yamanat-emblem-s.webp" width="62" height="62" alt="Yamanat"></a></div>
+  <a class="btn" href="https://wa.me/31681977222?text=Hi%20Alsamet%20Studio%21%20I%27d%20like%20to%20talk%20about%20a%20project."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.55 17.1a9.9 9.9 0 1 1 3.55 3.48L2 22z"/><path stroke="none" fill="currentColor" d="M8.2 6.7c.28-.03.72-.04.91.42l1.07 2.45c.13.34.06.55-.19.85l-.73.9c-.17.21-.11.43.03.66a9.2 9.2 0 0 0 3.83 3.18c.29.13.46.07.65-.15l1.11-1.36c.18-.21.39-.25.69-.12l2.53 1.21c.29.15.39.31.36.64-.19 1.83-1.69 2.93-3.54 2.65-2.27-.37-4.34-1.74-5.73-3.06C7.6 13.41 6.18 11.32 6.2 9.7c.02-1.48.86-2.87 2-3z"/></svg>Message us on WhatsApp</a>
+</dialog>
+<main id="main">
+<div class="hero">
+  <div class="say"><h1>We design the room, and make what goes in it.</h1>
+  <div><p class="lead">Alsamet Studio designs restaurants, shops, offices and homes. Our workshop and three brands make the pieces that finish them.</p>
+  <div class="acts"><a class="btn" href="/projects/">See the projects</a><a class="link" href="/studio/">About the studio</a></div></div></div>
+  <div class="room"><picture><source media="(max-width:760px)" srcset="/assets/img/room-m.webp"><img src="/assets/img/room.webp" width="1672" height="941" alt="Restaurant wall with timber ceiling, relief panels of Yemeni landmarks, coloured qamariya windows and woven cushions" fetchpriority="high"></picture>
+    <span class="lead-line" style="--x:12.5%;--y:15%;--mx:19%;--my:11%;--c:#29235C"></span><span class="lead-line" style="--x:38.8%;--y:51%;--mx:15%;--my:49%;--c:#E8502E;--d:.12s"></span><span class="lead-line" style="--x:61.4%;--y:94%;--mx:45%;--my:93%;--c:#6B1D2F;--d:.24s"></span><span class="lead-line" style="--x:87.2%;--y:16%;--mx:81.5%;--my:16%;--c:#D09C3B;--d:.36s"></span></div>
+  <div class="makers">
+    <a href="/projects/diwan-al-yemen/"><span class="lg"><img src="/assets/logo/alsamet.svg" width="122" height="30" alt="Alsamet Studio"></span><p><b>The room</b>Layout, ceiling, light and seating, drawn ready to build.</p></a>
+    <a href="/dot/"><span class="lg"><img src="/assets/logo/dot.svg" width="60" height="30" alt="Dot"></span><p><b>The wall</b>Relief panels, signs and art in timber, plaster and metal.</p></a>
+    <a href="/tiala/"><span class="lg"><img src="/assets/logo/tiala.svg" width="94" height="27" alt="Tiala"></span><p><b>The small things</b>Cushions, napkins and gifts with a name on them.</p></a>
+    <a href="/yamanat/"><span class="lg"><img src="/assets/logo/yamanat-latin.svg" width="108" height="16" alt="Yamanat"></span><p><b>The window</b>Coloured qamariya, cast the traditional Yemeni way.</p></a>
   </div>
+  <p class="cap">Design render of <a class="link" href="/projects/diwan-al-yemen/">Diwan Al-Yemen</a>, a restaurant proposal for Amsterdam.</p>
+</div>
+
+<section><div class="head"><h2>On the drawing board now</h2><p class="lead">Work in progress in the Netherlands and Malaysia. <a class="link" href="/projects/">See all projects</a></p></div>
+<div class="pair"><a class="pj w7" data-kind="food" href="/projects/qleven/"><div class="ph"><img src="/assets/img/qleven-3.webp" srcset="/assets/img/qleven-3-s.webp 900w, /assets/img/qleven-3.webp 1672w" sizes="(max-width:760px) 100vw, 58vw" width="1672" height="851" alt="Qleven, Café and brunch, Utrecht" loading="lazy" decoding="async"></div><h3>Qleven</h3><p>Café and brunch, Utrecht</p></a><a class="pj w5" data-kind="food" href="/projects/jamrah/"><div class="ph"><img src="/assets/img/jamrah-1.webp" srcset="/assets/img/jamrah-1-s.webp 900w, /assets/img/jamrah-1.webp 1800w" sizes="(max-width:760px) 100vw, 42vw" width="1800" height="1208" alt="Jamrah, Arabic restaurant, Kuala Lumpur" loading="lazy" decoding="async"></div><h3>Jamrah</h3><p>Arabic restaurant, Kuala Lumpur</p></a><a class="pj w5" data-kind="shop" href="/projects/nur-mart-market/"><div class="ph" style="--pos:100% 100%"><img src="/assets/img/nurmart-1.webp" srcset="/assets/img/nurmart-1-s.webp 900w, /assets/img/nurmart-1.webp 1376w" sizes="(max-width:760px) 100vw, 42vw" width="1376" height="768" alt="NUR Mart market, Market and grocery, Kuala Lumpur" loading="lazy" decoding="async"></div><h3>NUR Mart market</h3><p>Market and grocery, Kuala Lumpur</p></a><a class="pj w7" data-kind="office" href="/projects/nur-food-office/"><div class="ph" style="--pos:100% 100%"><img src="/assets/img/nurfood-2.webp" srcset="/assets/img/nurfood-2-s.webp 900w, /assets/img/nurfood-2.webp 1800w" sizes="(max-width:760px) 100vw, 58vw" width="1800" height="1012" alt="NUR Food, Office on two floors, Kuala Lumpur" loading="lazy" decoding="async"></div><h3>NUR Food</h3><p>Office on two floors, Kuala Lumpur</p></a></div></section>
+
+<section class="tint"><div class="head"><h2>Three brands of our own</h2><p class="lead">Everything the studio makes for sale has a home. The easiest way to choose is by where the piece will end up.</p></div>
+<div class="panels"><a class="panel" style="--bg:#F2EFE9;--fg:#141414" href="/dot/"><div class="in"><div class="lg"><img src="/assets/logo/dot-full.svg" height="78" style="height:78px;width:auto" alt="Dot"></div><h3>Hang it on the wall</h3><p>Wall art, relief panels, majlis seating and signs: the large pieces that finish a room.</p><span class="go">Go to Dot</span></div><img class="pic" src="/assets/img/dot-leaf.webp" srcset="/assets/img/dot-leaf.webp 753w" sizes="(max-width:760px) 100vw, 40vw" width="753" height="748" alt="Leaf relief on a wall in green and brass" loading="lazy" decoding="async"></a><a class="panel" style="--bg:#6B1D2F;--fg:#F6F0E6" href="/tiala/"><div class="in"><div class="lg"><img src="/assets/logo/tiala-light.svg" height="42" style="height:42px;width:auto" alt="Tiala"></div><h3>Hold it in your hand</h3><p>Gifts and small decor made for one person: engraved, embroidered, printed and cut.</p><span class="go">Go to Tiala</span></div><img class="pic" src="/assets/img/tiala-names.webp" srcset="/assets/img/tiala-names-s.webp 800w, /assets/img/tiala-names.webp 1122w" sizes="(max-width:760px) 100vw, 40vw" width="1122" height="728" alt="3D names in Arabic" loading="lazy" decoding="async"></a><a class="panel" style="--bg:#FCF7F0;--fg:#5B2A1C" href="/yamanat/"><div class="in"><div class="lg"><img src="/assets/logo/yamanat-emblem-s.webp" width="62" height="62" alt=""><img src="/assets/logo/yamanat-word.svg" height="50" style="height:50px;width:auto" alt="Yamanat"></div><h3>Carry Yemen home</h3><p>Limited editions drawn from the qamariya, the coloured windows of Yemeni houses.</p><span class="go">Go to Yamanat</span></div><img class="pic" src="/assets/img/yamanat-4.webp" srcset="/assets/img/yamanat-4-s.webp 900w, /assets/img/yamanat-4.webp 1448w" sizes="(max-width:760px) 100vw, 40vw" width="1448" height="1086" alt="Qamariya windows above a seating corner" loading="lazy" decoding="async"></a></div></section>
+
+<section><div class="head"><h2>Built and open</h2><p class="lead">Photographs of finished projects in Malaysia.</p></div>
+<div class="pair"><a class="pj w7" data-kind="food built" href="/projects/aldar-lounge/"><div class="ph"><img src="/assets/img/aldar-1.webp" srcset="/assets/img/aldar-1-s.webp 900w, /assets/img/aldar-1.webp 1800w" sizes="(max-width:760px) 100vw, 58vw" width="1800" height="1012" alt="Aldar Lounge, Restaurant and lounge, Malaysia" loading="lazy" decoding="async"></div><h3>Aldar Lounge</h3><p>Restaurant and lounge, Malaysia</p></a><a class="pj w5" data-kind="shop built" href="/projects/nur-mart-store/"><div class="ph"><img src="/assets/img/nurstore-1.webp" srcset="/assets/img/nurstore-1-s.webp 900w, /assets/img/nurstore-1.webp 1800w" sizes="(max-width:760px) 100vw, 42vw" width="1800" height="1200" alt="NUR Mart store, Nuts, chocolate and dates, Malaysia" loading="lazy" decoding="async"></div><h3>NUR Mart store</h3><p>Nuts, chocolate and dates, Malaysia</p></a></div></section>
+
+<section class="night"><div class="head"><h2>Opening a restaurant?</h2><p class="lead">Take one part or all six. When one studio does them together, the sign, the menu and the room look like one place.</p></div>
+<div class="six"><a href="/projects/"><img src="/assets/img/qleven-10.webp" srcset="/assets/img/qleven-10-s.webp 900w, /assets/img/qleven-10.webp 1672w" sizes="(max-width:760px) 50vw, 33vw" width="1672" height="851" alt="Interior" loading="lazy" decoding="async"><h3>Interior</h3><p>Layout, 3D and construction drawings. Shown: Qleven, Utrecht.</p></a><a href="/identity/"><img class="fit" src="/assets/img/id-yemen-palace.webp" srcset="/assets/img/id-yemen-palace.webp 1400w" sizes="(max-width:760px) 50vw, 33vw" width="1400" height="455" alt="Name and logo" loading="lazy" decoding="async"><h3>Name and logo</h3><p>An identity the room can grow from. Shown: Yemen Palace.</p></a><a href="/identity/"><img src="/assets/img/id-aldar-menu.webp" srcset="/assets/img/id-aldar-menu-s.webp 900w, /assets/img/id-aldar-menu.webp 1600w" sizes="(max-width:760px) 50vw, 33vw" width="1600" height="1009" alt="Menu" loading="lazy" decoding="async"><h3>Menu</h3><p>Designed and laid out, ready for print. Shown: Aldar Lounge.</p></a><a href="/dot/"><img src="/assets/img/dot-emblem.webp" srcset="/assets/img/dot-emblem-s.webp 900w, /assets/img/dot-emblem.webp 1672w" sizes="(max-width:760px) 50vw, 33vw" width="1672" height="851" alt="Signs and wall pieces" loading="lazy" decoding="async"><h3>Signs and wall pieces</h3><p>Drawn and made for one spot. Shown: the bar front of Qleven.</p></a><a href="https://yemenpalace.nl/"><img src="/assets/img/food-2.webp" srcset="/assets/img/food-2-s.webp 900w, /assets/img/food-2.webp 1600w" sizes="(max-width:760px) 50vw, 33vw" width="1600" height="900" alt="Website and QR menu" loading="lazy" decoding="async"><h3>Website and QR menu</h3><p>Your dishes on every phone at the table. See yemenpalace.nl.</p></a><a href="/identity/#photos"><img src="/assets/img/food-1.webp" srcset="/assets/img/food-1-s.webp 900w, /assets/img/food-1.webp 1600w" sizes="(max-width:760px) 50vw, 33vw" width="1600" height="1066" alt="Food photography" loading="lazy" decoding="async"><h3>Food photography</h3><p>Dishes shot for the menu, the site and the shopfront.</p></a></div></section>
+
+<section><div class="head"><h2>Made to order in our workshop</h2><p class="lead">Laser, UV print, embroidery, 3D print and casting under one roof, for one piece or a few hundred. <a class="link" href="/workshop/">See everything we make</a></p></div>
+<div class="chooser"><ul><li><button type="button" aria-pressed="true" data-src="/h20/assets/images/awards.webp" data-line="Engraved glass on a walnut base, or acrylic printed in your team colours." data-alt="Engraved awards on walnut bases with brass coins">Awards</button></li><li><button type="button" aria-pressed="false" data-src="/h20/assets/images/mirror.webp" data-line="Mirrored acrylic with your logo, a table number and a QR code for the menu." data-alt="Mirrored acrylic table sign with number and QR code">Event signs</button></li><li><button type="button" aria-pressed="false" data-src="/h20/assets/images/embroidery.webp" data-line="Polos, caps and uniforms with your logo stitched on and a name on every sleeve." data-alt="Navy polo and cap with an embroidered logo">Embroidered teamwear</button></li><li><button type="button" aria-pressed="false" data-src="/h20/assets/images/uv.webp" data-line="Pens, tumblers, coasters and power banks printed in one matching set." data-alt="Tumblers, pens and coasters with one logo">Corporate gifts</button></li><li><button type="button" aria-pressed="false" data-src="/h20/assets/images/stickers.webp" data-line="Product labels, sticker packs and window vinyl, printed and cut in any shape." data-alt="Sheet of logo stickers and custom shapes">Stickers and labels</button></li><li><button type="button" aria-pressed="false" data-src="/h20/assets/images/printing.webp" data-line="Scale models of a building, or the first working version of your product." data-alt="3D printed building model and technical parts">3D prints and models</button></li><li><button type="button" aria-pressed="false" data-src="/h20/assets/images/casting.webp" data-line="Silicone moulds that give every chocolate or ice cube the shape of your logo." data-alt="Silicone mould next to a box of logo chocolates">Chocolate and ice moulds</button></li><li><button type="button" aria-pressed="false" data-src="/h20/assets/images/binding.webp" data-line="Notebooks, calendars and brochures, bound and boxed together." data-alt="Gift box with notebook, calendar and pen">Printed sets</button></li></ul>
+<figure><img src="/h20/assets/images/awards.webp" width="1402" height="1122" loading="lazy" alt="Engraved awards on walnut bases with brass coins"><figcaption>Engraved glass on a walnut base, or acrylic printed in your team colours.</figcaption></figure></div></section>
+
+<section><div class="head"><h2>Stand in the room before it exists</h2><p class="lead">A 360° view lets you look around the design in your browser, before anything is built.</p></div>
+<div class="pano" tabindex="0" role="img" aria-label="360 degree view: Guest living room" data-src="/assets/img/pano-apartment-living.jpg" data-yaw="0.0" data-chips="rooms"><img src="/assets/img/pano-apartment-living-s.jpg" alt="" loading="lazy"><span class="hint">Drag to look around</span><button class="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="rooms" id="rooms" role="group" aria-label="Choose a room"><button type="button" class="chip" aria-pressed="true" data-src="/assets/img/pano-apartment-living.jpg" data-yaw="0.0">Guest living room</button><button type="button" class="chip" aria-pressed="false" data-src="/assets/img/pano-majlis-villa.jpg" data-yaw="0.4">Villa majlis</button><button type="button" class="chip" aria-pressed="false" data-src="/assets/img/pano-suite-bungalow.jpg" data-yaw="-0.3">Master suite</button><button type="button" class="chip" aria-pressed="false" data-src="/assets/img/pano-apartment-family.jpg" data-yaw="0.3">Family living room</button></div></section>
 </main>
+<section class="contact" id="contact"><div class="g">
+  <div><h2>What are you planning?</h2><a class="btn" href="https://wa.me/31681977222?text=Hi%20Alsamet%20Studio%21%20I%27d%20like%20to%20talk%20about%20a%20project."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.55 17.1a9.9 9.9 0 1 1 3.55 3.48L2 22z"/><path stroke="none" fill="currentColor" d="M8.2 6.7c.28-.03.72-.04.91.42l1.07 2.45c.13.34.06.55-.19.85l-.73.9c-.17.21-.11.43.03.66a9.2 9.2 0 0 0 3.83 3.18c.29.13.46.07.65-.15l1.11-1.36c.18-.21.39-.25.69-.12l2.53 1.21c.29.15.39.31.36.64-.19 1.83-1.69 2.93-3.54 2.65-2.27-.37-4.34-1.74-5.73-3.06C7.6 13.41 6.18 11.32 6.2 9.7c.02-1.48.86-2.87 2-3z"/></svg>Message us on WhatsApp</a></div>
+  <dl><div><dt>Email</dt><dd><a href="mailto:info@alsametstudios.com">info@alsametstudios.com</a></dd></div>
+  <div><dt>Phone</dt><dd><a href="tel:+31681977222">+31 6 8197 7222</a></dd></div>
+  <div><dt>Studio, opening early January</dt><dd>H20 Campus, unit 1.J<br>Spinnekop 2, 1444 GN Purmerend</dd></div></dl>
+</div></section>
 <footer>
-  <a href="mailto:info@alsametstudios.com">info@alsametstudios.com</a> · +31 6 8197 7222 · KVK 91637740
+  <div class="cols"><a href="/"><img src="/assets/logo/alsamet-light.svg" width="200" height="50" alt="Alsamet Studio, home"></a>
+  <ul><li><a href="/projects/">Projects</a></li><li><a href="/identity/">Identity</a></li><li><a href="/workshop/">Workshop</a></li><li><a href="/360/">360°</a></li><li><a href="/studio/">Studio</a></li></ul>
+  <ul><li><a href="/tiala/">Tiala</a></li><li><a href="/dot/">Dot</a></li><li><a href="/yamanat/">Yamanat</a></li></ul>
+  <ul><li><a href="https://alsamet-portal.web.app/">Client portal</a></li><li><a href="/h20/">For our H20 neighbours</a></li><li><a href="https://www.instagram.com/tiala.creative.works/">Tiala on Instagram</a></li></ul></div>
+  <div class="fine"><span>Alsamet Studio, Purmerend, the Netherlands</span><span>KVK 91637740</span><span>Interior images are design renders unless marked as built.</span></div>
 </footer>
-<script>
-const tr=[...document.querySelectorAll('[data-en]')];tr.forEach(e=>e.dataset.nl=e.textContent);
-function setLang(l){document.documentElement.lang=l;tr.forEach(e=>e.textContent=e.dataset[l]);
-document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-document.title=l==='nl'?'Alsamet Studio — binnenkort':'Alsamet Studio — coming soon';
-try{localStorage.setItem('alsamet-lang',l)}catch(e){}}
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-let s=null;try{s=localStorage.getItem('alsamet-lang')}catch(e){}
-setLang(s==='en'||(!s&&!/^nl/i.test(navigator.language||'nl'))?'en':'nl');
-</script>
+
 </body>
 </html>

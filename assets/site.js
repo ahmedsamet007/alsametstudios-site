@@ -1,0 +1,133 @@
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const top = $('.top');
+  const mark = () => top.classList.toggle('on', scrollY > 8);
+  addEventListener('scroll', mark, { passive: true }); mark();
+
+  const menu = $('.menu');
+  $('.top .menu-btn').onclick = () => menu.showModal();
+  $('.menu .menu-btn').onclick = () => menu.close();
+  $$('.menu a').forEach(a => a.addEventListener('click', () => menu.close()));
+
+  // Hero: point at a maker, its marker in the room grows.
+  $$('.makers a').forEach((a, i) => {
+    const pin = $$('.room .lead-line')[i];
+    const set = on => () => pin.classList.toggle('hot', on);
+    a.addEventListener('pointerenter', set(true)); a.addEventListener('pointerleave', set(false));
+    a.addEventListener('focus', set(true)); a.addEventListener('blur', set(false));
+  });
+
+  // Workshop chooser
+  const ch = $('.chooser');
+  if (ch) {
+    const img = $('figure img', ch), cap = $('figcaption', ch), btns = $$('button', ch);
+    const pick = b => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      img.src = b.dataset.src; img.alt = b.dataset.alt; cap.textContent = b.dataset.line;
+    };
+    btns.forEach(b => {
+      b.addEventListener('click', () => pick(b));
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(b); });
+    });
+  }
+
+  // Project filter
+  const filters = $$('.filters .chip');
+  filters.forEach(b => b.onclick = () => {
+    filters.forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('.list .pair').classList.toggle('even', b.dataset.f !== 'all');
+    $$('[data-kind]').forEach(p => p.hidden = b.dataset.f !== 'all' && !p.dataset.kind.split(' ').includes(b.dataset.f));
+  });
+
+  // Lightbox
+  const shots = $$('.shot[data-full]'), lb = $('.lb');
+  if (shots.length && lb) {
+    const im = $('.stage img', lb), t = $('.bar p', lb); let at = 0;
+    const show = i => {
+      at = (i + shots.length) % shots.length; const s = shots[at];
+      im.src = s.dataset.full; im.alt = s.dataset.cap; t.textContent = s.dataset.cap;
+      new Image().src = shots[(at + 1) % shots.length].dataset.full;
+    };
+    shots.forEach((s, i) => s.addEventListener('click', () => { show(i); lb.showModal(); }));
+    const [prev, next, close] = $$('.bar button', lb);
+    prev.onclick = () => show(at - 1); next.onclick = () => show(at + 1); close.onclick = () => lb.close();
+    lb.addEventListener('click', e => { if (e.target.classList.contains('stage')) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+    let x0 = 0;
+    lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+    lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); }, { passive: true });
+  }
+
+  // 360 viewer: one full-screen quad, the panorama is looked up per pixel. No libraries.
+  const VS = '#version 300 es\nin vec2 p;out vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+  const FS = '#version 300 es\nprecision highp float;in vec2 v;out vec4 o;uniform sampler2D t;uniform float yaw,pit,fov,asp;const float PI=3.14159265;' +
+    'void main(){float f=tan(fov*.5);vec3 d=normalize(vec3(v.x*f*asp,v.y*f,-1.));float c=cos(pit),s=sin(pit);d=vec3(d.x,d.y*c-d.z*s,d.y*s+d.z*c);' +
+    'float lon=atan(d.x,-d.z)+yaw,lat=asin(clamp(d.y,-1.,1.));o=textureLod(t,vec2(lon/(2.*PI)+.5,.5-lat/PI),0.);}';
+  class Pano {
+    constructor(el) {
+      this.el = el; this.yaw = +el.dataset.yaw || 0; this.pit = 0; this.vy = 0; this.used = false; this.need = true;
+      const cv = this.cv = document.createElement('canvas');
+      const gl = this.gl = cv.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
+      if (!gl) { $('.hint', el).textContent = 'Your browser shows this view as a flat picture'; return; }
+      el.insertBefore(cv, el.children[1]);
+      const pr = gl.createProgram();
+      for (const [k, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(k); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); }
+      gl.linkProgram(pr); gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      this.u = Object.fromEntries(['yaw', 'pit', 'fov', 'asp'].map(n => [n, gl.getUniformLocation(pr, n)]));
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, w] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, w);
+      this.load(el.dataset.src);
+      let lx = 0, ly = 0, down = false;
+      el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; down = true; this.touch(); lx = e.clientX; ly = e.clientY; this.vy = 0; if (e.pointerType === 'mouse') el.setPointerCapture(e.pointerId); });
+      el.addEventListener('pointermove', e => {
+        if (!down) return; const k = this.fov() / el.clientHeight;
+        const dx = (e.clientX - lx) * k; lx = e.clientX; this.yaw -= dx; this.vy = -dx;
+        this.pit = Math.max(-1.1, Math.min(1.1, this.pit + (e.clientY - ly) * k)); ly = e.clientY; this.need = true;
+      });
+      const up = () => { down = false; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+      el.addEventListener('keydown', e => { const m = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (!m) return; e.preventDefault(); this.touch(); this.yaw += m[0]; this.pit = Math.max(-1.1, Math.min(1.1, this.pit + m[1])); this.need = true; });
+      this.down = () => down;
+      new ResizeObserver(() => { this.need = true; }).observe(el);
+      new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && !this.run) { this.run = true; requestAnimationFrame(() => this.tick()); } }).observe(el);
+    }
+    touch() { this.used = true; this.el.classList.add('used'); }
+    fov() { return this.el.clientHeight > this.el.clientWidth ? 1.45 : 1.15; }
+    load(src) {
+      if (!this.gl) return;
+      const max = this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE), small = innerWidth < 800 || max < 4096;
+      const im = new Image(); this.want = src;
+      im.onload = () => { if (this.want !== src) return; const gl = this.gl; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); this.ready = this.need = true; this.el.classList.add('live'); };
+      im.src = small ? src.replace('.jpg', '-s.jpg') : src;
+    }
+    tick() {
+      if (!this.vis) { this.run = false; return; }
+      if (!this.used && !calm && this.ready) { this.yaw += .0011; this.need = true; }
+      else if (!this.down() && Math.abs(this.vy) > .0004) { this.yaw += this.vy; this.vy *= .94; this.need = true; }
+      if (this.need && this.ready) {
+        this.need = false; const gl = this.gl, d = Math.min(devicePixelRatio || 1, 1.75), w = Math.round(this.el.clientWidth * d), h = Math.round(this.el.clientHeight * d);
+        if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } gl.viewport(0, 0, w, h);
+        gl.uniform1f(this.u.yaw, this.yaw); gl.uniform1f(this.u.pit, this.pit); gl.uniform1f(this.u.fov, this.fov()); gl.uniform1f(this.u.asp, w / h);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      requestAnimationFrame(() => this.tick());
+    }
+  }
+  $$('.pano').forEach(el => {
+    let p; const start = () => { p = p || new Pano(el); };
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); start(); } }, { rootMargin: '400px' }).observe(el);
+    const full = $('.full', el);
+    if (!document.fullscreenEnabled) full.hidden = true;
+    full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen();
+    const chips = $$('.chip', document.getElementById(el.dataset.chips) || document.createElement('i'));
+    chips.forEach(c => c.onclick = () => {
+      chips.forEach(x => x.setAttribute('aria-pressed', x === c)); start();
+      el.setAttribute('aria-label', '360 degree view: ' + c.textContent); $('img', el).src = c.dataset.src.replace('.jpg', '-s.jpg');
+      p.yaw = +c.dataset.yaw || 0; p.pit = 0; p.vy = 0; p.load(c.dataset.src);
+    });
+  });
+})();

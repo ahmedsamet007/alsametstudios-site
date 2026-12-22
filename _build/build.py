@@ -1,0 +1,385 @@
+#!/usr/bin/env python3
+"""Builds alsametstudios.com. Run from the repo root:  python3 _build/build.py
+All words and picture choices live in this file. /h20/ and /h2o/ are separate and never touched."""
+import json, html, os, pathlib, urllib.parse
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+META = json.loads((ROOT/'_build/images.json').read_text())
+SITE = 'https://alsametstudios.com'
+V = '1'
+e = lambda s: html.escape(s, quote=True)
+def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
+HELLO = "Hi Alsamet Studio! I'd like to talk about "
+
+WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.55 17.1a9.9 9.9 0 1 1 3.55 3.48L2 22z"/><path stroke="none" fill="currentColor" d="M8.2 6.7c.28-.03.72-.04.91.42l1.07 2.45c.13.34.06.55-.19.85l-.73.9c-.17.21-.11.43.03.66a9.2 9.2 0 0 0 3.83 3.18c.29.13.46.07.65-.15l1.11-1.36c.18-.21.39-.25.69-.12l2.53 1.21c.29.15.39.31.36.64-.19 1.83-1.69 2.93-3.54 2.65-2.27-.37-4.34-1.74-5.73-3.06C7.6 13.41 6.18 11.32 6.2 9.7c.02-1.48.86-2.87 2-3z"/></svg>'
+
+def img(n, alt, sizes='100vw', eager=False, cls=''):
+    w, h = META[n]
+    small = min(900, w)
+    if n.startswith('tiala-') or n.startswith('q-'): small = min(800, w)
+    ss = f'/assets/img/{n}-s.webp {small}w, /assets/img/{n}.webp {w}w' if (ROOT/f'assets/img/{n}-s.webp').exists() and w > small else f'/assets/img/{n}.webp {w}w'
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ''
+    return f'<img{c} src="/assets/img/{n}.webp" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {load}>'
+
+NAV = [('/projects/', 'Projects'), ('/identity/', 'Identity'), ('/workshop/', 'Workshop'), ('/360/', '360°'), ('/studio/', 'Studio')]
+def header(path):
+    cur = lambda p: ' aria-current="page"' if path.startswith(p) else ''
+    links = ''.join(f'<a href="{p}"{cur(p)}>{t}</a>' for p, t in NAV)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="/"><img src="/assets/logo/alsamet.svg" width="206" height="51" alt="Alsamet Studio, home"></a>
+  <nav aria-label="Main">{links}
+    <div class="brands"><a class="t" href="/tiala/"{cur('/tiala/')}><img src="/assets/logo/tiala.svg" width="80" height="23" alt="Tiala"></a><a class="d" href="/dot/"{cur('/dot/')}><img src="/assets/logo/dot.svg" width="49" height="25" alt="Dot"></a><a class="y" href="/yamanat/"{cur('/yamanat/')}><img src="/assets/logo/yamanat-latin.svg" width="88" height="13" alt="Yamanat"></a></div>
+  </nav>
+  <a class="btn" href="{wa(HELLO + 'a project.')}">{WA}WhatsApp</a>
+  <button class="menu-btn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+</header>
+<dialog class="menu" aria-label="Menu">
+  <div class="row"><img src="/assets/logo/alsamet-light.svg" width="150" height="37" alt=""><button class="menu-btn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="big">{links}</div>
+  <div class="tiles"><a class="t" href="/tiala/"><img src="/assets/logo/tiala-light.svg" width="80" height="23" alt="Tiala"></a><a class="d" href="/dot/"><img src="/assets/logo/dot.svg" width="55" height="28" alt="Dot"></a><a class="y" href="/yamanat/"><img src="/assets/logo/yamanat-emblem-s.webp" width="62" height="62" alt="Yamanat"></a></div>
+  <a class="btn" href="{wa(HELLO + 'a project.')}">{WA}Message us on WhatsApp</a>
+</dialog>'''
+
+def footer(msg='a project.', line='What are you planning?', btn='Message us on WhatsApp'):
+    return f'''<section class="contact" id="contact"><div class="g">
+  <div><h2>{line}</h2><a class="btn" href="{wa(HELLO + msg)}">{WA}{btn}</a></div>
+  <dl><div><dt>Email</dt><dd><a href="mailto:info@alsametstudios.com">info@alsametstudios.com</a></dd></div>
+  <div><dt>Phone</dt><dd><a href="tel:+31681977222">+31 6 8197 7222</a></dd></div>
+  <div><dt>Studio, opening early January</dt><dd>H20 Campus, unit 1.J<br>Spinnekop 2, 1444 GN Purmerend</dd></div></dl>
+</div></section>
+<footer>
+  <div class="cols"><a href="/"><img src="/assets/logo/alsamet-light.svg" width="200" height="50" alt="Alsamet Studio, home"></a>
+  <ul>{''.join(f'<li><a href="{p}">{t}</a></li>' for p, t in NAV)}</ul>
+  <ul><li><a href="/tiala/">Tiala</a></li><li><a href="/dot/">Dot</a></li><li><a href="/yamanat/">Yamanat</a></li></ul>
+  <ul><li><a href="https://alsamet-portal.web.app/">Client portal</a></li><li><a href="/h20/">For our H20 neighbours</a></li><li><a href="https://www.instagram.com/tiala.creative.works/">Tiala on Instagram</a></li></ul></div>
+  <div class="fine"><span>Alsamet Studio, Purmerend, the Netherlands</span><span>KVK 91637740</span><span>Interior images are design renders unless marked as built.</span></div>
+</footer>'''
+
+LB = '''<dialog class="lb" aria-label="Photo viewer"><div class="bar"><p></p><div><button type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="stage"><img alt=""></div></dialog>'''
+
+PAGES = []
+def page(path, title, desc, body, foot=None, lb=False, style='', cls='', og='og.jpg', ld=''):
+    PAGES.append(path)
+    og_url = f'{SITE}/assets/img/{og}'
+    doc = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alsamet Studio">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{og_url}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v={V}">
+<script defer src="/assets/site.js?v={V}"></script>{ld}
+</head>
+<body{f' class="{cls}"' if cls else ''}{f' style="{style}"' if style else ''}>
+{header(path)}
+<main id="main">
+{body}
+</main>
+{foot or footer()}
+{LB if lb else ''}
+</body>
+</html>
+'''
+    d = ROOT/path.strip('/')
+    d.mkdir(parents=True, exist_ok=True)
+    (d/'index.html').write_text(doc)
+
+# ------------------------------------------------------------------ projects
+P = [
+ dict(id='qleven', name='Qleven', what='Café and brunch', place='Utrecht', year='2026', status='In design', kind='food',
+  scope=['Interior design', 'Brand identity', '3D renders', '360° tour'],
+  text=['A refurbishment that keeps what was already good: the timber beams, the steel columns and the floor.',
+        'Green, brass and walnut carry a contemporary Art Deco. Banquettes run along the windows, the kitchen stays open, and one wall sells what the café makes.'],
+  list=['Dining hall and window banquettes', 'Corner lounge', 'Coffee bar and pastry counter', 'Open kitchen', 'Product wall', 'Restrooms'],
+  cover='qleven-3', shots=[('qleven-3','Dining hall'),('qleven-1','Corner lounge'),('qleven-10','Coffee bar and pastry counter'),('qleven-9','The emblem set into the bar front'),('qleven-4','Window banquette'),('qleven-11','Product wall with mirror and leaf relief'),('qleven-7','Counter and open kitchen'),('qleven-2','Salon'),('qleven-6','Table detail'),('qleven-12','Restrooms with shared vanity')]),
+ dict(id='diwan-al-yemen', name='Diwan Al-Yemen', what='Yemeni restaurant', place='Amsterdam', year='2026', status='Proposal', kind='food',
+  scope=['Survey', 'Interior design', '3D renders', 'Drawing set'],
+  text=['A former bar becomes a Yemeni restaurant. Five majlis rooms line one wall, each under its own qamariya window and a relief of a Yemeni landmark.',
+        'Across the aisle, tables join for two, four or six. The juice bar and the cashier share one arched counter.'],
+  list=['Five floor-seating majlis rooms', 'Dining hall', 'Juice bar and cashier', 'Relief panels and qamariya windows', 'Kitchen and service windows', 'Restrooms'],
+  cover='diwan-3', shots=[('diwan-3','The qamariya wall'),('diwan-2','Dining hall and majlis rooms'),('diwan-7','Juice bar and cashier'),('diwan-5','Arched seating wall'),('diwan-4','Inside a majlis'),('diwan-1','View from the entrance'),('diwan-6','Table setting')]),
+ dict(id='jamrah', name='Jamrah', what='Arabic restaurant', place='Kuala Lumpur', year='2026', status='In design', kind='food',
+  scope=['Space planning', 'Interior design', '3D walkthrough', 'Drawing set'],
+  text=['A long, narrow unit, one part wide to three parts deep. The plan keeps the middle open and puts all seating against the walls, so the room never reads as a tunnel.',
+        'Mud-plaster tones, carved white gypsum, studded pine and woven Sadu fabric come from Najdi houses.'],
+  list=['Five floor-seating rooms', 'Banquette and table seating', 'Juice bar and outer kitchen', 'Main kitchen', 'Lighting, power, water, gas and air plans'],
+  cover='jamrah-1', video='jamrah-walk.mp4', shots=[('jamrah-1','Dining hall'),('jamrah-2','Floor-seating rooms along the aisle')]),
+ dict(id='nur-food-office', name='NUR Food', what='Office on two floors', place='Kuala Lumpur', year='2026', status='In design', kind='office',
+  scope=['Space planning', 'Interior design', '3D renders', 'Drawing set', 'Interactive 3D layout'],
+  text=['Offices for a food company that sells through live streams. Upstairs is one open floor: finance, data and media around a lounge, with solo seats along the wall and broadcast rooms behind.',
+        'Downstairs, a slatted timber reception leads to the meeting room and the desks. An interactive 3D layout lets the client move the furniture around himself.'],
+  list=['Open work floor', 'Lounge and solo seats', 'Live-broadcast rooms', 'Reception', 'Meeting room', 'Two ceiling options'],
+  cover='nurfood-2', pos='100% 100%', shots=[('nurfood-2','Lounge, second floor'),('nurfood-1','Arrival, second floor'),('nurfood-6','Solo seats'),('nurfood-5','Media desks and broadcast rooms'),('nurfood-3','View across the floor'),('nurfood-4','Finance desks'),('nurfood-7','Reception, ground floor'),('nurfood-9','Meeting room, ground floor'),('nurfood-10','Ground floor from above'),('nurfood-8','Staff area, ground floor')]),
+ dict(id='nur-mart-market', name='NUR Mart market', what='Market and grocery', place='Kuala Lumpur', year='2026', status='In progress', kind='shop',
+  scope=['Space planning', 'Shop design', 'Factory drawings', 'Full drawing set'],
+  text=['Two neighbouring units opened into one market. Nuts, spices, honey and coffee lead into bread, cheese, fresh food and grocery, with one route that passes all of it.',
+        'Our set covers the floor, ceiling, lighting, power, data, air and signs, plus factory drawings for the bread and pastry displays.'],
+  list=['Nuts, spices, honey and coffee', 'Bread and pastry displays', 'Cheese and meat counters', 'Grocery aisles and cashiers', 'Ceiling and lighting', 'Signs'],
+  cover='nurmart-1', pos='100% 100%', shots=[('nurmart-1','First concept for the spice hall'),('nurmart-2','First concept, entrance and roaster'),('nurmart-4','Perfume and beauty aisle, 3D model'),('nurmart-3','The whole market from above')]),
+ dict(id='aldar-lounge', name='Aldar Lounge', what='Restaurant and lounge', place='Malaysia', status='Built and open', kind='food', built=True,
+  scope=['Interior design', 'Logo', 'Menu'],
+  text=['Arabian arches with carved borders, stained-glass ceiling lights and timber majlis seating.', 'The logo and the menu were designed together with the room.'],
+  list=['Dining hall', 'Majlis seating', 'Ceiling lights', 'Logo and printed menu'],
+  cover='aldar-1', shots=[('aldar-1','Dining hall, as built'),('aldar-3','Majlis seating'),('aldar-5','View from the coffee counter'),('aldar-2','The arches at night'),('aldar-7','Window corner'),('id-aldar','Logo')]),
+ dict(id='nur-mart-store', name='NUR Mart store', what='Nuts, chocolate and dates', place='Malaysia', status='Built and open', kind='shop', built=True,
+  scope=['Shop design', 'Display units', 'Shopfront and signs'],
+  text=['A shop drawn from the front to the shelf: timber display walls, a curved counter and a shopfront you can read from across the mall.'],
+  list=['Shopfront', 'Display walls', 'Service counter', 'Illuminated signs'],
+  cover='nurstore-1', shots=[('nurstore-1','The store as built'),('nurstore-4','Shopfront, design render'),('nurstore-5','Display wall, design render'),('nurstore-2','Service counter, design render'),('nurstore-3','Counter and shelving, design render')]),
+ dict(id='kheir-hadramawt', name='Kheir Hadramawt', what='Hadrami restaurant', place='Malaysia', status='Designed, sign installed', kind='food',
+  scope=['Interior design', 'Counter and furniture', 'Signs', 'Menu'],
+  text=['Sage green seats, brass details and open screens that divide the floor and keep it bright.', 'We carried the same green through the sign on the street and the menu on the table.'],
+  list=['Dining room', 'Service counter', 'Street sign', 'Printed menu'],
+  cover='kheir-1', shots=[('kheir-1','Dining room, design render'),('id-kheir-menu','Menu cover'),('id-kheir-menu2','Menu, appetizers')]),
+ dict(id='bungalow', name='Bungalow', what='Private home', place='Malaysia', status='Design', kind='home',
+  scope=['Interior design', '3D renders', '360° view'],
+  text=['A master suite in deep green with copper curtains and a lounge of its own, and guest rooms in charcoal and oak.'],
+  list=['Master suite and lounge', 'Guest bedrooms', 'Bathroom'],
+  cover='bungalow-1', pano='suite-bungalow', shots=[('bungalow-1','Master bedroom'),('bungalow-2','Master suite lounge'),('bungalow-3','Guest bedroom with dressing area'),('bungalow-4','Guest bedroom')]),
+ dict(id='villa', name='Villa', what='Family home', place='Saudi Arabia', status='Design', kind='home',
+  scope=['Interior design', '3D renders', '360° view'],
+  text=['A majlis in navy velvet for guests, and a quiet bedroom behind a ribbed oak wall for the family.'],
+  list=['Majlis', 'Master bedroom'],
+  cover='villa-1', pano='majlis-villa', shots=[('villa-1','Majlis'),('villa-2','Master bedroom')]),
+ dict(id='family-apartment', name='Family apartment', what='Private home', place='Classic style', status='Design', kind='home',
+  scope=['Interior design', '3D renders', '360° view'],
+  text=['White panelled walls and carved seating for guests, a raspberry sofa for the family, and a slatted screen that gives the study its own corner without closing it off.'],
+  list=['Guest living room', 'Family living room', 'Study corner'],
+  cover='apartment-2', pano='apartment-living', shots=[('apartment-2','Guest living room'),('apartment-1','Guest living room and study screen'),('apartment-3','Family living room')]),
+]
+BY = {p['id']: p for p in P}
+def where(p): return f"{p['what']}, {p['place']}" if p['id'] != 'family-apartment' else 'Private home in classic style'
+
+PANOS = {
+ 'apartment-living': ('Guest living room', 0.0), 'majlis-villa': ('Villa majlis', 0.4), 'suite-bungalow': ('Master suite', -.3),
+ 'apartment-family': ('Family living room', 0.3), 'bedroom': ('Bedroom', 0.0), 'kuala-lumpur': ('Above Kuala Lumpur', 0.0)}
+def pano(first, others=(), cid='rooms'):
+    t, y = PANOS[first]
+    chips = ''
+    if others:
+        chips = f'<div class="rooms" id="{cid}" role="group" aria-label="Choose a room">' + ''.join(f'<button type="button" class="chip" aria-pressed="{str(k==first).lower()}" data-src="/assets/img/pano-{k}.jpg" data-yaw="{PANOS[k][1]}">{PANOS[k][0]}</button>' for k in others) + '</div>'
+    return f'''<div class="pano" tabindex="0" role="img" aria-label="360 degree view: {t}" data-src="/assets/img/pano-{first}.jpg" data-yaw="{y}" data-chips="{cid if others else ''}"><img src="/assets/img/pano-{first}-s.jpg" alt="" loading="lazy"><span class="hint">Drag to look around</span><button class="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>{chips}'''
+
+def shot(n, cap, eager=False, sizes='100vw', style=''):
+    return f'<button type="button" class="shot{" logo" if n == "id-yemen-palace" else ""}"{style} data-full="/assets/img/{n}.webp" data-cap="{e(cap)}" aria-label="Open photo: {e(cap)}">{img(n, cap, sizes, eager)}</button>'
+
+def rows(shots):
+    out, i = [], 0
+    ar = lambda s: META[s[0]][0]/META[s[0]][1]
+    rest = shots[:]
+    single = True
+    while rest:
+        if len(rest) == 1 or (single and ar(rest[0]) > 1.6 and len(rest) % 2 == 1): take = 1
+        else: take = 2
+        if take == 2 and len(rest) == 3 and all(ar(r) < 1.3 for r in rest): take = 3
+        g, rest = rest[:take], rest[take:]; single = False
+        duo = ' duo' if take > 1 and all(ar(s) < 1 for s in g) else ''
+        out.append(f'<div class="rw{duo}">' + ''.join(shot(s[0], s[1], False, f'(max-width:760px) 100vw, {round(100*ar(s)/sum(map(ar,g)))}vw', f' style="--ar:{ar(s):.3f}"') for s in g) + '</div>')
+    return '<div class="rows">' + ''.join(out) + '</div>'
+
+for i, p in enumerate(P):
+    nx = P[(i+1) % len(P)]
+    f = [('Type', p['what']), ('Place', p['place'])] if p['id'] != 'family-apartment' else [('Type', p['what']), ('Style', 'Classic')]
+    if p.get('year'): f.append(('Year', p['year']))
+    f += [('Status', p['status']), ('Our work', ', '.join(p['scope']))]
+    facts = '<dl class="facts">' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in f) + '</dl>'
+    vid = ''
+    if p.get('video'): vid = f'<div class="rows" style="padding-top:var(--gap)"><div class="shot" style="cursor:default"><video src="/assets/img/{p["video"]}" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Walkthrough of the 3D model"></video></div></div>'
+    pn = f'<section><div class="head"><h2>Look around</h2></div>{pano(p["pano"])}</section>' if p.get('pano') else ''
+    body = f'''<div class="page sheet"><h1>{p['name']}</h1>{facts}</div>
+<div class="cover">{shot(p['shots'][0][0], p['shots'][0][1], True)}</div>
+<div class="about"><div class="txt">{''.join(f'<p>{t}</p>' for t in p['text'])}</div><ul>{''.join(f'<li>{t}</li>' for t in p['list'])}</ul></div>
+{rows(p['shots'][1:])}{vid}{pn}
+<div class="nextp"><a class="n" href="/projects/{nx['id']}/"><span class="lab">Next project</span>{nx['name']}</a><a class="link" href="/projects/">All projects</a></div>'''
+    page(f'/projects/{p["id"]}/', f'{p["name"]}, {where(p).lower() if p["id"]=="family-apartment" else where(p)} | Alsamet Studio', p['text'][0], body, footer(f'a project like {p["name"]}.', 'Planning something like this?'), lb=True, og=f'{p["cover"]}.webp')
+
+def pj(p, w, sizes='50vw'):
+    return f'<a class="pj {w}" data-kind="{p["kind"]}{" built" if p.get("built") else ""}" href="/projects/{p["id"]}/"><div class="ph"{' style="--pos:' + p["pos"] + '"' if p.get("pos") else ""}>{img(p["cover"], p["name"] + ", " + where(p), f"(max-width:760px) 100vw, {sizes}")}</div><h3>{p["name"]}</h3><p>{where(p)}</p></a>'
+
+KINDS = [('all','All'),('food','Restaurants and cafés'),('shop','Shops'),('office','Offices'),('home','Homes'),('built','Built')]
+W = ['w7','w5','w5','w7','w7','w5','w5','w7','w4','w4','w4']
+page('/projects/', 'Projects | Alsamet Studio', 'Restaurants, cafés, shops, offices and homes designed by Alsamet Studio in the Netherlands, Malaysia and Saudi Arabia.',
+ f'''<div class="page"><h1>Projects</h1><p class="lead">Restaurants, shops, offices and homes in the Netherlands, Malaysia and Saudi Arabia. The newest work comes first.</p>
+<div class="filters" role="group" aria-label="Filter projects">{''.join(f'<button type="button" class="chip" aria-pressed="{str(k=="all").lower()}" data-f="{k}">{t}</button>' for k,t in KINDS)}</div></div>
+<section class="list"><div class="pair">{''.join(pj(p, W[i], '58vw' if W[i] in ('w7','w8') else '42vw') for i,p in enumerate(P))}</div></section>''')
+
+# ------------------------------------------------------------------ home
+H20 = '/h20/assets/images/'
+WS = [('awards','Awards','Engraved glass on a walnut base, or acrylic printed in your team colours.','Engraved awards on walnut bases with brass coins'),
+ ('mirror','Event signs','Mirrored acrylic with your logo, a table number and a QR code for the menu.','Mirrored acrylic table sign with number and QR code'),
+ ('embroidery','Embroidered teamwear','Polos, caps and uniforms with your logo stitched on and a name on every sleeve.','Navy polo and cap with an embroidered logo'),
+ ('uv','Corporate gifts','Pens, tumblers, coasters and power banks printed in one matching set.','Tumblers, pens and coasters with one logo'),
+ ('stickers','Stickers and labels','Product labels, sticker packs and window vinyl, printed and cut in any shape.','Sheet of logo stickers and custom shapes'),
+ ('printing','3D prints and models','Scale models of a building, or the first working version of your product.','3D printed building model and technical parts'),
+ ('casting','Chocolate and ice moulds','Silicone moulds that give every chocolate or ice cube the shape of your logo.','Silicone mould next to a box of logo chocolates'),
+ ('binding','Printed sets','Notebooks, calendars and brochures, bound and boxed together.','Gift box with notebook, calendar and pen')]
+
+ld = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Alsamet Studio","url":SITE,"logo":SITE+"/assets/logo/alsamet.svg","image":SITE+"/assets/img/og.jpg","email":"info@alsametstudios.com","telephone":"+31681977222","founder":{"@type":"Person","name":"Ahmed Alsamet"},"address":{"@type":"PostalAddress","streetAddress":"Spinnekop 2, unit 1.J","postalCode":"1444 GN","addressLocality":"Purmerend","addressCountry":"NL"},"description":"Interior design studio and workshop for restaurants, shops, offices and homes."}) + '</script>'
+
+PANELS = [('dot','#F2EFE9','#141414','dot-full.svg',78,'','Hang it on the wall','Wall art, relief panels, majlis seating and signs: the large pieces that finish a room.','dot-leaf','Leaf relief on a wall in green and brass','Go to Dot'),
+ ('tiala','#6B1D2F','#F6F0E6','tiala-light.svg',42,'','Hold it in your hand','Gifts and small decor made for one person: engraved, embroidered, printed and cut.','tiala-names','3D names in Arabic','Go to Tiala'),
+ ('yamanat','#FCF7F0','#5B2A1C','yamanat-word.svg',50,'yamanat-emblem-s.webp','Carry Yemen home','Limited editions drawn from the qamariya, the coloured windows of Yemeni houses.','yamanat-4','Qamariya windows above a seating corner','Go to Yamanat')]
+def panel(k,bg,fg,lg,h,em,t,d,ph,alt,go):
+    em = f'<img src="/assets/logo/{em}" width="62" height="62" alt="">' if em else ''
+    return f'<a class="panel" style="--bg:{bg};--fg:{fg}" href="/{k}/"><div class="in"><div class="lg">{em}<img src="/assets/logo/{lg}" height="{h}" style="height:{h}px;width:auto" alt="{k.title()}"></div><h3>{t}</h3><p>{d}</p><span class="go">{go}</span></div>{img(ph, alt, "(max-width:760px) 100vw, 40vw", cls="pic")}</a>'
+
+SIX = [('/projects/', 'qleven-10', 'Interior', 'Layout, 3D and construction drawings. Shown: Qleven, Utrecht.', ''),
+ ('/identity/', 'id-yemen-palace', 'Name and logo', 'An identity the room can grow from. Shown: Yemen Palace.', 'fit'),
+ ('/identity/', 'id-aldar-menu', 'Menu', 'Designed and laid out, ready for print. Shown: Aldar Lounge.', ''),
+ ('/dot/', 'dot-emblem', 'Signs and wall pieces', 'Drawn and made for one spot. Shown: the bar front of Qleven.', ''),
+ ('https://yemenpalace.nl/', 'food-2', 'Website and QR menu', 'Your dishes on every phone at the table. See yemenpalace.nl.', ''),
+ ('/identity/#photos', 'food-1', 'Food photography', 'Dishes shot for the menu, the site and the shopfront.', '')]
+
+home = f'''<div class="hero">
+  <div class="say"><h1>We design the room, and make what goes in it.</h1>
+  <div><p class="lead">Alsamet Studio designs restaurants, shops, offices and homes. Our workshop and three brands make the pieces that finish them.</p>
+  <div class="acts"><a class="btn" href="/projects/">See the projects</a><a class="link" href="/studio/">About the studio</a></div></div></div>
+  <div class="room"><picture><source media="(max-width:760px)" srcset="/assets/img/room-m.webp"><img src="/assets/img/room.webp" width="1672" height="941" alt="Restaurant wall with timber ceiling, relief panels of Yemeni landmarks, coloured qamariya windows and woven cushions" fetchpriority="high"></picture>
+    <span class="lead-line" style="--x:12.5%;--y:15%;--mx:19%;--my:11%;--c:#29235C"></span><span class="lead-line" style="--x:38.8%;--y:51%;--mx:15%;--my:49%;--c:#E8502E;--d:.12s"></span><span class="lead-line" style="--x:61.4%;--y:94%;--mx:45%;--my:93%;--c:#6B1D2F;--d:.24s"></span><span class="lead-line" style="--x:87.2%;--y:16%;--mx:81.5%;--my:16%;--c:#D09C3B;--d:.36s"></span></div>
+  <div class="makers">
+    <a href="/projects/diwan-al-yemen/"><span class="lg"><img src="/assets/logo/alsamet.svg" width="122" height="30" alt="Alsamet Studio"></span><p><b>The room</b>Layout, ceiling, light and seating, drawn ready to build.</p></a>
+    <a href="/dot/"><span class="lg"><img src="/assets/logo/dot.svg" width="60" height="30" alt="Dot"></span><p><b>The wall</b>Relief panels, signs and art in timber, plaster and metal.</p></a>
+    <a href="/tiala/"><span class="lg"><img src="/assets/logo/tiala.svg" width="94" height="27" alt="Tiala"></span><p><b>The small things</b>Cushions, napkins and gifts with a name on them.</p></a>
+    <a href="/yamanat/"><span class="lg"><img src="/assets/logo/yamanat-latin.svg" width="108" height="16" alt="Yamanat"></span><p><b>The window</b>Coloured qamariya, cast the traditional Yemeni way.</p></a>
+  </div>
+  <p class="cap">Design render of <a class="link" href="/projects/diwan-al-yemen/">Diwan Al-Yemen</a>, a restaurant proposal for Amsterdam.</p>
+</div>
+
+<section><div class="head"><h2>On the drawing board now</h2><p class="lead">Work in progress in the Netherlands and Malaysia. <a class="link" href="/projects/">See all projects</a></p></div>
+<div class="pair">{pj(BY['qleven'],'w7','58vw')}{pj(BY['jamrah'],'w5','42vw')}{pj(BY['nur-mart-market'],'w5','42vw')}{pj(BY['nur-food-office'],'w7','58vw')}</div></section>
+
+<section class="tint"><div class="head"><h2>Three brands of our own</h2><p class="lead">Everything the studio makes for sale has a home. The easiest way to choose is by where the piece will end up.</p></div>
+<div class="panels">{''.join(panel(*x) for x in PANELS)}</div></section>
+
+<section><div class="head"><h2>Built and open</h2><p class="lead">Photographs of finished projects in Malaysia.</p></div>
+<div class="pair">{pj(BY['aldar-lounge'],'w7','58vw')}{pj(BY['nur-mart-store'],'w5','42vw')}</div></section>
+
+<section class="night"><div class="head"><h2>Opening a restaurant?</h2><p class="lead">Take one part or all six. When one studio does them together, the sign, the menu and the room look like one place.</p></div>
+<div class="six">{''.join(f'<a href="{h}">{img(n, t, "(max-width:760px) 50vw, 33vw", cls=c)}<h3>{t}</h3><p>{d}</p></a>' for h,n,t,d,c in SIX)}</div></section>
+
+<section><div class="head"><h2>Made to order in our workshop</h2><p class="lead">Laser, UV print, embroidery, 3D print and casting under one roof, for one piece or a few hundred. <a class="link" href="/workshop/">See everything we make</a></p></div>
+<div class="chooser"><ul>{''.join(f'<li><button type="button" aria-pressed="{str(i==0).lower()}" data-src="{H20}{k}.webp" data-line="{e(l)}" data-alt="{e(a)}">{t}</button></li>' for i,(k,t,l,a) in enumerate(WS))}</ul>
+<figure><img src="{H20}{WS[0][0]}.webp" width="1402" height="1122" loading="lazy" alt="{e(WS[0][3])}"><figcaption>{WS[0][2]}</figcaption></figure></div></section>
+
+<section><div class="head"><h2>Stand in the room before it exists</h2><p class="lead">A 360° view lets you look around the design in your browser, before anything is built.</p></div>
+{pano('apartment-living', ['apartment-living','majlis-villa','suite-bungalow','apartment-family'])}</section>'''
+page('/', 'Alsamet Studio | Interior design and workshop in Purmerend', 'We design restaurants, shops, offices and homes, and make what goes in them. Interior design, brand identity, signs, wall art and custom pieces from one studio in Purmerend.', home, ld=ld)
+
+# ------------------------------------------------------------------ identity
+ID = [('Qleven','Café and brunch, Utrecht','Logo and emblem',[('id-qleven','Qleven logo'),('qleven-9','The emblem in brass on the bar front')]),
+ ('Yemen Palace','Restaurant, The Hague','Logo, website and digital menu. Live at <a class="link" href="https://yemenpalace.nl/">yemenpalace.nl</a>',[('id-yemen-palace','Yemen Palace logo')]),
+ ('Aldar Lounge','Restaurant and lounge, Malaysia','Logo and printed menu, designed with the interior',[('id-aldar','Aldar Lounge logo'),('id-aldar-menu','Aldar Lounge printed menu')]),
+ ('Kheir Hadramawt','Hadrami restaurant, Malaysia','Menu and street sign, designed with the interior',[('id-kheir-menu','Menu cover'),('id-kheir-menu2','Menu, appetizers')]),
+ ('Elysian Eleganza','Fashion label','Logo, shopping bag, hang tag and woven label',[('id-elysian-bag','Shopping bag'),('id-elysian-tag','Hang tag'),('id-elysian-label','Woven label')]),
+ ('Mocha and Mr. Shawarma','Food and coffee brands','Packaging',[('id-mocha','Coffee pouch and cup'),('id-shawarma','Takeaway box')])]
+def idblock(n,w,s,sh):
+    return f'<section><div class="head"><h2>{n}</h2><p class="lead">{w}. {s}.</p></div>{rows2(sh)}</section>'
+def rows2(sh):
+    ar = lambda s: META[s[0]][0]/META[s[0]][1]
+    return '<div class="rw{}">'.format(' duo' if all(ar(s)<1.15 for s in sh) else '') + ''.join(shot(s[0], s[1], False, '(max-width:760px) 100vw, 50vw', f' style="--ar:{ar(s):.3f}{";background:#FBF6EE;padding:0" if s[0]!="id-yemen-palace" else ";--ar:2.9"}"') for s in sh) + '</div>'
+FOOD = [('food-1','Mixed grill, for Babel'),('food-3','Burger and fries, for Babel'),('food-4','Turkish coffee'),('food-5','Mocktail'),('food-6','Kunafa'),('food-7','Fresh juice')]
+body = f'''<div class="page"><h1>Brand identity and menus</h1><p class="lead">Logos, menus, packaging and websites, often for the same restaurants whose rooms we design. When the brand comes first, it tells the room what to be.</p></div>
+{''.join(idblock(*x) for x in ID)}
+<section class="tint" id="photos"><div class="head"><h2>Food photography</h2><p class="lead">Shot for menus, websites and shopfront posters.</p></div>
+<div style="display:grid;gap:var(--gap)"><div class="rw">{''.join(shot(n,c,False,'(max-width:760px) 100vw, 50vw',f' style="--ar:{META[n][0]/META[n][1]:.3f}"') for n,c in FOOD[:2])}</div><div class="rw duo">{''.join(shot(n,c,False,'(max-width:760px) 50vw, 25vw',f' style="--ar:.8"') for n,c in FOOD[2:4])}{''.join(shot(n,c,False,'(max-width:760px) 50vw, 25vw',f' style="--ar:.8"') for n,c in FOOD[4:])}</div></div></section>'''
+page('/identity/', 'Brand identity and menus | Alsamet Studio', 'Logos, menus, packaging, websites and food photography for restaurants, cafés and shops.', body, footer('a logo or menu.', 'Need a name, a logo or a menu?'), lb=True, og='id-aldar.webp')
+
+# ------------------------------------------------------------------ workshop
+G = [('For companies', [('awards','Awards','Engraved glass on a walnut base, or acrylic UV-printed in your team colours. For yearly prizes, teams and anniversaries.'),
+  ('embroidery','Embroidered teamwear','Polos, caps and uniforms with a stitched chest logo. Each sleeve can carry a different name.'),
+  ('uv','Corporate gifts','Pens, tumblers, coasters and power banks with one matching print, from a single welcome kit to a full event.'),
+  ('screen','Printed clothing','T-shirts, sweatshirts and totes in screen print or DTF, in one colour or many.'),
+  ('binding','Printed sets','Notebooks, calendars and brochures, bound here and packed in a custom box.'),
+  ('signage','Door signs','Small acrylic plaques with your company name, room number or team name.')]),
+ ('For events', [('mirror','Event signs','Mirrored acrylic with your logo, a table number and a QR code that opens the menu or programme.'),
+  ('medals','Medals and coins','Gold, silver and bronze with a ribbon in your colours, and engraved brass coins for every player.'),
+  ('gaming','For gamers and teams','Skateboard decks, shirts, engraved controllers and carved panels around your game or team.')]),
+ ('For shops, cafés and brands', [('stickers','Stickers and labels','Product labels, sticker packs and window vinyl, printed and cut in any shape.'),
+  ('casting','Chocolate and ice moulds','Silicone moulds that give every chocolate or ice cube the shape of your logo.'),
+  ('merch3d','Your brand in 3D','Mascots, freestanding logos, names and keyrings, printed in small batches.')]),
+ ('Prototypes and personal pieces', [('printing','3D prints and models','A building at scale, or the first version of a product. We print it, you test it, we refine it.'),
+  ('laser','Engraved wood','Desk nameplates, keyrings and coasters with a name or a logo.'),
+  ('crystal','Portraits in crystal','A photo engraved inside solid crystal with a UV laser, with room for a name or date.')])]
+good = lambda k,t,d: f'<div><img src="{H20}{k}.webp" srcset="{H20}{k}-sm.webp 760w, {H20}{k}.webp 1402w" sizes="(max-width:760px) 100vw, 33vw" width="1402" height="1122" loading="lazy" decoding="async" alt="{e(t)}"><h3>{t}</h3><p>{d}</p></div>'
+body = f'''<div class="page sheet"><h1>The workshop</h1><p class="lead" style="margin:0">Send a logo, a photo or a rough idea. We make one piece or a few hundred, here in Purmerend.</p></div>
+<section>{''.join(f'<div class="group"><h2>{t}</h2><div class="goods">{"".join(good(*g) for g in gs)}</div></div>' for t,gs in G)}</section>
+<section><div class="head"><h2>How we make it</h2><p class="lead">The images above are design examples. Yours carries your own logo or artwork.</p></div>
+<div class="spec" style="--b1:var(--navy)"><div><h3>Cut and engrave</h3><p>CO2, infrared and UV lasers for wood, acrylic, leather, metal and glass.</p></div><div><h3>Print and stitch</h3><p>UV print on objects, DTF and screen print on fabric, and machine embroidery.</p></div><div><h3>Build and cast</h3><p>3D printing, silicone moulds and plaster casting.</p></div></div></section>'''
+page('/workshop/', 'Workshop: awards, signs, gifts and teamwear | Alsamet Studio', 'Custom awards, signs, corporate gifts, embroidered teamwear, stickers, 3D prints and moulds, made to order in Purmerend.', body, footer('something for the workshop.', 'What should we make?'))
+
+# ------------------------------------------------------------------ 360
+body = f'''<div class="page"><h1>Look around</h1><p class="lead">Drag the picture to turn. These are rooms we designed, seen from the middle, and one view from high above Kuala Lumpur.</p></div>
+<section style="padding-top:clamp(28px,3vw,52px)">{pano('majlis-villa', list(PANOS)[1:2]+['apartment-living','suite-bungalow','apartment-family','bedroom','kuala-lumpur'])}</section>
+<section><div class="head"><h2>Get your own room like this</h2><p class="lead">A design we draw in 3D can become a 360° view like these. It opens in the browser, on a phone or a computer.</p></div></section>'''
+page('/360/', '360° room views | Alsamet Studio', 'Stand in the middle of rooms designed by Alsamet Studio and look around in 360 degrees.', body, footer('a 360 view of my space.', 'Want to stand in yours?'))
+
+# ------------------------------------------------------------------ studio
+STEPS = [('We measure','A visit, a survey and an honest talk about budget and dates.'),('We plan','Where people walk, sit, order and work, before any style.'),
+ ('You step inside','Renders, a 360° view and a 3D layout where you can move the furniture yourself.'),('We draw','Floors, ceilings, light, power, water and air, clear enough for any contractor.'),
+ ('We make','Signs, wall pieces and small details come from our own workshop.')]
+body = f'''<div class="page sheet"><h1>One studio, from the plan to the last detail</h1><p class="lead" style="margin:0">Design on one side of the room, machines on the other. What we draw, we can also cut, print, cast and stitch.</p></div>
+<section><div class="head"><h2>How a project runs</h2><p class="lead">Your drawings, renders and layouts stay together in a private <a class="link" href="https://alsamet-portal.web.app/">client portal</a>.</p></div>
+<ol class="steps">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in STEPS)}</ol></section>
+<section class="tint"><div class="split"><img src="{H20}interior.webp" width="1402" height="1122" loading="lazy" alt="Floor plan, material samples and a render on a table"><div><h2 style="margin-bottom:24px">Ahmed Alsamet</h2><div class="lead" style="color:var(--ink)"><p>Interior designer, maker and founder of the studio. A graduate of Limkokwing University of Creative Technology, with more than seven years of work on restaurants, shops, offices and homes in Malaysia, Saudi Arabia and the Netherlands.</p><p>The carved plaster and coloured windows of Yemen, his home country, keep showing up in the work. Sometimes as a whole wall, sometimes as one line on a door.</p></div></div></div></section>
+<section><div class="split"><img src="{H20}signage.webp" width="1402" height="1122" loading="lazy" alt="Oak door with a small navy sign that reads Studio 1.J"><div><h2>Visit us at H20 Campus</h2><p class="lead" style="margin-top:20px">Our new studio opens in early January in unit 1.J, Spinnekop 2, Purmerend. Send a message first and we will have coffee ready.</p><p style="margin-top:22px"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Spinnekop+2+Purmerend">Open in Google Maps</a></p></div></div></section>'''
+page('/studio/', 'The studio | Alsamet Studio', 'Alsamet Studio is an interior design studio and workshop in Purmerend, founded by Ahmed Alsamet.', body)
+
+# ------------------------------------------------------------------ brands
+fig = lambda c,n,t,d,s='33vw': f'<figure class="{c}">{img(n,t,f"(max-width:760px) 100vw, {s}")}<h3>{t}</h3>{f"<p>{d}</p>" if d else ""}</figure>'
+
+body = f'''<div class="bhero"><div><div class="lg"><img src="/assets/logo/tiala-light.svg" width="230" height="66" alt="Tiala"></div><h1>Designed to be yours</h1><p class="ar" lang="ar">صُمم لأجلك</p>
+<p class="lead">Gifts and small decor, made one at a time for the person who receives them. Arabic, English or Dutch.</p>
+<div class="acts"><a class="btn" href="{wa('Hi Tiala! I would like to order ')}">{WA}Order on WhatsApp</a><a class="link" href="https://www.instagram.com/tiala.creative.works/">@tiala.creative.works</a></div></div>
+<figure>{img('tiala-names','3D printed names in Arabic','(max-width:760px) 100vw, 52vw',True)}</figure></div>
+<section><div class="head"><h2>Who is it for?</h2><p class="lead">Tell us the name, the date or the sentence, and we do the rest. The photos here are design examples.</p></div>
+<div class="tl">{fig('w7','tiala-box','Your gift','Boxes in wood or clear acrylic, engraved with a message or a portrait.','58vw')}{fig('w5','tiala-mirror','Your occasion','Mirrored welcome signs, cake toppers and table pieces for weddings and parties.','42vw')}
+{fig('w5','tiala-baby','Your little one','Birth keepsakes with the name, weight and hour.','42vw')}{fig('w7','tiala-cushions','Your home','Cushions with a greeting, a family name or a line you love.','58vw')}
+{fig('w7','tiala-embroidery','Embroidered names','Towels, blankets and pouches, stitched in the colour you choose.','58vw')}{fig('w5','tiala-napkins','Your brand and your table','Printed napkins, cards and packaging for cafés and hosts.','42vw')}
+{fig('w5','tiala-topper','Cake toppers','Cut in gold, wood or acrylic.','42vw')}{fig('w7','tiala-laser','Names in wood and acrylic','Laser cut and ready to stand on a shelf.','58vw')}</div></section>
+<section class="tint"><div class="split"><h2>The online shop opens soon</h2><p class="lead">tiala.nl is on its way. Until then every order starts with a message.</p></div></section>'''
+page('/tiala/', 'Tiala, designed to be yours | Alsamet Studio', 'Personal gifts and small decor by Tiala: engraved, embroidered, printed and cut with a name on them.', body, footer('a Tiala order.', 'Whose name goes on it?', 'Message Tiala'), cls='brandpage', style='--bg:#6B1D2F;--fg:#F6F0E6;--b1:#E07A3F;--b2:#2A0A12', og='tiala-names.webp')
+
+body = f'''<div class="bhero"><div><div class="lg"><img src="/assets/logo/dot-full.svg" width="210" height="134" alt="Dot Creative Works"></div><h1>From a dot to a wall</h1><p class="ar" lang="ar">من نقطة إلى جدار</p>
+<p class="lead">The large pieces: wall art, relief, majlis seating and signs. Drawn for one place and made to fit it.</p>
+<div class="acts"><a class="btn" href="{wa('Hi Dot! I have a wall in mind: ')}">{WA}Send us your wall</a></div></div>
+<figure>{img('dot-relief','Layered timber relief of the Aden clock tower under a coloured window','(max-width:760px) 100vw, 45vw',True)}</figure></div>
+<section><div class="head"><h2>Pieces with a job to do</h2><p class="lead">Shown in rooms the studio designed, as renders. Each one can be ordered for your own space.</p></div>
+<div class="tl">{fig('w5 tall','dot-leaf','Relief','Leaves, landmarks or your own drawing in timber, plaster and brass.','42vw')}{fig('w7 tall','dot-emblem','Logos in metal','An emblem set into a bar front, big enough to photograph.','58vw')}
+{fig('w7','dot-arches','Wall art in series','Framed prints in lit arches that turn a long wall into a rhythm.','58vw')}{fig('w5','dot-sign','Lit signs','Letters with a warm edge for receptions and shopfronts.','42vw')}
+{fig('w12 tall','dot-majlis','Majlis','Complete seating rooms: walls, benches, light and carving.','100vw')}</div></section>
+<section class="tint"><div class="head"><h2>It starts with a photo</h2></div><div class="spec"><div><h3>Your wall</h3><p>Send a picture and the measurements.</p></div><div><h3>Our drawing</h3><p>The piece, drawn for that place at the right size.</p></div><div><h3>Made for it</h3><p>Cut, printed or cast in our workshop.</p></div></div></section>'''
+page('/dot/', 'Dot Creative Works, wall art and signs | Alsamet Studio', 'Wall art, relief panels, majlis seating and signs by Dot, made to fit one place.', body, footer('a wall piece.', 'Got an empty wall?', 'Message Dot'), cls='brandpage', style='--bg:#F2EFE9;--fg:#141414;--b1:#E8502E;--b2:#1a0803', og='dot-emblem.webp')
+
+Q = [('w3 tall half','q-mihrab','Mihrab of Light','محراب النور','32 × 53 cm'),('w5 tall','q-moonflower','Moonflower','زهرة القمر','62 × 34 cm'),('w4 tall','q-orbit','Orbit of Light','مدار الضياء','72 × 40 cm')]
+body = f'''<div class="bhero"><div><div class="lg"><img src="/assets/logo/yamanat-emblem.webp" width="150" height="150" alt=""><img src="/assets/logo/yamanat-word-light.svg" width="250" height="46" alt="Yamanat, cultural design house"></div><h1>Past details, modern spirit</h1><p class="ar" lang="ar">تفاصيل الماضي، روح الحاضر</p>
+<p class="lead">A qamariya is the coloured window above a Yemeni window. By day it paints the floor, by night it glows on the street. We cast it at a size that hangs on your wall.</p>
+<div class="acts"><a class="btn" href="{wa('Hi Yamanat! I would like to know more about the qamariya ')}">{WA}Ask about a piece</a></div></div>
+<figure>{img('yamanat-4','Qamariya windows glowing above a seating corner','(max-width:760px) 100vw, 52vw',True)}</figure></div>
+<section><div class="head"><h2>The qamariya collection</h2><p class="lead">Four original Yemeni patterns, unchanged. Choose coloured glass, or leave the openings clear for a quieter wall.</p></div>
+<div class="qs">{''.join(f'<figure style="--ar:{META[n][0]/META[n][1]:.3f}">{img(n,t,"(max-width:760px) 100vw, 40vw")}<h3>{t}</h3><p><span lang="ar">{a}</span>, {s}</p></figure>' for c,n,t,a,s in Q)}</div>
+<div class="tl" style="margin-top:clamp(30px,3.2vw,54px)"><figure style="grid-column:1/-1">{img('q-band','Garden Band','100vw')}<h3>Garden Band</h3><p><span lang="ar">حزام البستان</span>, a solid border without glass, painted or plain</p></figure></div></section>
+<section class="tint"><div class="head"><h2>How it is made</h2></div><div class="spec"><div><h3>Cast</h3><p>Fine gypsum with fibre inside, poured the way it is done in Yemen.</p></div><div><h3>Coloured</h3><p>Each opening gets its own piece of coloured glass.</p></div><div><h3>Seven days</h3><p>Two to cast, two to dry, two for the glass and one to finish. A pattern of your own takes one more week, from five pieces.</p></div></div></section>
+<section><div class="head"><h2>Next from Yamanat</h2><p class="lead">Designs in development. Send a message if you want to be first.</p></div>
+<div class="tl">{fig('w7','yamanat-relief','Yemen in relief','Bab al-Yemen, Shibam, Marib and Aden on one wall.','58vw')}{fig('w5','yamanat-magnet','Relief magnets','The same landmarks, small enough for a fridge or a gift.','42vw')}</div></section>'''
+page('/yamanat/', 'Yamanat, cultural design house | Alsamet Studio', 'Qamariya windows and Yemeni design pieces by Yamanat, cast in gypsum and set with coloured glass.', body, footer('a Yamanat piece.', 'Where would you hang it?', 'Message Yamanat'), cls='brandpage', style='--bg:#4A2015;--fg:#F9EDD6;--b1:#D09C3B;--b2:#2a1008', og='yamanat-4.webp')
+
+# ------------------------------------------------------------------ 404, sitemap, robots
+nf = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Alsamet Studio</title><meta name="robots" content="noindex">
+<script>if(/^\\/h2[o0](\\/|$)/i.test(location.pathname))location.replace('/h20/')</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={V}"><script defer src="/assets/site.js?v={V}"></script></head>
+<body>{header('/404')}<main id="main"><div class="page"><h1>This page has moved out</h1><p class="lead">The address may be from our old website. The projects are all still here.</p><p style="margin-top:28px"><a class="btn" href="/projects/">See the projects</a></p></div></main>{footer()}</body></html>'''
+(ROOT/'404.html').write_text(nf)
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in sorted(PAGES)) + '</urlset>\n')
+(ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /_build/\nSitemap: {SITE}/sitemap.xml\n')
+print(len(PAGES), 'pages')
