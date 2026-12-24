@@ -470,3 +470,5 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 .zbar #leave{margin-left:auto}
 #years{flex-wrap:wrap}#years .chip{white-space:nowrap}
 @media (max-width:760px){#years{order:-1;flex-basis:100%;gap:8px}.zbar #count{order:0;flex-basis:auto;margin-right:auto}}
+.zara .note{gap:10px;margin-top:18px;padding:11px 14px;border-radius:10px;font-size:.9375rem;line-height:1.45}.zara .note p{font-size:inherit;line-height:inherit;margin:0}.zara .note svg{width:19px;height:19px;margin-top:1px}
+@media (max-width:760px){.zara .yrs{font-size:1.05rem}.zara .gpic{height:12vh}}
