@@ -1,4 +1,4 @@
-/* /digital/ : rooms you can enter, and the live interfaces inside. Stock is shared between map, watch and app. */
+/* /digital/ : the live interfaces on each line. Stock is shared between map, watch and app. */
 (() => {
 const nl = document.documentElement.lang == 'nl', L = (a, b) => nl ? b : a, A = '/assets/digital/', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -69,7 +69,7 @@ app(st) {
   st.addEventListener('click', e => { const t = e.target.closest('[data-p]'), a = e.target.closest('[data-a]')?.dataset.a, i = $$('.fl button', st).indexOf(e.target);
     if (t) sheet(S.find(p => p.id == t.dataset.p)); if (e.target.closest('.find button')) sheet(S[Math.random() * S.length | 0]);
     if (i >= 0) { f = i; $$('.fl button', st).forEach((b, k) => b.setAttribute('aria-pressed', k == i)); list(); }
-    if (a == 'back') { sheet(); list(); } if (a == 'map') view(0); if (a == 1 || a == -1) { open.q = Math.max(0, Math.min(open.m, open.q + +a)); tell(); } });
+    if (a == 'back') { sheet(); list(); } if (a == 'map') show('map'); if (a == 1 || a == -1) { open.q = Math.max(0, Math.min(open.m, open.q + +a)); tell(); } });
   q.addEventListener('input', list); subs.add(() => { list(); const h = $('.azs', scr); if (h && open) { h.style.setProperty('--l', open.q / open.m * 100 + '%'); $('output span', h).textContent = open.q; } }); list();
 },
 
@@ -108,8 +108,8 @@ zadco(st) {
     b.innerHTML = sb + `<div class="hd"><b>Al Noor Market</b><span class="op">${w.open}</span></div><div class="bd">` + (step < 0 ? `<div class="idle"><img src="${A}zadco-mark.svg" alt="">${w.wait}</div>`
       : `<div class="ord"><div class="tp">#1048<span class="tag${step ? ' g' : ''}">${step == 0 ? w.nw : step == 4 ? w.dn : w.busy}</span></div><ul>${Object.entries(bag).filter(x => x[1]).slice(0, 4).map(([i, n]) => `<li><img src="${A}zd-${im[i]}.webp" alt="">${w.g[i]}<span dir="ltr">× ${n}</span></li>`).join('')}</ul><hr><div class="tp">${w.tot}<span dir="ltr">${eur(sum())}</span></div></div>${step < 4 ? `<button type="button" class="zbtn${step ? '' : ' alt'}" data-a="next">${[w.acc, w.pack, w.go, w.dn][step]}</button>` : ''}`) + '</div>'; };
   st.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset; if (d.l) lg = d.l; if (d.i) bag[d.i] = (bag[d.i] || 0) + 1;
-    if (d.a == 'order') { step = 0; const o = $('.pairs', st); setTimeout(() => o.scrollTo({left: 9999, behavior: 'smooth'}), 700); } if (d.a == 'next') step++; if (d.a == 'again') { step = -1; for (const k in bag) delete bag[k]; } draw();
-    if (d.a == 'next' && innerWidth < 900 && step > 2) $('.pairs', st).scrollTo({left: 0, behavior: 'smooth'}); }); draw();
+    if (d.a == 'order') { step = 0; if (innerWidth < 900) setTimeout(() => { const t = st.closest('.trk'), f = st.parentNode; t.scrollTo({left: f.offsetLeft - t.offsetLeft + f.offsetWidth - t.clientWidth + 18, behavior: far}); }, 700); } if (d.a == 'next') step++; if (d.a == 'again') { step = -1; for (const k in bag) delete bag[k]; } draw();
+    if (d.a == 'next' && innerWidth < 900 && step > 2) reach(st.closest('.trk'), st.parentNode); }); draw();
 },
 
 /* ---------------------------------------------------------------- restaurant */
@@ -128,9 +128,8 @@ dash(st) {
   const hit = e => { const g = e.target.closest('.tb'); if (g) { sel = +g.dataset.i; draw(); } }; w.addEventListener('click', hit); w.addEventListener('keydown', e => { if (/^( |Enter)$/.test(e.key) && e.target.closest('.tb')) { e.preventDefault(); hit(e); } });
   setInterval(() => { if (document.hidden || !w.offsetParent) return; mins++; const t = T[rnd(12)]; if (t.s == 0) { t.s = 1; t.o = [[D[rnd(6)], 1 + rnd(3)], [D[rnd(6)], 1 + rnd(2)]].filter((o, i, a) => !i || o[0] != a[0][0]); } else if (t.s == 2) { t.s = 0; t.o = []; inn += 28 + rnd(60); } else t.s = 2; draw(); }, 3200); draw();
 },
-site(st) { st.innerHTML = `<div class="win"><img src="${A}palace-site.webp" width="1555" height="698" alt="${L('Home page of yemenpalace.nl', 'Homepage van yemenpalace.nl')}"><img src="${A}palace-dishes.webp" width="1555" height="698" alt="${L('Dishes on yemenpalace.nl', 'Gerechten op yemenpalace.nl')}"></div>`; },
-maker(st) { st.innerHTML = `<video class="mk" src="${A}maker.mp4" poster="${A}maker.webp" width="720" height="1280" muted loop playsinline${calm ? ' controls' : ' autoplay'} aria-label="${L('Hands wiring an RFID reader under a desk lamp', 'Handen die een RFID-lezer bedraden onder een bureaulamp')}"></video>`; const v = $('video', st); return () => calm || v.play().catch(() => {}); },
-editor(st) { st.innerHTML = `<div class="win one"><img src="${A}editor.webp" width="1555" height="698" alt="${L('The 3D editor with an Arabic name', 'De 3D-editor met een Arabische naam')}"></div>`; },
+site(st) { st.innerHTML = `<img src="${A}palace-site.webp" width="1555" height="698" alt="${L('Home page of yemenpalace.nl', 'Homepage van yemenpalace.nl')}"><img src="${A}palace-dishes.webp" width="1555" height="698" alt="${L('Dishes on yemenpalace.nl', 'Gerechten op yemenpalace.nl')}"><a class="open" href="https://yemenpalace.nl/">${L('Open the website', 'Open de website')}</a>`; },
+editor(st) { st.innerHTML = `<img src="${A}editor.webp" width="1555" height="698" alt="${L('The 3D editor with an Arabic name', 'De 3D-editor met een Arabische naam')}">`; },
 
 /* ---------------------------------------------------------------- matching */
 match(st) {
@@ -141,7 +140,7 @@ match(st) {
   const w = el(`<div class="mt"><svg aria-hidden="true"></svg><div class="cols2">${N.map((a, i) => [[a, 'n'], [B[i], 'b']].map(([p, k]) => `<button type="button" class="pp" data-${k}="${i}"><span><b>${p[0]}</b><small>${La[p[1]]}, ${H[p[2]]}</small></span></button>`).join('')).join('')}</div><div class="ft"><p aria-live="polite"></p><button type="button" class="all">${L('Match everyone', 'Koppel iedereen')}</button></div></div>`); st.append(w); const v = $('svg', w);
   const draw = () => { const o = w.getBoundingClientRect(), bw = w.clientLeft, z = o.width / w.offsetWidth || 1; let h = ''; $$('.sc', w).forEach(x => x.remove());
     M.forEach((b, a) => { if (b == null) return; const r = $(`[data-n="${a}"]`, w).getBoundingClientRect(), q = $(`[data-b="${b}"]`, w).getBoundingClientRect(), x1 = (r.right - o.left) / z - bw, y1 = (r.top + r.height / 2 - o.top) / z - bw, x2 = (q.left - o.left) / z - bw, y2 = (q.top + q.height / 2 - o.top) / z - bw, s = score(N[a], B[b]); h += `<path d="M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + 26} ${x2} ${y2}"/>`;
-      const bt = el(`<button type="button" class="sc" data-w="${a}" aria-pressed="${why == a}" aria-label="${N[a][0]}, ${B[b][0]}: ${s.t}%">${s.t}%</button>`); bt.style.left = x1 + Math.min(42, (x2 - x1) / 2) + 'px'; bt.style.top = y1 + (y2 - y1) * .1 + 4 + 'px'; w.append(bt); }); v.innerHTML = h;
+      const bt = el(`<button type="button" class="sc" data-w="${a}" aria-pressed="${why == a}" aria-label="${N[a][0]}, ${B[b][0]}: ${s.t}%">${s.t}%</button>`); bt.style.left = x1 + Math.min(46, (x2 - x1) / 2) + 'px'; bt.style.top = y1 + (y2 - y1) * .1 + 4 + 'px'; w.append(bt); }); v.innerHTML = h;
     $$('.pp', w).forEach(p => p.classList.toggle('sel', sel && p.dataset[sel[0]] == sel[1])); const n = M.filter(x => x != null);
     let t = fail; if (why != null && M[why] != null) { const a = N[why], b = B[M[why]], s = score(a, b), y = []; y.push(s.l > 8 ? `${L('both speak', 'spreken allebei')} ${La[a[1]]} (${s.l})` : `${L('different languages', 'verschillende talen')} (${s.l})`, s.h > 5 ? `${L('both love', 'houden van')} ${H[a[2]]} (${s.h})` : `${L('different hobbies', 'andere hobby’s')} (${s.h})`, `${Math.abs(a[3] - b[3])} km ${L('apart', 'uit elkaar')} (${s.d})`); t = `${a[0]} ${L('and', 'en')} ${b[0]}: ${y.join(', ')}.`; } else if (n.length == 5) t = L('Average match ', 'Gemiddelde match ') + Math.round(M.reduce((x, b, a) => x + score(N[a], B[b]).t, 0) / 5) + '%. ' + L('Tap a score to see why.', 'Tik op een score voor de reden.'); $('.ft p', w).textContent = t; };
   const best = () => { let top = -1, o; const go = (i, u, t, m) => { if (i == 5) { if (t > top) top = t, o = m; return; } for (let b = 0; b < 5; b++) if (!u.includes(b)) go(i + 1, [...u, b], t + score(N[i], B[b]).t, [...m, b]); }; go(0, [], 0, []); return o; };
@@ -154,7 +153,7 @@ match(st) {
 name(st) {
   const C = ['#9C1C34', '#E07A3F', '#E9B93C', '#3D7A63', '#4A5F9E', '#F2EEE4'], w = el(`<div class="nmw"><div class="turn"><div class="ob"></div></div><div class="type"><input maxlength="10" value="Lina" aria-label="${L('Your name', 'Jouw naam')}" autocomplete="off" spellcheck="false">${C.map((c, i) => `<button type="button" style="--c:${c}" aria-pressed="${!i}" aria-label="${L('Colour', 'Kleur')} ${i + 1}"></button>`).join('')}</div></div>`); st.append(w);
   const o = $('.ob', w), n = $('input', w), t = $('.turn', w); let x = -28, y = -8, col = C[0], d;
-  const draw = () => { const s = esc(n.value.trim() || '?'), ar = /[\u0600-\u06ff]/.test(s); o.className = 'ob' + (ar ? ' ar' : ''); o.style.setProperty('--c', col); o.innerHTML = [...Array(20)].map((_, i) => `<span style="--i:${i - 10}"${i < 19 ? ' aria-hidden="true"' : ''}>${s}</span>`).join(''); o.style.setProperty('--fs', '100px'); const k = Math.min(230, t.clientHeight * .52, 100 * t.clientWidth * .8 / o.offsetWidth); o.style.setProperty('--fs', k + 'px'); }, spin = () => { o.style.setProperty('--ry', x + 'deg'); o.style.setProperty('--rx', y + 'deg'); };
+  const draw = () => { const s = esc(n.value.trim() || '?'), ar = /[\u0600-\u06ff]/.test(s); o.className = 'ob' + (ar ? ' ar' : ''); o.style.setProperty('--c', col); o.innerHTML = [...Array(20)].map((_, i) => `<span style="--i:${i - 10}"${i < 19 ? ' aria-hidden="true"' : ''}>${s}</span>`).join(''); o.style.setProperty('--fs', '100px'); const k = Math.min(230, t.clientHeight * .5, 100 * t.clientWidth * .8 / o.offsetWidth); o.style.setProperty('--fs', k + 'px'); }, spin = () => { o.style.setProperty('--ry', x + 'deg'); o.style.setProperty('--rx', y + 'deg'); };
   n.addEventListener('input', draw); w.addEventListener('click', e => { if (e.target.style?.getPropertyValue('--c') && e.target.matches('button')) { col = e.target.style.getPropertyValue('--c'); $$('.type button', w).forEach(b => b.setAttribute('aria-pressed', b == e.target)); draw(); } });
   t.addEventListener('pointerdown', e => { d = [e.clientX, e.clientY, x, y]; t.setPointerCapture(e.pointerId); }); t.addEventListener('pointermove', e => { if (d) { x = Math.max(-72, Math.min(72, d[2] + (e.clientX - d[0]) * .4)); y = Math.max(-35, Math.min(35, d[3] - (e.clientY - d[1]) * .3)); spin(); } }); for (const k of ['pointerup', 'pointercancel']) t.addEventListener(k, () => d = 0);
   spin(); document.fonts?.ready.then(draw); addEventListener('resize', draw); return draw;
@@ -170,27 +169,16 @@ nova(st) {
   setInterval(() => { if (m == 0 && !document.hidden) { h.classList.add('blink'); setTimeout(() => h.classList.remove('blink'), 130); } }, 3400);
 }};
 
-/* ---------------------------------------------------------------- the building */
-const cells = $$('.cell'), rooms = $$('.rm'), dock = $('.dock'), out = $('.out'), tabs = $('.tabs'), title = document.title; let on = -1, cur = 0, last;
-document.documentElement.classList.add('js');
-cells.forEach((c, i) => setTimeout(() => c.classList.add('lit'), calm || location.hash ? 0 : 350 + [2, 0, 4, 1, 5, 3].indexOf(i) * 230));
-rooms.forEach(r => { r.prepend(el('<div class="bg soft"></div>')); r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); });
-const fit = () => { const m = innerWidth <= 900, avail = innerHeight - 196; $$('.rm.on .dev,.rm.on .wt').forEach(d => { const w = d.matches('.wt'), H = w ? 590 : 640; d.style.setProperty('--z', m ? Math.min(1, (innerWidth - 60) / 330, w ? .78 : Math.max(.74, (innerHeight - 322) / 640)) : Math.max(.55, Math.min(1.28, avail / H))); }); };
-const view = (i, quiet) => { const r = rooms[on], vs = $$('.vw', r), v = vs[cur = Math.max(0, Math.min(vs.length - 1, i))], bg = $('.bg', r), ph = v.dataset.photo; vs.forEach(x => { x.classList.toggle('on', x == v); if (x != v) $('video', x)?.pause(); });
-  bg.className = 'bg ' + (ph ? 'sharp' : 'soft'); bg.style.backgroundImage = `url(${ph || A + `room-${r.id}.webp`})`; bg.dataset.p = ph || '';
-  if (v.dataset.app) { if (!v.up) v.up = APPS[v.dataset.app]($('.st', v)) || (() => {}); fit(); v.up(); } $$('button', tabs).forEach((b, k) => { b.setAttribute('aria-pressed', k == cur); if (k == cur) tabs.scrollTo({left: b.offsetLeft - 70, behavior: 'smooth'}); }); v.scrollTop = 0; if (!quiet) history.replaceState(history.state, '', `#${r.id}${cur ? '/' + (cur + 1) : ''}`); };
-const enter = (i, n = 0, from) => { const was = on; if (was >= 0) rooms[was].classList.remove('on'); else last = document.activeElement; on = i; const r = rooms[i], go = () => { r.classList.add('on'); dock.hidden = out.hidden = false; tabs.innerHTML = $$('.vw', r).map(v => `<button type="button">${v.dataset.tab}</button>`).join(''); tabs.hidden = $$('.vw', r).length < 2; $$('.plan i').forEach((d, k) => d.classList.toggle('on', k == i)); view(n, true); out.focus({preventScroll: true}); };
-  document.documentElement.classList.add('inside'); document.title = `${r.getAttribute('aria-label')} | Alsamet Studio`; $$('body>*:not(main),.dg,.dg-note').forEach(x => x.inert = true);
-  if (!from || calm) return go(); const b = from.getBoundingClientRect(), z = new Image; z.src = $('img', from).currentSrc; z.className = 'zoom'; z.alt = ''; document.body.append(z); const k = z.animate([{left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px'}, {left: 0, top: 0, width: innerWidth + 'px', height: innerHeight + 'px', filter: 'blur(7px) brightness(.46)'}], {duration: 620, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'both'}); let done; const end = () => { if (done) return; done = 1; if (on == i) go(); setTimeout(() => z.remove(), 60); }; k.onfinish = end; setTimeout(end, 900); };
-const leave = () => { if (on < 0) return; const i = on; rooms[i].classList.remove('on'); $('video', rooms[i])?.pause(); on = -1; dock.hidden = out.hidden = true; document.documentElement.classList.remove('inside'); document.title = title; $$('[inert]').forEach(x => x.inert = false); (last && last.isConnected && last != document.body ? last : cells[i]).focus({preventScroll: true}); };
-const read = (from) => { const [id, n] = location.hash.slice(1).split('/'), i = rooms.findIndex(r => r.id == id); if (i < 0) return leave(); if (i != on) enter(i, (n || 1) - 1, from); else if ((n || 1) - 1 != cur) view((n || 1) - 1, true); };
-cells.forEach((c, i) => c.addEventListener('click', e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); history.pushState({in: 1}, '', '#' + rooms[i].id); enter(i, 0, c); }));
-const close = () => { if (history.state?.in) history.back(); else { history.replaceState(null, '', location.pathname); leave(); } };
-out.addEventListener('click', close); $('.plan').addEventListener('click', close); tabs.addEventListener('click', e => { const i = $$('button', tabs).indexOf(e.target); if (i >= 0) view(i); });
-const step = d => { const i = (on + d + rooms.length) % rooms.length; history.replaceState(history.state, '', '#' + rooms[i].id); enter(i); }; $$('.go').forEach(b => b.addEventListener('click', () => step(+b.dataset.go)));
-addEventListener('popstate', () => read()); addEventListener('hashchange', () => read()); addEventListener('resize', fit);
-addEventListener('keydown', e => { if (on < 0) return; if (e.key == 'Escape') close(); if (e.target.matches('input')) return; const n = $$('.vw', rooms[on]).length; if (e.key == 'ArrowRight') cur < n - 1 ? view(cur + 1) : step(1); if (e.key == 'ArrowLeft') cur ? view(cur - 1) : step(-1); });
-/* swipe from room edge to edge is left to the browser; hidden rooms warm up their picture on hover */
-cells.forEach((c, i) => c.addEventListener('pointerenter', () => { new Image().src = A + `room-${rooms[i].id}.webp`; }, {once: true}));
-if (location.hash) read();
+/* ---------------------------------------------------------------- the lines */
+const live = {}, fit = () => $$('.pn .dev,.pn .wt').forEach(d => { const h = d.closest('.pn').clientHeight; d.style.setProperty('--z', d.matches('.wt') ? h / 640 : (h - (innerWidth < 900 ? 36 : 56)) / 640); });
+const far = calm ? 'auto' : 'smooth', reach = (t, f) => t.scrollTo({left: f.offsetLeft - t.offsetLeft - parseFloat(getComputedStyle(t).paddingLeft), behavior: far});
+const show = n => { const f = $('.it-' + n); up(f.firstElementChild); reach(f.closest('.trk'), f); live[n](); };
+const up = p => { const n = p.dataset.app; if (!n || live[n]) return; live[n] = APPS[n](p) || (() => {}); fit(); live[n](); };
+const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('.pn[data-app]', e.target).forEach(up); near.unobserve(e.target); } }), {rootMargin: '900px 0px'}); $$('.row1').forEach(r => near.observe(r));
+const play = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause(); }), {threshold: .3}); $$('.k-clip video').forEach(v => { v.controls = calm; play.observe(v); });
+$$('.row1').forEach(r => { const t = $('.trk', r), [b, f] = $$('.ar2 button', r), fs = $$('figure', t), state = () => { b.disabled = t.scrollLeft < 8; f.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
+  t.addEventListener('scroll', state, {passive: true}); addEventListener('resize', state); state();
+  $('.ar2', r).addEventListener('click', e => { const g = e.target.closest('button'); if (!g) return; const d = +g.dataset.go, x = t.scrollLeft + parseFloat(getComputedStyle(t).paddingLeft), at = fs.map(q => q.offsetLeft - t.offsetLeft); const q = d > 0 ? at.findIndex(v => v > x + 12) : at.findLastIndex(v => v < x - 12); if (q >= 0) reach(t, fs[q]); else t.scrollTo({left: d > 0 ? 1e5 : 0, behavior: far}); });
+  t.addEventListener('keydown', e => { if (e.target == t && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); (e.key == 'ArrowRight' ? f : b).click(); } }); });
+addEventListener('resize', fit);
 })();

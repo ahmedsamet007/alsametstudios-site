@@ -482,7 +482,9 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 html[lang=nl] :is(h1,h2,h3){overflow-wrap:break-word}
 @media (max-width:760px){.lang{justify-content:center}.lang.in{justify-content:flex-start}}
 @media print{.lang{display:none}}
-/* teaser on the home page */
-.digi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,96px);align-items:center}
-.digi img{border-radius:var(--r)}.digi p{margin:18px 0 26px}
-@media(max-width:900px){.digi{grid-template-columns:1fr}}
+/* digital, on the home page */
+.digi{display:flex;gap:var(--gap)}
+.digi a{flex:1 1 0;min-width:0}.digi img{width:100%;height:clamp(260px,30vw,520px);object-fit:cover;border-radius:var(--r)}
+.digi a:nth-child(1) img{object-position:70% 50%}.digi a:nth-child(2) img{object-position:74% 50%}.digi a:nth-child(3) img{object-position:96% 50%}
+.digi b{display:block;margin-top:14px;font-weight:580;font-size:1.2rem;letter-spacing:-.025em}
+@media(max-width:760px){.digi{overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}.digi a{flex:none;width:74vw;scroll-snap-align:start}.digi img{height:96vw}}

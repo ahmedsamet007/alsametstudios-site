@@ -7,7 +7,7 @@ import i18n, digital
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '19'
+V = '20'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -425,7 +425,8 @@ home = f'''<div class="hero">
 
 <section><div class="head"><h2>Stand in the room before it exists</h2><p class="lead">A 360° view lets you look around the design in your browser, before anything is built.</p></div>
 {pano('apartment-living', ['apartment-living','majlis-villa','suite-bungalow','apartment-family'])}</section>
-<section><div class="digi"><div><h2>I also build the software that runs the room</h2><p class="lead">Stock systems with RFID, apps for shops, dashboards for restaurants. Six rooms you can step into and try.</p><a class="btn" href="/digital/">Step inside</a></div><a href="/digital/"><img src="/assets/digital/building.webp" width="1800" height="1200" loading="lazy" alt="Model of a building cut open, with a stockroom, a grocery shop, a restaurant, a community room, a workshop and a study"></a></div></section>
+<section><div class="head"><h2>I also build the software</h2><p class="lead">Stock systems with RFID, apps for shops and dashboards for restaurants. <a class="link" href="/digital/">See all digital work</a></p></div>
+<div class="digi">{digital.teaser()}</div></section>
 <section class="tint photos"><div class="head"><h2>Through the lens</h2><p class="lead">Portraits, events, streets, food and products. <a class="link" href="/photography/">See all photography</a></p></div>
 {strip(HOME_STRIP)}</section>
 
@@ -490,7 +491,7 @@ body = f'''<div class="bhero"><div><div class="lg"><img src="/assets/logo/yamana
 page('/yamanat/', 'Yamanat, cultural design house | Alsamet Studio', 'Qamariya windows and Yemeni design pieces by Yamanat, cast in gypsum and set with coloured glass.', body, footer('a Yamanat piece.', 'Where would you hang it?', 'Message Yamanat'), cls='brandpage', style='--bg:#4A2015;--fg:#F9EDD6;--b1:#D09C3B;--b2:#2a1008', og='yamanat-4.webp')
 
 # ------------------------------------------------------------------ digital
-page('/digital/', 'Digital solutions | Alsamet Studio', 'Stock systems with RFID, mobile apps, dashboards and smart tools by Ahmed Alsamet. Step into six rooms and try them.', digital.body(V), footer('an app or a stock system.', 'What should your shop be able to do?'), cls='digital', og='/assets/digital/share.jpg',
+page('/digital/', 'Digital solutions | Alsamet Studio', 'Stock systems with RFID, mobile apps, dashboards and smart tools by Ahmed Alsamet. Everything on the page works, try it.', digital.body(V), footer('an app or a stock system.', 'What should your shop be able to do?'), cls='digital', og='/assets/digital/share.jpg',
      ld=f'\n<link rel="stylesheet" href="/assets/digital.css?v={V}"><script defer src="/assets/digital.js?v={V}"></script>')
 
 # ------------------------------------------------------------------ admin (Arabic, only for Ahmed's Google account)
