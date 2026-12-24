@@ -4,7 +4,6 @@
 const studio = {
   whatsapp: '+31681977222',
   instagram: '[INSTAGRAM_HANDLE]', // replace with your handle, with or without @
-  address: 'H20 Campus, Unit 1.J, Spinnekop 2, Purmerend',
   offer: {
     always: '10%', first: '20%', people: 15,
     heading: ['Burenvoordeel', 'Neighbour perks'],
@@ -18,12 +17,11 @@ const studio = {
   top: ['Terug naar boven', 'Back to top'],
   nav: ['Door de studio', 'Studio tour'],
   intro: ['Welkom', 'Welcome'],
-  place: ['H20 Campus · Purmerend', 'H20 Campus · Purmerend'],
+  place: ['Voor onze buren', 'For our neighbours'],
   hello: ['Hoi buren!', 'Hi neighbours!'],
-  introLine: ['Je nieuwe buren in', 'Your new neighbours in'],
-  unit: ['unit 1.J', 'unit 1.J'],
+  introLine: ['Je nieuwe buren van', 'Your new neighbours at'],
+  unit: ['Alsamet Studio', 'Alsamet Studio'],
   pitch: ['Van teamkleding tot awards en relatiegeschenken. We maken bijna alles op maat.', 'Teamwear, awards and corporate gifts. We can customize almost anything.'],
-  open: ['Opening begin januari', 'Opening early January'],
   heroAlt: ['Welkomstpakket met pet, T-shirt, pen, notitieboek, fles en houten onderzetters in één huisstijl.', 'A matching cap, T-shirt, pen, notebook, bottle and wooden coasters in one welcome kit.'],
   deskAlt: ['Een pakket voor een game-event met badge, stickers, notitieboek en bedrukte tas.', 'A gaming event pack with a badge, stickers, notebook and printed tote.'],
   discover: ['Bekijk de collecties','Explore collections'],
@@ -81,7 +79,7 @@ const studio = {
       alt: ["Een T-shirt, sweater en tas met een blauw-oranje zeefdruk.","A T-shirt, sweatshirt and tote with a matching blue and orange print."] },
     { image: "stickers",
       title: ["Stickers voor teams & gamers","Company & gaming stickers"],
-      line: ["Je bedrijfslogo op elke verpakking of je esportsmascotte op een laptop. We printen en snijden de stickers hier op de campus.","Put your company logo on every parcel or your esports mascot on a laptop. We print and cut custom shapes here on campus."],
+      line: ["Je bedrijfslogo op elke verpakking of je esportsmascotte op een laptop. We printen en snijden de stickers.","Put your company logo on every parcel or your esports mascot on a laptop. We print and cut custom shapes."],
       uses: [["Productlabels","Stickerpacks","Raamfolie"],["Product labels","Sticker packs","Window vinyl"]],
       short: ["Stickers","Stickers"],
       alt: ["Een vel logostickers naast losse stickers van controllers, pixels en een esportsmascotte.","A company logo sheet alongside controller, pixel and esports mascot stickers."] },
@@ -121,15 +119,9 @@ const studio = {
       uses: [["Bonbonmallen","IJsvormen","Relatiegeschenken"],["Chocolate moulds","Ice trays","Client gifts"]],
       short: ["Siliconenmallen","Silicone moulds"],
       alt: ["Een siliconenmal naast een doos bonbons met hetzelfde reliëflogo.","A silicone mould beside a box of chocolates with a matching raised logo."] },
-    { image: "signage",
-      title: ["Bordjes voor je kantoordeur","Office door signs"],
-      line: ["Zo vinden bezoekers meteen de juiste deur. Kies een klein bordje van acryl met je bedrijfsnaam, kamernummer of de naam van je team.","Help visitors find the right door with a small acrylic plaque bearing your company name, room number or team name."],
-      uses: [["Naambordjes","Kamernummers","Vergaderruimtes"],["Nameplates","Room numbers","Meeting rooms"]],
-      short: ["Deurbordjes","Door signs"],
-      alt: ["Een klein donkerblauw bordje met ‘Studio 1.J’ boven de klink van een houten kantoordeur.","A small navy ‘Studio 1.J’ plaque above the handle of a wooden office door."] },
     { image: "interior",
       title: ["Interieurontwerp","Interior design"],
-      line: ["Ahmed Alsamet is interieurontwerper met ruim zeven jaar ervaring in kantoren, cafés en restaurants.","Ahmed Alsamet is an interior designer with over seven years of experience in offices, cafés and restaurants."],
+      line: ["Ahmed Alsamet is interieurontwerper met ruim tien jaar ervaring in kantoren, cafés en restaurants.","Ahmed Alsamet is an interior designer with over ten years of experience in offices, cafés and restaurants."],
       uses: [["Kantoren","Cafés","Restaurants"],["Offices","Cafés","Restaurants"]],
       short: ["Interieurs","Interiors"],
       alt: ["Voorbeeld van een kantoorontwerp met plattegrond, 3D-visualisatie en materiaalstalen.","An illustrative office design with a floor plan, 3D visualisation and material samples."] }
@@ -147,6 +139,6 @@ const studio = {
   legend: [['Deadline','Deadline'],['Meeting','Meeting'],['Vakantie / vrij','Holiday / time off'],['Borrel / event','Drinks / event'],['Verjaardag','Birthday'],['Launch / belangrijk','Launch / important']],
   refillButton: ['Gratis navulling aanvragen', 'Get a free refill'],
   contact: ['Even kennismaken?', 'Say hello?'],
-  about: ['Ahmed Alsamet is interieurontwerper, maker en oprichter van Alsamet Studio. Heb je een idee of alleen een schets? App ons of loop vanaf begin januari binnen bij 1.J.', 'Ahmed Alsamet is an interior designer, maker and founder of Alsamet Studio. Got an idea or just a sketch? Message us or stop by unit 1.J from early January.'],
+  about: ['Ahmed Alsamet is interieurontwerper, maker en oprichter van Alsamet Studio. Heb je een idee of alleen een schets? Stuur ons een appje.', 'Ahmed Alsamet is an interior designer, maker and founder of Alsamet Studio. Got an idea or just a sketch? Send us a message.'],
   action: ['App Alsamet Studio', 'Message Alsamet Studio']
 };
