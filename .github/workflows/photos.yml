@@ -1,0 +1,23 @@
+name: Remove deleted photos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency: photos
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _build/purge.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -z "$(git status --porcelain)" ] && exit 0
+          git config user.name "Photo dashboard"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -m "Remove photos deleted in the dashboard" && git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
