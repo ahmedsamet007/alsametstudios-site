@@ -3,11 +3,11 @@
 All words and picture choices live in this file. /h20/ and /h2o/ are separate and never touched."""
 import json, html, os, pathlib, sys, urllib.parse
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
-import i18n
+import i18n, digital
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '18'
+V = '19'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -23,7 +23,7 @@ def img(n, alt, sizes='100vw', eager=False, cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<img{c} src="/assets/img/{n}.webp" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {load}>'
 
-NAV = [('/projects/', 'Projects'), ('/photography/', 'Photography'), ('/identity/', 'Identity'), ('/360/', '360°'), ('/studio/', 'About')]
+NAV = [('/projects/', 'Projects'), ('/photography/', 'Photography'), ('/identity/', 'Identity'), ('/360/', '360°'), ('/digital/', 'Digital'), ('/studio/', 'About')]
 # Language bar, on top of every page. The English address is the page itself, the Dutch one sits under /nl/.
 GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.700 2.600 4 5.600 4 9s-1.300 6.400-4 9c-2.700-2.600-4-5.600-4-9s1.300-6.400 4-9Z"/></svg>'
 def lang(path, cur, cls='lang'):
@@ -425,6 +425,7 @@ home = f'''<div class="hero">
 
 <section><div class="head"><h2>Stand in the room before it exists</h2><p class="lead">A 360° view lets you look around the design in your browser, before anything is built.</p></div>
 {pano('apartment-living', ['apartment-living','majlis-villa','suite-bungalow','apartment-family'])}</section>
+<section><div class="digi"><div><h2>I also build the software that runs the room</h2><p class="lead">Stock systems with RFID, apps for shops, dashboards for restaurants. Six rooms you can step into and try.</p><a class="btn" href="/digital/">Step inside</a></div><a href="/digital/"><img src="/assets/digital/building.webp" width="1800" height="1200" loading="lazy" alt="Model of a building cut open, with a stockroom, a grocery shop, a restaurant, a community room, a workshop and a study"></a></div></section>
 <section class="tint photos"><div class="head"><h2>Through the lens</h2><p class="lead">Portraits, events, streets, food and products. <a class="link" href="/photography/">See all photography</a></p></div>
 {strip(HOME_STRIP)}</section>
 
@@ -487,6 +488,10 @@ body = f'''<div class="bhero"><div><div class="lg"><img src="/assets/logo/yamana
 <section><div class="head"><h2>Next from Yamanat</h2><p class="lead">Designs in development. Send a message if you want to be first.</p></div>
 <div class="tl">{fig('w7','yamanat-relief','Yemen in relief','Bab al-Yemen, Shibam, Marib and Aden on one wall.','58vw')}{fig('w5','yamanat-magnet','Relief magnets','The same landmarks, small enough for a fridge or a gift.','42vw')}</div></section>'''
 page('/yamanat/', 'Yamanat, cultural design house | Alsamet Studio', 'Qamariya windows and Yemeni design pieces by Yamanat, cast in gypsum and set with coloured glass.', body, footer('a Yamanat piece.', 'Where would you hang it?', 'Message Yamanat'), cls='brandpage', style='--bg:#4A2015;--fg:#F9EDD6;--b1:#D09C3B;--b2:#2a1008', og='yamanat-4.webp')
+
+# ------------------------------------------------------------------ digital
+page('/digital/', 'Digital solutions | Alsamet Studio', 'Stock systems with RFID, mobile apps, dashboards and smart tools by Ahmed Alsamet. Step into six rooms and try them.', digital.body(V), footer('an app or a stock system.', 'What should your shop be able to do?'), cls='digital', og='/assets/digital/share.jpg',
+     ld=f'\n<link rel="stylesheet" href="/assets/digital.css?v={V}"><script defer src="/assets/digital.js?v={V}"></script>')
 
 # ------------------------------------------------------------------ admin (Arabic, only for Ahmed's Google account)
 (ROOT/'admin').mkdir(exist_ok=True)

@@ -37,6 +37,6 @@ def dutch(doc):
     doc = re.sub(r'<(script|style)\b.*?</\1>', lambda m: keep.append(m[0]) or f'\0{len(keep)-1}\0', doc, flags=re.S)
     doc = re.sub(r'https://wa\.me/31681977222\?text=([^"]*)', msg, doc)
     doc = re.sub(r'(?<=>)([^<>]+)(?=<)', lambda m: tr(m[1]), doc)
-    doc = re.sub(r'(\b(?:alt|aria-label|content|data-cap)=")([^"]*)(?=")', lambda m: m[1] + tr(m[2]), doc)
+    doc = re.sub(r'(\b(?:alt|aria-label|content|data-cap|data-tab)=")([^"]*)(?=")', lambda m: m[1] + tr(m[2]), doc)
     doc = re.sub(r'href="(/[^"]*)', local, doc)
     return re.sub('\0(\\d+)\0', lambda m: keep[int(m[1])], doc).replace('<html lang="en">', '<html lang="nl">')

@@ -482,3 +482,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 html[lang=nl] :is(h1,h2,h3){overflow-wrap:break-word}
 @media (max-width:760px){.lang{justify-content:center}.lang.in{justify-content:flex-start}}
 @media print{.lang{display:none}}
+/* teaser on the home page */
+.digi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,96px);align-items:center}
+.digi img{border-radius:var(--r)}.digi p{margin:18px 0 26px}
+@media(max-width:900px){.digi{grid-template-columns:1fr}}
