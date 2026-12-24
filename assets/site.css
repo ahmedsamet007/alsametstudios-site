@@ -468,3 +468,5 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 .album b{margin-left:-.1em}
 .album.halloween i{color:#FF9D45}
 .zbar #leave{margin-left:auto}
+#years{flex-wrap:wrap}#years .chip{white-space:nowrap}
+@media (max-width:760px){#years{order:-1;flex-basis:100%;gap:8px}.zbar #count{order:0;flex-basis:auto;margin-right:auto}}

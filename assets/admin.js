@@ -8,7 +8,7 @@
   const I = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const TRASH = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', STAR = 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.500 9h.01', UP = 'M5 4h14M12 20V9m-5 5 5-5 5 5', HOME = 'm4 11 8-7 8 7v9h-5v-6H9v6H4z', BACK = 'M9 7 4 12l5 5M4 12h10a5 5 0 0 1 5 5v1', X = 'm6 6 12 12M18 6 6 18', EYE = 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5', LOCK = 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3';
   const many = n => n === 1 ? 'صورة وحدة' : n === 2 ? 'صورتين' : n < 11 ? `${n} صور` : `${n} صورة`;
-  const COVER = { z2026: 'z/7b52ce786ca43c1978', z2025: 'z/5fbecd139ec920f4b9', z2024: 'z/debdc52b1bf1a32e37' };
+  const COVER = { zh2026: 'z/99e5435f54b30a8548', z2026: 'z/7b52ce786ca43c1978', z2025: 'z/5fbecd139ec920f4b9', z2024: 'z/debdc52b1bf1a32e37' };
   let cats = [], home = '', st = {}, sec = 'people', sel = new Set(), order = [], last = null, zara = null;
 
   // ---------- saved settings

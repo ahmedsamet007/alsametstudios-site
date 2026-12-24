@@ -10,7 +10,7 @@
   const keep = (st, k, v) => { try { return v === undefined ? st.getItem(k) : v === null ? st.removeItem(k) : st.setItem(k, v); } catch { return null; } };
   const albums = $('#albums'), ALBUMS = [['2026', 'Christmas'], ['h2026', 'Halloween'], ['2025', 'Christmas'], ['2024', 'Christmas']];
   const word = y => ALBUMS.find(a => a[0] === y)[1], yr = y => y.slice(-4), name = y => `${word(y)} ${yr(y)}`;
-  const COVER = { 2026: '7b52ce786ca43c1978', 2025: '5fbecd139ec920f4b9', 2024: 'debdc52b1bf1a32e37' }; // the cover of each album; the dashboard can change it
+  const COVER = { h2026: '99e5435f54b30a8548', 2026: '7b52ce786ca43c1978', 2025: '5fbecd139ec920f4b9', 2024: 'debdc52b1bf1a32e37' }; // the cover of each album; the dashboard can change it
   let K, list, year, covers = {};
 
   const big = new Map(); // photo id -> promise of a blob url
