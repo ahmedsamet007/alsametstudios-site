@@ -7,7 +7,7 @@ import i18n, digital
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '23'
+V = '24'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -157,7 +157,7 @@ THUMB = {'people':('people-portraits',0),'studio':('studio',1),'events':('kings-
 for c in CATS:
     if THUMB[c['id']][1] not in PH[THUMB[c['id']][0]]: THUMB[c['id']] = c['lead'][0]
 def cover(cid, first, sizes, eager=True): return ph(*first, '', sizes, eager, f' data-cover="{cid}" data-try="{" ".join(pid(*x) for x in [first] + (CATS[0]["lead"] if cid == "home" else next(c for c in CATS if c["id"] == cid)["lead"]))}"')
-CATGRID = f'''<nav class="cats" aria-label="Photo sections"><a class="cat zlink" href="/photography/zara/"><span class="th zt"><b>Zara</b><i>{LOCK}</i></span><strong>Zara</strong><small>Private, store code</small></a>''' + ''.join(f'''<a class="cat" href="/photography/{c['id']}/"><span class="th">{cover(c['id'], THUMB[c['id']], '(max-width:760px) 50vw, 25vw')}</span><strong>{c['name']}</strong><small>{count(c, ' photos')}</small></a>''' for c in CATS) + '</nav>'
+CATGRID = f'''<nav class="cats" aria-label="Photo sections">''' + ''.join(f'''<a class="cat" href="/photography/{c['id']}/"><span class="th">{cover(c['id'], THUMB[c['id']], '(max-width:760px) 50vw, 25vw')}</span><strong>{c['name']}</strong><small>{count(c, ' photos')}</small></a>''' for c in CATS) + '<a class="cat zlink" href="/photography/zara/"><span class="th zt"><b>Zara</b><i>'+LOCK+'</i></span><strong>Zara</strong><small>Private, store code</small></a></nav>'
 bands = ''.join(f'''<section class="band" id="{x['id']}" style="--bg:{x['bg']};--fg:{x['fg']}"><div class="bt"><h2><a href="/photography/{x['id']}/">{x['name']}</a></h2><p>{x['line']}</p><a class="link" href="/photography/{x['id']}/">See all {count(x)}</a></div>
 {strip(x['lead'])}</section>''' for x in CATS)
 body = f'''<div class="page sheet"><h1>Photography</h1><p class="lead" style="margin:0">People, streets, food and products, photographed by Ahmed Alsamet in the Netherlands, Egypt and Malaysia.</p></div>
