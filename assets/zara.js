@@ -8,8 +8,9 @@
   const open = (key, buf) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
   const get = async u => { const r = await fetch(u); if (!r.ok) throw new Error('net'); return new Uint8Array(await r.arrayBuffer()); };
   const keep = (st, k, v) => { try { return v === undefined ? st.getItem(k) : v === null ? st.removeItem(k) : st.setItem(k, v); } catch { return null; } };
-  const albums = $('#albums'), YEARS = ['2026', '2025', '2024'];
-  const COVER = { 2026: '7b52ce786ca43c1978', 2025: '5fbecd139ec920f4b9', 2024: 'debdc52b1bf1a32e37' }; // the group photo of each year; the dashboard can change it
+  const albums = $('#albums'), ALBUMS = [['2026', 'Christmas'], ['h2026', 'Halloween'], ['2025', 'Christmas'], ['2024', 'Christmas']];
+  const word = y => ALBUMS.find(a => a[0] === y)[1], yr = y => y.slice(-4), name = y => `${word(y)} ${yr(y)}`;
+  const COVER = { 2026: '7b52ce786ca43c1978', 2025: '5fbecd139ec920f4b9', 2024: 'debdc52b1bf1a32e37' }; // the cover of each album; the dashboard can change it
   let K, list, year, covers = {};
 
   const big = new Map(); // photo id -> promise of a blob url
@@ -30,7 +31,7 @@
   const draw = y => {
     year = y; see.disconnect();
     [...tabs.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.y === (y || ''))); tabs.hidden = !y; albums.hidden = !!y; grid.hidden = !y;
-    $('#album').textContent = y ? `Christmas ${y}` : 'Zara Christmas'; $('#count').hidden = !y; if (!y) { grid.replaceChildren(); return; }
+    $('#album').textContent = y ? name(y) : 'Zara'; $('#count').hidden = !y; if (!y) { grid.replaceChildren(); return; }
     grid.replaceChildren(...list[y].map(([s, , w, h], i) => {
       const b = document.createElement('button'), im = document.createElement('img');
       b.type = 'button'; b.className = 'shot'; b.dataset.id = s; b.style.setProperty('--ar', (w / h).toFixed(3));
@@ -40,11 +41,11 @@
     $('#count').textContent = `${list[y].length} photos`;
   };
 
-  // the three years as albums
-  const shelf = () => albums.replaceChildren(...YEARS.filter(y => list[y].length).map(y => {
+  // the albums
+  const shelf = () => albums.replaceChildren(...ALBUMS.filter(([y]) => (list[y] || []).length).map(([y]) => {
     const b = document.createElement('button'), im = document.createElement('img'), p = list[y].find(x => 'z/' + x[0] === covers['z' + y]) || list[y].find(x => x[0] === COVER[y]) || list[y][0];
-    b.type = 'button'; b.className = 'album'; b.setAttribute('aria-label', `Christmas ${y}, ${list[y].length} photos`); im.alt = '';
-    b.innerHTML = `<span class="art" aria-hidden="true"><b>${y}</b><i>Christmas</i></span><small>${list[y].length} photos</small>`; b.prepend(im);
+    b.type = 'button'; b.className = 'album ' + word(y).toLowerCase(); b.setAttribute('aria-label', `${name(y)}, ${list[y].length} photos`); im.alt = '';
+    b.innerHTML = `<span class="art" aria-hidden="true"><b>${yr(y)}</b><i>${word(y)}</i></span><small>${list[y].length} photos</small>`; b.prepend(im);
     photo(p[0]).then(u => { im.src = u; return photo(p[1]); }).then(u => { im.src = u; }).catch(() => {});
     b.onclick = () => go(y); return b;
   }));
@@ -53,8 +54,8 @@
 
   const view = photoViewer({
     count: () => list[year].length, small: i => photo(list[year][i][0]), full: i => photo(list[year][i][1]),
-    caption: i => `Christmas ${year}, ${i + 1} of ${list[year].length}`,
-    file: i => `Zara-Christmas-${year}-${String(i + 1).padStart(3, '0')}.jpg`
+    caption: i => `${name(year)}, ${i + 1} of ${list[year].length}`,
+    file: i => `Zara-${word(year)}-${yr(year)}-${String(i + 1).padStart(3, '0')}.jpg`
   });
 
   const enter = async raw => {
@@ -65,7 +66,7 @@
       list[y] = list[y].filter(([s]) => !(st.hide || {})['z/' + s] && !(st.gone || {})['z/' + s]);
       const at = p => { const i = rank.indexOf('z/' + p[0]); return i < 0 ? 1e6 : i; }; list[y] = list[y].map((p, i) => [p, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).map(p => p[0]);
     }
-    tabs.replaceChildren(...['', ...YEARS].map(y => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.y = y; b.textContent = y || 'All years'; b.onclick = () => go(y); return b; }));
+    tabs.replaceChildren(...['', ...ALBUMS.map(a => a[0]).filter(y => (list[y] || []).length)].map(y => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.y = y; b.textContent = y ? (word(y) === 'Halloween' ? 'Halloween' : yr(y)) : 'All albums'; b.onclick = () => go(y); return b; }));
     $('#lock').hidden = true; room.hidden = false; shelf(); draw((history.state && history.state.album) || null); scrollTo(0, 0);
   };
   $('#leave').onclick = () => { keep(sessionStorage, 'zara-open', null); location.reload(); };

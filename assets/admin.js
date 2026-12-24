@@ -61,11 +61,11 @@
   const src = (id, big) => isZ(id) ? secret(big ? zara.full[id] : id.slice(2)) : Promise.resolve(`/assets/photo/${id}${big ? '' : '-s'}.webp`);
   const sorted = ids => [...st.first.filter(x => ids.includes(x)), ...ids.filter(x => !st.first.includes(x))];
   const cover = c => { const id = st.cover[c.id]; return id && !off(id) ? id : !off(c.cover) ? c.cover : c.sets.flatMap(s => s[1]).find(x => !off(x)); };
-  const zcover = k => { const id = st.cover[k]; return id && !off(id) ? id : !off(COVER[k]) ? COVER[k] : (zara.years[k.slice(1)].map(p => 'z/' + p[0]).find(x => !off(x))); };
+  const zcover = k => { const id = st.cover[k]; return id && !off(id) ? id : !off(COVER[k]) ? COVER[k] : ((zara.years[k.slice(1)] || []).map(p => 'z/' + p[0]).find(x => !off(x))); };
   const homeNow = () => st.cover.home && !off(st.cover.home) ? st.cover.home : home;
   const sets = () => {
     if (sec === 'trash') return [['', Object.keys(st.hide).filter(id => !(id in st.gone) && (!isZ(id) || (zara && zara.full[id]))).sort((a, b) => st.hide[b] - st.hide[a])]];
-    if (sec[0] === 'z') return zara ? [['', sorted(zara.years[sec.slice(1)].map(p => 'z/' + p[0])).filter(id => !off(id))]] : [];
+    if (sec[0] === 'z') return zara ? [['', sorted((zara.years[sec.slice(1)] || []).map(p => 'z/' + p[0])).filter(id => !off(id))]] : [];
     return cats.find(c => c.id === sec).sets.map(([t, ids]) => [t, sorted(ids).filter(id => !off(id))]).filter(s => s[1].length);
   };
 
@@ -104,7 +104,7 @@
     if (order.length) $('#info').textContent = n ? `محدد ${many(n)} من ${order.length}` : `${many(order.length)}. اضغط عشان تحدد`;
   };
   const draw = () => {
-    const nav = [...cats.map(c => [c.id, AR[c.id], c.sets.flatMap(s => s[1]).filter(id => !off(id)).length, cover(c)]), ...['2026', '2025', '2024'].map(y => ['z' + y, 'زارا ' + y, zara ? zara.years[y].filter(p => !off('z/' + p[0])).length : 'مقفل', null]), ['trash', 'المحذوفات', Object.keys(st.hide).filter(id => !(id in st.gone)).length, null]];
+    const nav = [...cats.map(c => [c.id, AR[c.id], c.sets.flatMap(s => s[1]).filter(id => !off(id)).length, cover(c)]), ...[['2026', 'زارا 2026'], ['h2026', 'هالوين 2026'], ['2025', 'زارا 2025'], ['2024', 'زارا 2024']].map(([y, t]) => ['z' + y, t, zara ? (zara.years[y] || []).filter(p => !off('z/' + p[0])).length : 'مقفل', null]), ['trash', 'المحذوفات', Object.keys(st.hide).filter(id => !(id in st.gone)).length, null]];
     const old = $('#secs').scrollLeft;
     $('#secs').replaceChildren(...nav.map(([id, t, n, c]) => {
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-current', id === sec); b.innerHTML = `<i>${c ? `<img alt="" src="/assets/photo/${c}-s.webp">` : I(id === 'trash' ? TRASH : LOCK)}</i><b>${t}</b><small>${n}</small>`;

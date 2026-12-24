@@ -5,7 +5,7 @@ import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '13'
+V = '14'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -137,12 +137,12 @@ HOME_STRIP = [x for x in [('people-portraits', 0), ('streets-world', 0), ('studi
 SHOOT = ('a photo shoot.', 'Want to be in the next one?')
 
 LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
-DOOR = f'''<div class="door"><a class="zlink" href="/photography/zara/">{LOCK}<span><b>Zara Christmas 2024, 2025 and 2026</b>Private photos. You need the store code.</span><i>Open</i></a></div>'''
+DOOR = f'''<div class="door"><a class="zlink" href="/photography/zara/">{LOCK}<span><b>Zara Christmas</b>Private photos. You need the store code.</span><i>Open</i></a></div>'''
 THUMB = {'people':('people-portraits',0),'studio':('studio',1),'events':('kings-day',23),'streets':('streets-world',0),'food':('food-restaurants',2),'products':('products',1),'aerial':('aerial',1)}
 for c in CATS:
     if THUMB[c['id']][1] not in PH[THUMB[c['id']][0]]: THUMB[c['id']] = c['lead'][0]
 def cover(cid, first, sizes, eager=True): return ph(*first, '', sizes, eager, f' data-cover="{cid}" data-try="{" ".join(pid(*x) for x in [first] + (CATS[0]["lead"] if cid == "home" else next(c for c in CATS if c["id"] == cid)["lead"]))}"')
-CATGRID = f'''<nav class="cats" aria-label="Photo sections"><a class="cat zlink" href="/photography/zara/"><span class="th zt"><b>Zara</b><i>{LOCK}</i></span><strong>Zara Christmas</strong><small>Private, store code</small></a>''' + ''.join(f'''<a class="cat" href="/photography/{c['id']}/"><span class="th">{cover(c['id'], THUMB[c['id']], '(max-width:760px) 50vw, 25vw')}</span><strong>{c['name']}</strong><small>{count(c, ' photos')}</small></a>''' for c in CATS) + '</nav>'
+CATGRID = f'''<nav class="cats" aria-label="Photo sections"><a class="cat zlink" href="/photography/zara/"><span class="th zt"><b>Zara</b><i>{LOCK}</i></span><strong>Zara</strong><small>Private, store code</small></a>''' + ''.join(f'''<a class="cat" href="/photography/{c['id']}/"><span class="th">{cover(c['id'], THUMB[c['id']], '(max-width:760px) 50vw, 25vw')}</span><strong>{c['name']}</strong><small>{count(c, ' photos')}</small></a>''' for c in CATS) + '</nav>'
 bands = ''.join(f'''<section class="band" id="{x['id']}" style="--bg:{x['bg']};--fg:{x['fg']}"><div class="bt"><h2><a href="/photography/{x['id']}/">{x['name']}</a></h2><p>{x['line']}</p><a class="link" href="/photography/{x['id']}/">See all {count(x)}</a></div>
 {strip(x['lead'])}</section>''' for x in CATS)
 body = f'''<div class="page sheet"><h1>Photography</h1><p class="lead" style="margin:0">People, streets, food and products, photographed by Ahmed Alsamet in the Netherlands, Egypt and Malaysia.</p></div>
@@ -165,20 +165,20 @@ for i, c in enumerate(CATS):
     page(f'/photography/{c["id"]}/', f'{c["name"]}, photography | Alsamet Studio', c['line'], body, footer(*SHOOT), lb=True, cls='photo', og=f'/assets/photo/{a0}/{f'{i0:03d}'}-s.webp')
 
 body = f'''<div class="gatewrap" id="lock"><img class="gpic" src="/assets/photo/glasses.webp" width="1600" height="1067" alt=""><div class="gbox">
-<h1>Zara Christmas</h1><p class="yrs">2024, 2025 and 2026</p>
+<h1>Zara</h1><p class="yrs">Christmas 2024, 2025 and 2026</p>
 <div class="note">{LOCK}<p><b>These photos are private.</b> Please do not share or publish them. If I ever want to use one for my portfolio or marketing, I will ask the people in it first.</p></div>
 <form id="gate" novalidate><label for="code">Password</label><input id="code" name="code" type="text" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="hint gate-msg" required><p id="hint">(store code)</p>
 <button class="btn" type="submit">Open the photos</button><p id="gate-msg" role="status"></p></form>
 
 </div></div>
-<div id="room" hidden><div class="page"><h1 id="album">Zara Christmas</h1><div class="zbar"><div id="years" class="yearset" role="group" aria-label="Choose a year"></div><p id="count" role="status"></p><button type="button" class="link" id="leave">Lock again</button></div></div>
+<div id="room" hidden><div class="page"><h1 id="album">Zara</h1><div class="zbar"><div id="years" class="yearset" role="group" aria-label="Choose an album"></div><p id="count" role="status"></p><button type="button" class="link" id="leave">Lock again</button></div></div>
 <div class="note wide">{LOCK}<p><b>These photos are private.</b> Please do not share or publish them. If I ever want to use one for my portfolio or marketing, I will ask the people in it first.</p></div>
 <div id="albums"></div>
 <div class="jg" id="grid" hidden></div>
 <div class="nextp"><a class="n" href="/photography/"><span class="lab">More of my work</span>All photography</a></div></div>
 <noscript><p class="page">This page needs JavaScript to unlock the photos.</p></noscript>
 <script defer src="/assets/zara.js?v={V}"></script>'''
-page('/photography/zara/', 'Zara Christmas, private | Alsamet Studio', 'Private photos. You need the store code.', body, footer(*SHOOT), lb=True, cls='photo zara', og='/assets/photo/og.jpg', hide=True)
+page('/photography/zara/', 'Zara, private | Alsamet Studio', 'Private photos. You need the store code.', body, footer(*SHOOT), lb=True, cls='photo zara', og='/assets/photo/og.jpg', hide=True)
 
 # ------------------------------------------------------------------ projects
 P = [
