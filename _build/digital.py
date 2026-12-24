@@ -44,7 +44,7 @@ def chips(parts): return '<span class="parts">' + ''.join(f'<span>{icon(k)}<b>{n
 GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
 def bands(items, tag='h2'):
-    return '<div class="bands">' + ''.join(f'<a class="band2 g-{i}" data-lines="{i}" href="/digital/{p}/" style="view-transition-name:b-{i}"><{tag}>{t}</{tag}>{drawing(i)}<div><p>{x}</p>{chips(parts)}</div><span class="go2">{GO}</span></a>' for i, p, t, n, x, parts, _ in items) + '</div>'
+    return '<div class="sysb">' + ''.join(f'<a class="band2 g-{i}" data-lines="{i}" href="/digital/{p}/" style="view-transition-name:b-{i}"><{tag}>{t}</{tag}>{drawing(i)}<div><p>{x}</p>{chips(parts)}</div><span class="go2">{GO}</span></a>' for i, p, t, n, x, parts, _ in items) + '</div>'
 def index():
     return f'''<div class="dg"><h1>Digital solutions</h1><p class="lead">Systems I design and build, from the first drawing to the working app. Open one and use it.</p></div>
 {bands(SOL)}'''

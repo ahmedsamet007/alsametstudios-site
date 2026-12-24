@@ -483,7 +483,7 @@ html[lang=nl] :is(h1,h2,h3){overflow-wrap:break-word}
 @media (max-width:760px){.lang{justify-content:center}.lang.in{justify-content:flex-start}}
 @media print{.lang{display:none}}
 /* digital solutions: one glowing banner per system. The lines are drawn by lines.js */
-.bands{display:grid;gap:clamp(10px,.9vw,14px);padding:0 clamp(10px,1.5vw,26px)}
+.sysb{display:grid;gap:clamp(10px,.9vw,14px);padding:0 clamp(10px,1.5vw,26px)}
 .band2,.sol{position:relative;isolation:isolate;overflow:hidden;overflow:clip;color:#fff;background:radial-gradient(70% 150% at 26% 50%,rgb(var(--gl)/.34),rgb(var(--gl)/0) 72%),var(--nt)}
 .band2 canvas,.sol canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .band2::before,.sol::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(from var(--nt) r g b/.34) 0%,rgb(from var(--nt) r g b/.3) 30%,rgb(from var(--nt) r g b/.74) 40%,rgb(from var(--nt) r g b/.88) 62%,rgb(from var(--nt) r g b/.86) 84%,rgb(from var(--nt) r g b/.5) 100%)}
