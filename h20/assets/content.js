@@ -6,21 +6,18 @@ const studio = {
   instagram: '[INSTAGRAM_HANDLE]', // replace with your handle, with or without @
   offer: {
     always: '10%', first: '20%', people: 15,
-    heading: ['Burenvoordeel', 'Neighbour perks'],
+    heading: ['Voordeel', 'Perks'],
     standard: ['Altijd korting', 'Off every order'],
-    permanent: ['Voor alle huurders en medewerkers van H20, op alles wat we maken.', 'For every H20 tenant and employee, on everything we make.'],
+    permanent: ['Voor iedereen met de kalender, op alles wat we maken.', 'For everyone with the calendar, on everything we make.'],
     special: ['Op je eerste bestelling', 'Off your first order'],
     early: ['Voor de eerste {n} mensen die Alsamet Studio een bericht sturen via WhatsApp.', 'For the first {n} people to message Alsamet Studio on WhatsApp.']
   },
-  message: ['Hoi Alsamet Studio! Ik werk bij [bedrijf] op H20. Ik heb de kalender gekregen en wil graag meer weten.', "Hi Alsamet Studio! I'm from [company] at H20. I got the calendar and I'd like to know more."],
-  refillMessage: ['Hoi Alsamet Studio! Ik werk bij [bedrijf] op H20. Mag ik een gratis navulling van de kaderstickers voor mijn kalender?', "Hi Alsamet Studio! I'm from [company] at H20. Could I get a free refill of the frame stickers for my calendar?"],
+  message: ['Hoi Alsamet Studio! Ik heb de kalender gekregen en wil graag meer weten.', "Hi Alsamet Studio! I got the calendar and I'd like to know more."],
+  refillMessage: ['Hoi Alsamet Studio! Mag ik een gratis navulling van de kaderstickers voor mijn kalender?', "Hi Alsamet Studio! Could I get a free refill of the frame stickers for my calendar?"],
   top: ['Terug naar boven', 'Back to top'],
   nav: ['Door de studio', 'Studio tour'],
   intro: ['Welkom', 'Welcome'],
-  place: ['Voor onze buren', 'For our neighbours'],
-  hello: ['Hoi buren!', 'Hi neighbours!'],
-  introLine: ['Je nieuwe buren van', 'Your new neighbours at'],
-  unit: ['Alsamet Studio', 'Alsamet Studio'],
+  hello: ['H20', 'H20'],
   pitch: ['Van teamkleding tot awards en relatiegeschenken. We maken bijna alles op maat.', 'Teamwear, awards and corporate gifts. We can customize almost anything.'],
   heroAlt: ['Welkomstpakket met pet, T-shirt, pen, notitieboek, fles en houten onderzetters in één huisstijl.', 'A matching cap, T-shirt, pen, notebook, bottle and wooden coasters in one welcome kit.'],
   deskAlt: ['Een pakket voor een game-event met badge, stickers, notitieboek en bedrukte tas.', 'A gaming event pack with a badge, stickers, notebook and printed tote.'],
@@ -28,7 +25,7 @@ const studio = {
   directory: ['Alle collecties', 'All collections'],
   close: ['Sluiten', 'Close'],
   tour: ['Wat we maken', 'What we make'],
-  perks: ['H20-voordeel', 'H20 perks'],
+  perks: ['Voordeel', 'Perks'],
   details: ['Bekijk details','View details'],
   zoom: ['Vergroten','Zoom in'],
   fit: ['Hele foto','Fit image'],
@@ -126,7 +123,7 @@ const studio = {
       short: ["Interieurs","Interiors"],
       alt: ["Voorbeeld van een kantoorontwerp met plattegrond, 3D-visualisatie en materiaalstalen.","An illustrative office design with a floor plan, 3D visualisation and material samples."] }
   ],
-  business: ['Voor bedrijven op H20','For businesses at H20'],
+  business: ['Ideeën','Ideas'],
   ideas: ['Stel je eigen pakket samen.', 'Build your own kit.'],
   examples: [
     [['Voor je team','For your team'],['Verwelkom nieuwe collega’s met een T-shirt, een pet en een notitieboek met hun naam.', 'Welcome new colleagues with a T-shirt, a cap and a notebook with their name on it.']],
@@ -139,6 +136,6 @@ const studio = {
   legend: [['Deadline','Deadline'],['Meeting','Meeting'],['Vakantie / vrij','Holiday / time off'],['Borrel / event','Drinks / event'],['Verjaardag','Birthday'],['Launch / belangrijk','Launch / important']],
   refillButton: ['Gratis navulling aanvragen', 'Get a free refill'],
   contact: ['Even kennismaken?', 'Say hello?'],
-  about: ['Ahmed Alsamet is interieurontwerper, maker en oprichter van Alsamet Studio. Heb je een idee of alleen een schets? Stuur ons een appje.', 'Ahmed Alsamet is an interior designer, maker and founder of Alsamet Studio. Got an idea or just a sketch? Send us a message.'],
+  about: ['Ahmed Alsamet is interieurontwerper en maker. Heb je een idee of alleen een schets? Stuur ons een appje.', 'Ahmed Alsamet is an interior designer and maker. Got an idea or just a sketch? Send us a message.'],
   action: ['App Alsamet Studio', 'Message Alsamet Studio']
 };
