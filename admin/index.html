@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الصور | Alsamet Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2B364D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/admin.css?v=6">
+<script defer src="/assets/viewer.js?v=6"></script>
+<script defer src="/assets/admin-auth.js?v=6"></script>
+<script defer src="/assets/admin.js?v=6"></script>
+</head>
+<body class="adm">
+<main id="door" class="door">
+  <img src="/assets/logo/alsamet-light.svg" width="190" height="47" alt="Alsamet Studio">
+  <h1>لوحة الصور</h1>
+  <p>اختار غلاف كل قسم واحذف الصور اللي ما تعجبك.</p>
+  <button type="button" id="enter" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.4h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2Z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.700l-3.600-2.800a6.700 6.700 0 0 1-10-3.500H2v2.900A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.700 14a6.600 6.600 0 0 1 0-4.200V7H2a11 11 0 0 0 0 9.900L5.700 14Z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.700l3.200-3.200A11 11 0 0 0 2 7l3.700 2.900A6.600 6.600 0 0 1 12 5.400Z"/></svg><span>ادخل بحساب جوجل</span></button>
+  <p id="door-msg" role="status"></p>
+</main>
+<div id="app" hidden>
+  <header class="top"><strong>لوحة الصور</strong><p id="state" role="status"></p><a href="/photography/" target="_blank" rel="noopener">افتح الموقع</a><button type="button" id="leave">خروج</button></header>
+  <nav id="secs" aria-label="الأقسام"></nav>
+  <main id="work">
+    <div class="head"><div><h1 id="name"></h1><p id="info"></p></div><button type="button" id="all"></button></div>
+    <form id="gate" hidden><label for="code">اكتب ستور كود عشان تفتح صور زارا</label><div><input id="code" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr"><button>افتح</button></div><p id="gate-msg" role="status"></p></form>
+    <div id="photos"></div>
+  </main>
+  <div id="bar" role="toolbar" aria-label="الصور المحددة" hidden></div>
+  <div id="toast" role="status" hidden><span></span><button type="button">تراجع</button></div>
+</div>
+<dialog id="ask"><h2></h2><p></p><div><button type="button" class="yes"></button><button type="button" class="no">إلغاء</button></div></dialog>
+<dialog class="lb" aria-label="Photo viewer"><div class="bar"><p role="status"></p><div><button type="button" class="zoom" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button><button type="button" class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="stage"><img alt=""></div><div class="tools"><button type="button" class="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="dl" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></button><button type="button" class="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></dialog>
+</body>
+</html>

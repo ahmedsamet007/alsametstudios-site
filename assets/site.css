@@ -442,3 +442,4 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 .zt svg{width:46%;height:46%;fill:none;stroke:#27324A;stroke-width:1.9;stroke-linecap:round}
 @media(max-width:1000px){.cats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.cat .th{aspect-ratio:1/1}}
+.sync .jg,.sync .cats .th img,.sync .strip,.sync [data-cover]{visibility:hidden}

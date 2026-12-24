@@ -46,6 +46,11 @@
   const enter = async raw => {
     K = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     list = JSON.parse(new TextDecoder().decode(await open(K, await get('list.bin'))));
+    const st = await window.photoSetup().catch(err => { const c = keep(localStorage, 'photo-setup'); if (c) return JSON.parse(c); throw err; }), rank = st.first || [];
+    for (const y in list) {
+      list[y] = list[y].filter(([s]) => !(st.hide || {})['z/' + s] && !(st.gone || {})['z/' + s]);
+      const at = p => { const i = rank.indexOf('z/' + p[0]); return i < 0 ? 1e6 : i; }; list[y] = list[y].map((p, i) => [p, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).map(p => p[0]);
+    }
     tabs.replaceChildren(...['2026', '2025', '2024'].map(y => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.y = y; b.textContent = y; b.onclick = () => draw(y); return b; }));
     $('#lock').hidden = true; room.hidden = false; draw('2026'); scrollTo(0, 0);
   };

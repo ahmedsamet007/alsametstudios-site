@@ -5,7 +5,7 @@ import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '5'
+V = '6'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -80,7 +80,7 @@ def page(path, title, desc, body, foot=None, lb=False, style='', cls='', og='og.
 <link rel="stylesheet" href="/assets/site.css?v={V}">
 {f'<script defer src="/assets/viewer.js?v={V}"></script>' if lb else ''}<script defer src="/assets/site.js?v={V}"></script>{ld}
 </head>
-<body{f' class="{cls}"' if cls else ''}{f' style="{style}"' if style else ''}>
+<body{f' class="{(cls + (" sync" if "data-id=" in body or "data-cover=" in body else "")).strip()}"' if cls or "data-cover=" in body else ''}{f' style="{style}"' if style else ''}>
 {header(path)}
 <main id="main">
 {body}
@@ -97,7 +97,9 @@ def page(path, title, desc, body, foot=None, lb=False, style='', cls='', og='og.
 # ------------------------------------------------------------------ photography
 # Photos live in /assets/photo/<album>/. Sizes are in _build/photos.json. The private galleries are sealed
 # separately (see /photography/zara/) and nothing about them is readable in this repo.
-PH = json.loads((ROOT/'_build/photos.json').read_text())
+RAW = json.loads((ROOT/'_build/photos.json').read_text())
+PH = {k: {int(x[0]): x for x in v if (ROOT/f'assets/photo/{k}/{x[0]}.webp').exists()} for k, v in RAW.items()}
+pid = lambda k, i: f'{k}/{i:03d}'
 CATS = [
  dict(id='people', name='People', line='Portraits on the street, in the park and in front of a wall somewhere, from Amsterdam to Kuala Lumpur.', bg='#F2D3C0', fg='#2B120A',
   series=[('Portraits','people-portraits'),('Dream coming true','dream'),('New Amsterdam','new-amsterdam'),('Outdoors','outdoors'),('Fashion','people-fashion')],
@@ -121,24 +123,29 @@ CATS = [
 for c in CATS: c['n'] = sum(len(PH[k]) for _, k in c['series'])
 HOME_OF = {k: c['id'] for c in CATS for _, k in c['series']}
 CN = {c['id']: c['name'] for c in CATS}
-def ph(album, i, alt='', sizes='50vw', eager=False):
+for c in CATS: c['lead'] = [x for x in c['lead'] if x[1] in PH[x[0]]] or [(k, i) for _, k in c['series'] for i in PH[k]][:5]
+def count(c, word=''): return f'<span data-count="{" ".join(k for _, k in c["series"])}" data-n="{c["n"]}" data-out="{" ".join(pid(k, int(x[0])) for _, k in c["series"] for x in RAW[k] if int(x[0]) not in PH[k])}">{c["n"]}</span>{word}'
+def ph(album, i, alt='', sizes='50vw', eager=False, extra=''):
     f, w, h, sw = PH[album][i]
     b = f'/assets/photo/{album}/{f}'
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="{b}-s.webp" srcset="{b}-s.webp {sw}w, {b}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {load}>'
+    return f'<img{extra} src="{b}-s.webp" srcset="{b}-s.webp {sw}w, {b}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {load}>'
 def far(album, i): return PH[album][i][1] / PH[album][i][2]
 def strip(items):
     tot = sum(far(*x) for x in items)
-    return '<div class="strip">' + ''.join(f'<a href="/photography/{HOME_OF[a]}/" style="--ar:{far(a,i):.3f}" aria-label="{e(CN[HOME_OF[a]])}">{ph(a, i, "", f"(max-width:760px) 60vw, {round(100*far(a,i)/tot)}vw")}</a>' for a, i in items) + '</div>'
-HOME_PHOTO = ('dream', 0)
-HOME_STRIP = [('people-portraits', 0), ('streets-world', 0), ('studio', 3), ('food-restaurants', 2), ('products', 5)]
+    return '<div class="strip">' + ''.join(f'<a href="/photography/{HOME_OF[a]}/" data-id="{pid(a,i)}" style="--ar:{far(a,i):.3f}" aria-label="{e(CN[HOME_OF[a]])}">{ph(a, i, "", f"(max-width:760px) 60vw, {round(100*far(a,i)/tot)}vw")}</a>' for a, i in items) + '</div>'
+HOME_PHOTO = next(x for x in [('dream', 0), ('people-portraits', 0)] + CATS[0]['lead'] if x[1] in PH[x[0]])
+HOME_STRIP = [x for x in [('people-portraits', 0), ('streets-world', 0), ('studio', 3), ('food-restaurants', 2), ('products', 5)] if x[1] in PH[x[0]]]
 SHOOT = ('a photo shoot.', 'Want to be in the next one?')
 
 LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
 DOOR = f'''<div class="door"><a class="zlink" href="/photography/zara/">{LOCK}<span><b>Zara Christmas 2024, 2025 and 2026</b>Private, for my colleagues. You need the store code.</span><i>Open</i></a></div>'''
 THUMB = {'people':('people-portraits',0),'studio':('studio',1),'events':('kings-day',23),'streets':('streets-world',0),'food':('food-restaurants',2),'products':('products',1),'aerial':('aerial',1)}
-CATGRID = f'''<nav class="cats" aria-label="Photo sections"><a class="cat zlink" href="/photography/zara/"><span class="th zt"><b>Zara</b><i>{LOCK}</i></span><strong>Zara Christmas</strong><small>Private, store code</small></a>''' + ''.join(f'''<a class="cat" href="/photography/{c['id']}/"><span class="th">{ph(*THUMB[c['id']], '', '(max-width:760px) 50vw, 25vw', True)}</span><strong>{c['name']}</strong><small>{c['n']} photos</small></a>''' for c in CATS) + '</nav>'
-bands = ''.join(f'''<section class="band" id="{x['id']}" style="--bg:{x['bg']};--fg:{x['fg']}"><div class="bt"><h2><a href="/photography/{x['id']}/">{x['name']}</a></h2><p>{x['line']}</p><a class="link" href="/photography/{x['id']}/">See all {x['n']}</a></div>
+for c in CATS:
+    if THUMB[c['id']][1] not in PH[THUMB[c['id']][0]]: THUMB[c['id']] = c['lead'][0]
+def cover(cid, first, sizes, eager=True): return ph(*first, '', sizes, eager, f' data-cover="{cid}" data-try="{" ".join(pid(*x) for x in [first] + (CATS[0]["lead"] if cid == "home" else next(c for c in CATS if c["id"] == cid)["lead"]))}"')
+CATGRID = f'''<nav class="cats" aria-label="Photo sections"><a class="cat zlink" href="/photography/zara/"><span class="th zt"><b>Zara</b><i>{LOCK}</i></span><strong>Zara Christmas</strong><small>Private, store code</small></a>''' + ''.join(f'''<a class="cat" href="/photography/{c['id']}/"><span class="th">{cover(c['id'], THUMB[c['id']], '(max-width:760px) 50vw, 25vw')}</span><strong>{c['name']}</strong><small>{count(c, ' photos')}</small></a>''' for c in CATS) + '</nav>'
+bands = ''.join(f'''<section class="band" id="{x['id']}" style="--bg:{x['bg']};--fg:{x['fg']}"><div class="bt"><h2><a href="/photography/{x['id']}/">{x['name']}</a></h2><p>{x['line']}</p><a class="link" href="/photography/{x['id']}/">See all {count(x)}</a></div>
 {strip(x['lead'])}</section>''' for x in CATS)
 body = f'''<div class="page sheet"><h1>Photography</h1><p class="lead" style="margin:0">People, streets, food and products, photographed by Ahmed Alsamet in the Netherlands, Egypt and Malaysia.</p></div>
 {CATGRID}
@@ -149,15 +156,15 @@ for i, c in enumerate(CATS):
     nx, k0, out = CATS[(i+1) % len(CATS)], 0, ''
     for t, key in c['series']:
         g = ''
-        for j in range(len(PH[key])):
+        for j in PH[key]:
             k0 += 1
-            g += f'<button type="button" class="shot" style="--ar:{far(key,j):.3f}" data-full="/assets/photo/{key}/{PH[key][j][0]}.webp" data-cap="{e(t or c["name"])}, {k0} of {c["n"]}" aria-label="Open photo {k0} of {c["n"]}">{ph(key, j, f"{t or c['name']}, photo {j+1}", "(max-width:760px) 50vw, 30vw", k0 < 4)}</button>'
+            g += f'<button type="button" class="shot" data-id="{pid(key,j)}" style="--ar:{far(key,j):.3f}" data-full="/assets/photo/{key}/{PH[key][j][0]}.webp" data-cap="{e(t or c["name"])}" aria-label="Open photo {k0}">{ph(key, j, f"{t or c['name']}, photo {j+1}", "(max-width:760px) 50vw, 30vw", k0 < 4)}</button>'
         out += (f'<h2 class="sh">{t}</h2>' if len(c['series']) > 1 else '') + f'<div class="jg">{g}</div>'
     body = f'''<div class="ahead" style="--bg:{c['bg']};--fg:{c['fg']}"><h1>{c['name']}</h1><p class="lead">{c['line']}</p></div>
 {DOOR if c['id'] == 'events' else ''}{out}
 <div class="nextp"><a class="n" href="/photography/{nx['id']}/"><span class="lab">Next</span>{nx['name']}</a><a class="link" href="/photography/">All photography</a></div>'''
     a0, i0 = c['lead'][0]
-    page(f'/photography/{c["id"]}/', f'{c["name"]}, photography | Alsamet Studio', c['line'], body, footer(*SHOOT), lb=True, cls='photo', og=f'/assets/photo/{a0}/{PH[a0][i0][0]}-s.webp')
+    page(f'/photography/{c["id"]}/', f'{c["name"]}, photography | Alsamet Studio', c['line'], body, footer(*SHOOT), lb=True, cls='photo', og=f'/assets/photo/{a0}/{f'{i0:03d}'}-s.webp')
 
 body = f'''<div class="gatewrap" id="lock"><img class="gpic" src="/assets/photo/glasses.webp" width="1600" height="1067" alt=""><div class="gbox">
 <h1>Zara Christmas</h1><p class="yrs">2024, 2025 and 2026</p>
@@ -318,7 +325,7 @@ home = f'''<div class="hero">
   <div><p class="lead">Alsamet Studio is the studio of Ahmed Alsamet: interior design for restaurants, shops, offices and homes, and photography of people, places and food.</p></div></div>
   <div class="two">
     <a href="/projects/"><div class="ph"><img src="/assets/img/room.webp" width="1672" height="941" alt="Restaurant wall with timber ceiling, relief panels of Yemeni landmarks and coloured qamariya windows, design render" fetchpriority="high"></div><h2>Interior design</h2><p>Layout, 3D and construction drawings. Shown: Diwan Al-Yemen, a proposal for Amsterdam.</p></a>
-    <a href="/photography/"><div class="ph">{ph(*HOME_PHOTO, alt="Portrait by Ahmed Alsamet", sizes="(max-width:760px) 100vw, 38vw", eager=True)}</div><h2>Photography</h2><p>{sum(c["n"] for c in CATS)} pictures: people, studio, events, streets, food, products and views from above.</p></a>
+    <a href="/photography/"><div class="ph">{cover('home', HOME_PHOTO, '(max-width:760px) 100vw, 38vw')}</div><h2>Photography</h2><p>People, studio, events, streets, food, products and views from above.</p></a>
   </div>
 </div>
 
@@ -426,6 +433,11 @@ body = f'''<div class="bhero"><div><div class="lg"><img src="/assets/logo/yamana
 <div class="tl">{fig('w7','yamanat-relief','Yemen in relief','Bab al-Yemen, Shibam, Marib and Aden on one wall.','58vw')}{fig('w5','yamanat-magnet','Relief magnets','The same landmarks, small enough for a fridge or a gift.','42vw')}</div></section>'''
 page('/yamanat/', 'Yamanat, cultural design house | Alsamet Studio', 'Qamariya windows and Yemeni design pieces by Yamanat, cast in gypsum and set with coloured glass.', body, footer('a Yamanat piece.', 'Where would you hang it?', 'Message Yamanat'), cls='brandpage', style='--bg:#4A2015;--fg:#F9EDD6;--b1:#D09C3B;--b2:#2a1008', og='yamanat-4.webp')
 
+# ------------------------------------------------------------------ admin (Arabic, only for Ahmed's Google account)
+(ROOT/'admin').mkdir(exist_ok=True)
+(ROOT/'admin/photos.json').write_text(json.dumps([{'id': c['id'], 'cover': pid(*THUMB[c['id']]), 'sets': [[t, [pid(k, i) for i in PH[k]]] for t, k in c['series']]} for c in CATS] + [{'id': 'home', 'cover': pid(*HOME_PHOTO)}]))
+(ROOT/'admin/index.html').write_text((ROOT/'_build/admin.html').read_text().replace('{V}', V).replace('{LB}', LB))
+
 # ------------------------------------------------------------------ 404, sitemap, robots
 nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Alsamet Studio</title><meta name="robots" content="noindex">
@@ -434,5 +446,5 @@ nf = f'''<!doctype html>
 <body>{header('/404')}<main id="main"><div class="page"><h1>This page has moved out</h1><p class="lead">The address may be from our old website. The projects are all still here.</p><p style="margin-top:28px"><a class="btn" href="/projects/">See the projects</a></p></div></main>{footer()}</body></html>'''
 (ROOT/'404.html').write_text(nf)
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in sorted(PAGES)) + '</urlset>\n')
-(ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /_build/\nSitemap: {SITE}/sitemap.xml\n')
+(ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /_build/\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n')
 print(len(PAGES), 'pages')

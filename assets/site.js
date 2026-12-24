@@ -1,3 +1,9 @@
+// Reads the public photo settings (only Ahmed's account can change them).
+window.photoSetup = async () => {
+  const r = await fetch('https://firestore.googleapis.com/v1/projects/alsamet-website/databases/(default)/documents/site/photos?key=AIzaSyDavzFPvrelUTJjECUuDicQv9W2heaxKD0', { cache: 'no-store' });
+  const st = r.status === 404 ? {} : r.ok ? JSON.parse((await r.json()).fields.data.stringValue) : null; if (!st) throw new Error('setup');
+  try { localStorage.setItem('photo-setup', JSON.stringify(st)); } catch { /* private mode */ } return st;
+};
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,11 +46,30 @@
     $$('[data-kind]').forEach(p => p.hidden = b.dataset.f !== 'all' && !p.dataset.kind.split(' ').includes(b.dataset.f));
   });
 
+  // What Ahmed changed in the dashboard: deleted photos, covers and photos to show first.
+  const setup = st => {
+    const off = id => (st.hide && st.hide[id]) || (st.gone && st.gone[id]);
+    $$('[data-id]').forEach(e => { e.hidden = !!off(e.dataset.id); });
+    $$('.jg').forEach(g => (st.first || []).slice().reverse().forEach(id => { const e = $(`:scope > [data-id="${id}"]`, g); if (e) g.prepend(e); }));
+    const out = Object.keys({ ...st.hide, ...st.gone });
+    $$('[data-count]').forEach(e => { const k = e.dataset.count.split(' '), del = e.dataset.out.split(' '); e.textContent = e.dataset.n - out.filter(id => k.includes(id.split('/')[0]) && !del.includes(id)).length; });
+    $$('[data-cover]').forEach(im => {
+      const id = [(st.cover || {})[im.dataset.cover], ...im.dataset.try.split(' ')].find(x => x && !off(x)); if (!id || im.dataset.now === id) return;
+      if (im.dataset.now || id !== im.dataset.try.split(' ')[0]) { im.removeAttribute('srcset'); im.src = `/assets/photo/${id}${im.dataset.cover === 'home' ? '' : '-s'}.webp`; } im.dataset.now = id;
+    });
+  };
+  if ($('[data-id],[data-cover]')) {
+    const ready = () => document.body.classList.remove('sync');
+    try { const c = localStorage.getItem('photo-setup'); if (c) { setup(JSON.parse(c)); ready(); } } catch { /* first visit */ }
+    setTimeout(ready, 3000);
+    window.photoSetup().then(setup).catch(() => {}).finally(ready);
+  }
+
   // Photo viewer (assets/viewer.js)
-  const shots = $$('.shot[data-full]');
-  if (shots.length && window.photoViewer) {
-    const v = photoViewer({ count: () => shots.length, small: i => $('img', shots[i]).currentSrc || shots[i].dataset.full, full: i => shots[i].dataset.full, caption: i => shots[i].dataset.cap });
-    shots.forEach((s, i) => s.addEventListener('click', () => v.open(i)));
+  if ($('.shot[data-full]') && window.photoViewer) {
+    const live = () => $$('.shot[data-full]').filter(s => !s.hidden); let L = live();
+    const v = photoViewer({ count: () => L.length, small: i => $('img', L[i]).currentSrc || L[i].dataset.full, full: i => L[i].dataset.full, caption: i => `${L[i].dataset.cap}, ${i + 1} of ${L.length}` });
+    $$('.shot[data-full]').forEach(s => s.addEventListener('click', () => { L = live(); v.open(L.indexOf(s)); }));
   }
 
   // 360 viewer: one full-screen quad, the panorama is looked up per pixel. No libraries.
