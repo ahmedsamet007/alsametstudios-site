@@ -1,4 +1,4 @@
-/* /digital/ : the live interfaces on each line. Stock is shared between map, watch and app. */
+/* /digital/ : the live interfaces on the solution pages. Stock is shared between map, watch and app. */
 (() => {
 const nl = document.documentElement.lang == 'nl', L = (a, b) => nl ? b : a, A = '/assets/digital/', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -108,8 +108,8 @@ zadco(st) {
     b.innerHTML = sb + `<div class="hd"><b>Al Noor Market</b><span class="op">${w.open}</span></div><div class="bd">` + (step < 0 ? `<div class="idle"><img src="${A}zadco-mark.svg" alt="">${w.wait}</div>`
       : `<div class="ord"><div class="tp">#1048<span class="tag${step ? ' g' : ''}">${step == 0 ? w.nw : step == 4 ? w.dn : w.busy}</span></div><ul>${Object.entries(bag).filter(x => x[1]).slice(0, 4).map(([i, n]) => `<li><img src="${A}zd-${im[i]}.webp" alt="">${w.g[i]}<span dir="ltr">× ${n}</span></li>`).join('')}</ul><hr><div class="tp">${w.tot}<span dir="ltr">${eur(sum())}</span></div></div>${step < 4 ? `<button type="button" class="zbtn${step ? '' : ' alt'}" data-a="next">${[w.acc, w.pack, w.go, w.dn][step]}</button>` : ''}`) + '</div>'; };
   st.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset; if (d.l) lg = d.l; if (d.i) bag[d.i] = (bag[d.i] || 0) + 1;
-    if (d.a == 'order') { step = 0; if (innerWidth < 900) setTimeout(() => { const t = st.closest('.trk'), f = st.parentNode; t.scrollTo({left: f.offsetLeft - t.offsetLeft + f.offsetWidth - t.clientWidth + 18, behavior: far}); }, 700); } if (d.a == 'next') step++; if (d.a == 'again') { step = -1; for (const k in bag) delete bag[k]; } draw();
-    if (d.a == 'next' && innerWidth < 900 && step > 2) reach(st.closest('.trk'), st.parentNode); }); draw();
+    if (d.a == 'order') { step = 0; if (narrow()) setTimeout(() => see($('.c2', st)), 600); } if (d.a == 'next') step++; if (d.a == 'again') { step = -1; for (const k in bag) delete bag[k]; } draw();
+    if (d.a == 'next' && narrow() && step == 3) see($('.c1', st)); }); draw();
 },
 
 /* ---------------------------------------------------------------- restaurant */
@@ -169,16 +169,13 @@ nova(st) {
   setInterval(() => { if (m == 0 && !document.hidden) { h.classList.add('blink'); setTimeout(() => h.classList.remove('blink'), 130); } }, 3400);
 }};
 
-/* ---------------------------------------------------------------- the lines */
-const live = {}, fit = () => $$('.pn .dev,.pn .wt').forEach(d => { const h = d.closest('.pn').clientHeight; d.style.setProperty('--z', d.matches('.wt') ? h / 640 : (h - (innerWidth < 900 ? 36 : 56)) / 640); });
-const far = calm ? 'auto' : 'smooth', reach = (t, f) => t.scrollTo({left: f.offsetLeft - t.offsetLeft - parseFloat(getComputedStyle(t).paddingLeft), behavior: far});
-const show = n => { const f = $('.it-' + n); up(f.firstElementChild); reach(f.closest('.trk'), f); live[n](); };
+/* ---------------------------------------------------------------- the page */
+const live = {}, narrow = () => innerWidth <= 900;
+const fit = () => $$('.pn .dev,.pn .wt').forEach(d => { const p = d.closest('.pn'), w = d.matches('.wt'); d.style.setProperty('--z', w ? Math.min(1.1, p.clientHeight / 640, p.clientWidth / 400) : narrow() && d.closest('.it-zadco') ? Math.min(1, (p.clientWidth - 56) / 316) : Math.min((p.clientHeight - (narrow() ? 36 : 56)) / 640, (p.clientWidth - 40) / (d.closest('.it-zadco') ? 676 : 316))); });
+const see = (e, block = 'center') => e.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block});
+const show = n => { up($('.it-' + n + ' .pn')); see($('.it-' + n), 'start'); live[n](); };
 const up = p => { const n = p.dataset.app; if (!n || live[n]) return; live[n] = APPS[n](p) || (() => {}); fit(); live[n](); };
-const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('.pn[data-app]', e.target).forEach(up); near.unobserve(e.target); } }), {rootMargin: '900px 0px'}); $$('.row1').forEach(r => near.observe(r));
+$$('.pn[data-app]').forEach(up);
 const play = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !calm) e.target.play().catch(() => {}); else e.target.pause(); }), {threshold: .3}); $$('.k-clip video').forEach(v => { v.controls = calm; play.observe(v); });
-$$('.row1').forEach(r => { const t = $('.trk', r), [b, f] = $$('.ar2 button', r), fs = $$('figure', t), state = () => { b.disabled = t.scrollLeft < 8; f.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
-  t.addEventListener('scroll', state, {passive: true}); addEventListener('resize', state); state();
-  $('.ar2', r).addEventListener('click', e => { const g = e.target.closest('button'); if (!g) return; const d = +g.dataset.go, x = t.scrollLeft + parseFloat(getComputedStyle(t).paddingLeft), at = fs.map(q => q.offsetLeft - t.offsetLeft); const q = d > 0 ? at.findIndex(v => v > x + 12) : at.findLastIndex(v => v < x - 12); if (q >= 0) reach(t, fs[q]); else t.scrollTo({left: d > 0 ? 1e5 : 0, behavior: far}); });
-  t.addEventListener('keydown', e => { if (e.target == t && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); (e.key == 'ArrowRight' ? f : b).click(); } }); });
 addEventListener('resize', fit);
 })();

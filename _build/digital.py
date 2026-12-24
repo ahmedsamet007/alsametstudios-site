@@ -1,47 +1,60 @@
-"""The /digital/ page: one horizontal line per project. Words are here, the live interfaces are in assets/digital.js."""
-# (id, name, one line, [(kind, what, caption)])   kind: app = live interface, photo = picture, clip = video
-LINES = [
- ('azaria', 'Azaria', 'Shop storage with RFID: a watch, an app and a floor plan that share one stock.', [
-   ('photo', 'azaria-wrist', 'Take the box, the watch keeps count'),
-   ('app', 'watch', 'Press Scan and read the tag'),
-   ('app', 'app', 'The white line is the stock level. Tap a product'),
-   ('app', 'map', 'Tap a product, the route shows the shelf'),
-   ('app', 'plan', 'Drag the readers until every shelf is covered'),
-   ('clip', 'maker', 'My own footage: wiring the first reader, 2025'),
-   ('photo', 'azaria-shelf', 'Shelves, boxes, tags and readers in one design')]),
- ('zadco', 'Zadco', 'Arab and Turkish groceries, delivered. An app for the customer and one for the shop, in development.', [
-   ('app', 'zadco', 'Order on the first phone, accept on the second. Four languages'),
-   ('photo', 'zadco-hand', 'In the shop')]),
- ('palace', 'Yemen Palace', 'A website, a digital menu and a management dashboard for a restaurant.', [
-   ('app', 'dash', 'Dashboard design with sample numbers. Tap a table'),
-   ('app', 'site', 'Live at yemenpalace.nl, with dishes in 3D'),
-   ('photo', 'palace-tablet', 'On the counter during service')]),
- ('match', 'MatchingApp', 'An Android app that finds every newcomer a buddy.', [
-   ('app', 'match', 'Press Match everyone, or tap two people'),
-   ('photo', 'match-meet', 'Where a good match ends up')]),
- ('editor', '3D Editor', 'Type a name, get a file for the 3D printer. Arabic and Latin.', [
-   ('app', 'name', 'Type your name and drag to turn it'),
-   ('app', 'editor', 'The real editor, with an Arabic name')]),
- ('nova', 'NOVA', 'A desk robot with moods: my electronics, my 3D print, my software.', [
-   ('app', 'nova', 'He looks at you. Pick a mood'),
-   ('photo', 'nova', 'Design render of the body')]),
+"""Digital solutions. /digital/ lists the systems as gradient lines with an explanation; every line opens its own page with everything in it.
+Words are here, the live interfaces are in assets/digital.js."""
+# id, path, solution, project, explanation, parts, [(kind, what, title, text)]   kind: app = live interface, photo, clip = video
+SOL = [
+ ('azaria', 'stockroom', 'Stockroom management', 'Azaria',
+  'Every box carries an RFID tag. Readers above the shelves and a watch on the wrist know what is in stock, on which shelf it is and what is running out.',
+  'RFID tags, shelf readers, smartwatch, stock app, floor planner', [
+   ('app', 'app', 'The stock app', 'The white line in every photo is the stock level. Open a product and change the count: the map changes with it.'),
+   ('app', 'map', 'Find any product', 'Tap a product or a shelf. The reader hears the tag and the route runs from the door to the box.'),
+   ('app', 'watch', 'The watch', 'Come near a box and the watch says what it is and how many are left. Press Scan.'),
+   ('photo', 'azaria-wrist', 'Both hands free', 'No scanner to hold and no list to print.'),
+   ('app', 'plan', 'The floor planner', 'Draw the shop and place the readers. Drag the circles, and add readers until every shelf is covered.'),
+   ('clip', 'maker', 'The first reader', 'My own footage from 2025: wiring the RFID reader by hand.'),
+   ('photo', 'azaria-shelf', 'The storage itself', 'Shelves, boxes, tags and readers are planned together, so the system fits the room.')]),
+ ('zadco', 'ordering', 'Ordering and delivery', 'Zadco',
+  'Customers order from the shop around the corner. The shop accepts and packs, the courier brings it, and every step shows live on both phones, in four languages.',
+  'Customer app, shop app, live order status, Dutch, English, Arabic and Turkish', [
+   ('app', 'zadco', 'One order, two phones', 'Fill the bag and place the order, then accept it on the shop phone. Switch to Arabic and everything turns to right to left.'),
+   ('photo', 'zadco-hand', 'Made for small shops', 'Zadco brings Arab and Turkish groceries online in the Netherlands. In development now.')]),
+ ('palace', 'restaurant', 'Restaurant management', 'Yemen Palace',
+  'The whole evening on one screen: which tables are taken, what the kitchen is cooking and which hour gets busy. Guests get a website and a digital menu.',
+  'Management dashboard, table plan, digital menu, website', [
+   ('app', 'dash', 'The dashboard', 'Tap a table to see its order. This is my dashboard design for restaurants, with sample numbers.'),
+   ('photo', 'palace-tablet', 'On the counter', 'Dark, calm and readable from a step away.'),
+   ('app', 'site', 'The website', 'Live at yemenpalace.nl in English, Dutch and Arabic, with real 3D scans of the dishes.')]),
+ ('match', 'matching', 'People matching', 'MatchingApp',
+  'Brings newcomers and volunteers together. The app compares languages, hobbies and distance, suggests the best pairs and tells you why they fit.',
+  'Android app, match score, drag to change a pair', [
+   ('app', 'match', 'Find everyone a buddy', 'Press Match everyone, or tap two people to connect them yourself. Tap a score to see the reason.'),
+   ('photo', 'match-meet', 'Where it ends', 'A good match counts when two people sit down at one table.')]),
+ ('editor', '3d-editor', 'Design for 3D printing', '3D Editor',
+  'Type a name in Arabic or Latin and it becomes a standing 3D object. The editor stretches the letters, checks the size and saves a file for the printer.',
+  'Browser editor, Arabic lettering, size check, print file', [
+   ('app', 'name', 'Try it', 'Type your name, pick a colour and drag to turn it.'),
+   ('app', 'editor', 'The real editor', 'This is the tool I built and use, with an Arabic name on the plate.')]),
+ ('nova', 'nova', 'Smart devices', 'NOVA',
+  'Hardware with a character. NOVA is a desk robot that sees you, reacts and shows how he feels, with electronics, body and software made by me.',
+  'Electronics, 3D-printed body, own software, phone control', [
+   ('app', 'nova', 'Say hello', 'He looks at you. Pick a mood.'),
+   ('photo', 'nova', 'The body', 'Two boxes, two ears, one character. This is the design render, the prototype is on my desk.')]),
 ]
-L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>'
-R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
-def body(V):
-    A = '/assets/digital/'
-    out = ''
-    for i, name, line, items in LINES:
-        t = ''
-        for kind, what, cap in items:
-            if kind == 'photo': inner = f'<img src="{A}{what}.webp" alt="{cap}" loading="lazy" decoding="async">'
-            elif kind == 'clip': inner = f'<video src="{A}{what}.mp4" poster="{A}{what}.webp" muted loop playsinline preload="none" aria-label="{cap}"></video>'
-            else: inner = ''
-            t += f'<figure class="it-{what} k-{kind}"><div class="pn"{f" data-app={what}" if kind == "app" else ""}>{inner}</div><figcaption>{cap}</figcaption></figure>'
-        out += f'''<article class="row1" id="{i}"><header><h2>{name}</h2><p>{line}</p><div class="ar2"><button type="button" data-go="-1" aria-label="Back" disabled>{L}</button><button type="button" data-go="1" aria-label="Further">{R}</button></div></header><div class="trk" tabindex="0" role="group" aria-label="{name}">{t}</div></article>'''
-    return f'''<div class="dg"><h1>Digital</h1><p class="lead">I also build the software: stock systems, shop apps, dashboards and one robot. Swipe a line. Everything on it works.</p></div>
-{out}
-<p class="dg-note">Names, stock and numbers in the interfaces are samples. Product photos are generated images. The video, the website and the editor are real.</p>'''
-def teaser():
-    A = '/assets/digital/'
-    return ''.join(f'<a href="/digital/#{i}"><img src="{A}{p}.webp" width="2200" height="1238" loading="lazy" alt=""><b>{n}</b></a>' for i, p, n in (('azaria', 'azaria-wrist', 'Stock with RFID'), ('zadco', 'zadco-hand', 'Shop apps'), ('palace', 'palace-tablet', 'Dashboards')))
+GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
+def bands(items, tag='h2'):
+    return '<div class="bands">' + ''.join(f'<a class="band2 g-{i}" href="/digital/{p}/" style="view-transition-name:b-{i}"><{tag}>{t}</{tag}><div><p>{x}</p><small>{parts}</small></div><span class="go2">{GO}</span></a>' for i, p, t, n, x, parts, _ in items) + '</div>'
+def index():
+    return f'''<div class="dg"><h1>Digital solutions</h1><p class="lead">Systems I design and build, from the first drawing to the working app. Open one and use it.</p></div>
+{bands(SOL)}'''
+def solution(k):
+    i, p, t, n, x, parts, items = SOL[k]
+    A, out = '/assets/digital/', ''
+    for kind, what, h, d in items:
+        if kind == 'photo': inner = f'<img src="{A}{what}.webp" alt="{h}" loading="lazy" decoding="async">'
+        elif kind == 'clip': inner = f'<video src="{A}{what}.mp4" poster="{A}{what}.webp" muted loop playsinline preload="none" aria-label="{h}"></video>'
+        else: inner = ''
+        out += f'<figure class="it-{what} k-{kind}"><div class="pn"{f" data-app={what}" if kind == "app" else ""}>{inner}</div><figcaption><h2>{h}</h2><p>{d}</p></figcaption></figure>'
+    return f'''<div class="sol g-{i}" style="view-transition-name:b-{i}"><a class="bk2" href="/digital/">{BACK}Digital solutions</a><h1>{t}</h1><div class="ex"><p>{x}</p><dl><div><dt>Project</dt><dd>{n}</dd></div><div><dt>Inside</dt><dd>{parts}</dd></div></dl></div></div>
+<div class="all2">{out}</div>
+<p class="dg-note">Names, stock and numbers in the interfaces are samples. The photos of products in use are generated images.</p>
+<div class="nx"><h2>More systems</h2>{bands([SOL[(k + 1) % 6], SOL[(k + 2) % 6]], 'h3')}</div>'''

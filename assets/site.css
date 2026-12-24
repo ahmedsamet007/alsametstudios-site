@@ -482,9 +482,21 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 html[lang=nl] :is(h1,h2,h3){overflow-wrap:break-word}
 @media (max-width:760px){.lang{justify-content:center}.lang.in{justify-content:flex-start}}
 @media print{.lang{display:none}}
-/* digital, on the home page */
-.digi{display:flex;gap:var(--gap)}
-.digi a{flex:1 1 0;min-width:0}.digi img{width:100%;height:clamp(260px,30vw,520px);object-fit:cover;border-radius:var(--r)}
-.digi a:nth-child(1) img{object-position:70% 50%}.digi a:nth-child(2) img{object-position:74% 50%}.digi a:nth-child(3) img{object-position:96% 50%}
-.digi b{display:block;margin-top:14px;font-weight:580;font-size:1.2rem;letter-spacing:-.025em}
-@media(max-width:760px){.digi{overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}.digi a{flex:none;width:74vw;scroll-snap-align:start}.digi img{height:96vw}}
+/* digital solutions: one gradient line per system */
+.bands{display:block}
+.band2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:14px clamp(24px,5vw,96px);align-items:center;min-height:clamp(230px,19vw,330px);padding:clamp(26px,2.6vw,46px) var(--pad);color:#fff;background-size:118% 100%;background-position:0 50%;transition:background-position .7s cubic-bezier(.2,.7,.2,1)}
+.band2 h2,.band2 h3{font-size:clamp(2.2rem,4.7vw,5.2rem);line-height:.97;letter-spacing:-.055em;font-weight:560}
+.band2 p{font-size:clamp(1.05rem,1.22vw,1.25rem);line-height:1.46;text-wrap:pretty}
+.band2 small{display:block;margin-top:12px;font-size:.95rem;line-height:1.4;color:#ffffffd9}
+.go2{width:64px;height:64px;border-radius:50%;border:1.5px solid #ffffff80;display:grid;place-items:center;transition:background .25s,color .25s}
+.go2 svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.band2:focus-visible{outline-offset:-8px;outline-color:#fff}
+@media(hover:hover){.band2:hover{background-position:100% 50%}.band2:hover .go2{background:#fff;color:var(--ink)}}
+.g-azaria{background-image:linear-gradient(100deg,#23291B 0%,#4A4C2C 42%,#7A5231 74%,#C9764F 100%)}
+.g-zadco{background-image:linear-gradient(100deg,#06291C 0%,#0F5132 44%,#23744A 74%,#7DBB5B 100%)}
+.g-palace{background-image:linear-gradient(100deg,#160D07 0%,#46290F 44%,#7C4F1C 74%,#D6A04A 100%)}
+.g-match{background-image:linear-gradient(100deg,#2C0A2C 0%,#6B1759 44%,#A3246F 74%,#EE7FA0 100%)}
+.g-editor{background-image:linear-gradient(100deg,#2A0B18 0%,#6B1D2F 44%,#9C3338 74%,#E88A5C 100%)}
+.g-nova{background-image:linear-gradient(100deg,#141C2D 0%,#2B3A5A 44%,#4A5D86 74%,#A9B9D3 100%)}
+.sol{background-size:128% 100%}
+@media(max-width:900px){.band2{grid-template-columns:minmax(0,1fr) auto;align-items:end;align-content:space-between;min-height:290px;padding-block:26px 24px;background-size:165% 100%}.band2 h2,.band2 h3{grid-column:1/-1;font-size:min(12vw,3.6rem);align-self:start}.go2{width:48px;height:48px}.go2 svg{width:22px;height:22px}.band2 p{font-size:1.05rem}.band2 small{font-size:.9rem}.sol{background-size:150% 100%}:lang(nl) .band2 :is(h2,h3){font-size:min(10.3vw,3.6rem)}}
