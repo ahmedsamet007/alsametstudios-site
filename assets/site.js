@@ -40,23 +40,11 @@
     $$('[data-kind]').forEach(p => p.hidden = b.dataset.f !== 'all' && !p.dataset.kind.split(' ').includes(b.dataset.f));
   });
 
-  // Lightbox
-  const shots = $$('.shot[data-full]'), lb = $('.lb');
-  if (shots.length && lb) {
-    const im = $('.stage img', lb), t = $('.bar p', lb); let at = 0;
-    const show = i => {
-      at = (i + shots.length) % shots.length; const s = shots[at];
-      im.src = s.dataset.full; im.alt = s.dataset.cap; t.textContent = s.dataset.cap;
-      new Image().src = shots[(at + 1) % shots.length].dataset.full;
-    };
-    shots.forEach((s, i) => s.addEventListener('click', () => { show(i); lb.showModal(); }));
-    const [prev, next, close] = $$('.bar button', lb);
-    prev.onclick = () => show(at - 1); next.onclick = () => show(at + 1); close.onclick = () => lb.close();
-    lb.addEventListener('click', e => { if (e.target.classList.contains('stage')) lb.close(); });
-    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
-    let x0 = 0;
-    lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
-    lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); }, { passive: true });
+  // Photo viewer (assets/viewer.js)
+  const shots = $$('.shot[data-full]');
+  if (shots.length && window.photoViewer) {
+    const v = photoViewer({ count: () => shots.length, small: i => $('img', shots[i]).currentSrc || shots[i].dataset.full, full: i => shots[i].dataset.full, caption: i => shots[i].dataset.cap });
+    shots.forEach((s, i) => s.addEventListener('click', () => v.open(i)));
   }
 
   // 360 viewer: one full-screen quad, the panorama is looked up per pixel. No libraries.

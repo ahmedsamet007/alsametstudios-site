@@ -5,7 +5,7 @@ import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '3'
+V = '5'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -55,7 +55,7 @@ def footer(msg='a project.', line='What are you planning?', btn='Message us on W
   <div class="fine"><span>Alsamet Studio, Purmerend, the Netherlands</span><span>KVK 91637740</span><span>Interior images are design renders unless marked as built.</span></div>
 </footer>'''
 
-LB = '''<dialog class="lb" aria-label="Photo viewer"><div class="bar"><p></p><div><button type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="stage"><img alt=""></div></dialog>'''
+LB = '''<dialog class="lb" aria-label="Photo viewer"><div class="bar"><p role="status"></p><div><button type="button" class="zoom" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button><button type="button" class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="stage"><img alt=""></div><div class="tools"><button type="button" class="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="dl" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></button><button type="button" class="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></dialog>'''
 
 PAGES = []
 def page(path, title, desc, body, foot=None, lb=False, style='', cls='', og='og.jpg', ld='', hide=False):
@@ -78,7 +78,7 @@ def page(path, title, desc, body, foot=None, lb=False, style='', cls='', og='og.
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={V}">
-<script defer src="/assets/site.js?v={V}"></script>{ld}
+{f'<script defer src="/assets/viewer.js?v={V}"></script>' if lb else ''}<script defer src="/assets/site.js?v={V}"></script>{ld}
 </head>
 <body{f' class="{cls}"' if cls else ''}{f' style="{style}"' if style else ''}>
 {header(path)}
@@ -136,11 +136,12 @@ SHOOT = ('a photo shoot.', 'Want to be in the next one?')
 
 LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
 DOOR = f'''<div class="door"><a class="zlink" href="/photography/zara/">{LOCK}<span><b>Zara Christmas 2024, 2025 and 2026</b>Private, for my colleagues. You need the store code.</span><i>Open</i></a></div>'''
+THUMB = {'people':('people-portraits',0),'studio':('studio',1),'events':('kings-day',23),'streets':('streets-world',0),'food':('food-restaurants',2),'products':('products',1),'aerial':('aerial',1)}
+CATGRID = f'''<nav class="cats" aria-label="Photo sections"><a class="cat zlink" href="/photography/zara/"><span class="th zt"><b>Zara</b><i>{LOCK}</i></span><strong>Zara Christmas</strong><small>Private, store code</small></a>''' + ''.join(f'''<a class="cat" href="/photography/{c['id']}/"><span class="th">{ph(*THUMB[c['id']], '', '(max-width:760px) 50vw, 25vw', True)}</span><strong>{c['name']}</strong><small>{c['n']} photos</small></a>''' for c in CATS) + '</nav>'
 bands = ''.join(f'''<section class="band" id="{x['id']}" style="--bg:{x['bg']};--fg:{x['fg']}"><div class="bt"><h2><a href="/photography/{x['id']}/">{x['name']}</a></h2><p>{x['line']}</p><a class="link" href="/photography/{x['id']}/">See all {x['n']}</a></div>
 {strip(x['lead'])}</section>''' for x in CATS)
 body = f'''<div class="page sheet"><h1>Photography</h1><p class="lead" style="margin:0">People, streets, food and products, photographed by Ahmed Alsamet in the Netherlands, Egypt and Malaysia.</p></div>
-<div class="jump">{''.join(f'<a class="chip" href="/photography/{c["id"]}/">{c["name"]}</a>' for c in CATS)}</div>
-{DOOR}
+{CATGRID}
 <div class="bands">{bands}</div>'''
 page('/photography/', 'Photography by Ahmed Alsamet | Alsamet Studio', 'Portrait, studio, event, street, food, product and aerial photography by Ahmed Alsamet.', body, footer(*SHOOT), cls='photo', og='/assets/photo/og.jpg')
 
