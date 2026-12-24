@@ -42,7 +42,7 @@ SOL = [
 GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>'
 def bands(items, tag='h2'):
-    return '<div class="bands">' + ''.join(f'<a class="band2 g-{i}" href="/digital/{p}/" style="view-transition-name:b-{i}"><{tag}>{t}</{tag}><div><p>{x}</p><small>{parts}</small></div><span class="go2">{GO}</span></a>' for i, p, t, n, x, parts, _ in items) + '</div>'
+    return '<div class="bands">' + ''.join(f'<a class="band2 g-{i}" data-lines="{i}" href="/digital/{p}/" style="view-transition-name:b-{i}"><{tag}>{t}</{tag}><div><p>{x}</p><small>{parts}</small></div><span class="go2">{GO}</span></a>' for i, p, t, n, x, parts, _ in items) + '</div>'
 def index():
     return f'''<div class="dg"><h1>Digital solutions</h1><p class="lead">Systems I design and build, from the first drawing to the working app. Open one and use it.</p></div>
 {bands(SOL)}'''
@@ -54,7 +54,7 @@ def solution(k):
         elif kind == 'clip': inner = f'<video src="{A}{what}.mp4" poster="{A}{what}.webp" muted loop playsinline preload="none" aria-label="{h}"></video>'
         else: inner = ''
         out += f'<figure class="it-{what} k-{kind}"><div class="pn"{f" data-app={what}" if kind == "app" else ""}>{inner}</div><figcaption><h2>{h}</h2><p>{d}</p></figcaption></figure>'
-    return f'''<div class="sol g-{i}" style="view-transition-name:b-{i}"><a class="bk2" href="/digital/">{BACK}Digital solutions</a><h1>{t}</h1><div class="ex"><p>{x}</p><dl><div><dt>Project</dt><dd>{n}</dd></div><div><dt>Inside</dt><dd>{parts}</dd></div></dl></div></div>
+    return f'''<div class="sol g-{i}" data-lines="{i}" style="view-transition-name:b-{i}"><a class="bk2" href="/digital/">{BACK}Digital solutions</a><h1>{t}</h1><div class="ex"><p>{x}</p><dl><div><dt>Project</dt><dd>{n}</dd></div><div><dt>Inside</dt><dd>{parts}</dd></div></dl></div></div>
 <div class="all2">{out}</div>
 <p class="dg-note">Names, stock and numbers in the interfaces are samples. The photos of products in use are generated images.</p>
 <div class="nx"><h2>More systems</h2>{bands([SOL[(k + 1) % 6], SOL[(k + 2) % 6]], 'h3')}</div>'''

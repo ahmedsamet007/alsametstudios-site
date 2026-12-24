@@ -7,7 +7,7 @@ import i18n, digital
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '21'
+V = '23'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -432,7 +432,7 @@ home = f'''<div class="hero">
 {strip(HOME_STRIP)}</section>
 
 <section class="soon"><p>Side projects</p><a href="/yamanat/"><img src="/assets/logo/yamanat-latin.svg" width="108" height="16" alt="Yamanat"></a><span><img src="/assets/logo/tiala.svg" width="80" height="23" alt="Tiala">soon</span><span><img src="/assets/logo/dot.svg" width="49" height="25" alt="Dot">soon</span></section>'''
-page('/', 'Alsamet Studio | Interior design and photography', 'Interior design for restaurants, shops, offices and homes, and photography of people, places and food. By Ahmed Alsamet.', home, ld=ld)
+page('/', 'Alsamet Studio | Interior design and photography', 'Interior design for restaurants, shops, offices and homes, and photography of people, places and food. By Ahmed Alsamet.', home, ld=ld + f'<script defer src="/assets/lines.js?v={V}"></script>')
 
 # ------------------------------------------------------------------ identity
 ID = [('Qleven','Café and brunch, Utrecht','Logo and emblem',[('id-qleven','Qleven logo'),('qleven-9','The emblem in brass on the bar front')]),
@@ -492,7 +492,7 @@ body = f'''<div class="bhero"><div><div class="lg"><img src="/assets/logo/yamana
 page('/yamanat/', 'Yamanat, cultural design house | Alsamet Studio', 'Qamariya windows and Yemeni design pieces by Yamanat, cast in gypsum and set with coloured glass.', body, footer('a Yamanat piece.', 'Where would you hang it?', 'Message Yamanat'), cls='brandpage', style='--bg:#4A2015;--fg:#F9EDD6;--b1:#D09C3B;--b2:#2a1008', og='yamanat-4.webp')
 
 # ------------------------------------------------------------------ digital solutions
-DLD = f'\n<link rel="stylesheet" href="/assets/digital.css?v={V}">'
+DLD = f'\n<link rel="stylesheet" href="/assets/digital.css?v={V}"><script defer src="/assets/lines.js?v={V}"></script>'
 DASK = ('an app or a system.', 'What should your system do?')
 page('/digital/', 'Digital solutions | Alsamet Studio', 'Stockroom management with RFID, ordering and delivery apps, restaurant dashboards and more. Systems designed and built by Ahmed Alsamet.', digital.index(), footer(*DASK), og='/assets/digital/share.jpg', ld=DLD)
 for k, x in enumerate(digital.SOL):
