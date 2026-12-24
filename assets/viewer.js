@@ -2,6 +2,7 @@
 // photoViewer({ count, small(i), full(i), caption(i), file?(i) }) returns { open(i) }. small/full may return promises.
 window.photoViewer = src => {
   'use strict';
+  const tx = (en, nl) => document.documentElement.lang === 'nl' ? nl : en;
   const lb = document.querySelector('.lb'), q = s => lb.querySelector(s);
   const stage = q('.stage'), im = q('.stage img'), cap = q('.bar p'), dl = q('.dl'), dlt = q('.dl span'), zb = q('.zoom'), fb = q('.full');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +18,7 @@ window.photoViewer = src => {
     if (s > 1) { x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); }
     im.style.transition = soft && !calm ? 'transform .24s cubic-bezier(.2,.7,.2,1)' : 'none';
     im.style.transform = `translate(${x}px,${y}px) scale(${s})`;
-    lb.classList.toggle('zoomed', s > 1.01); zb.setAttribute('aria-pressed', s > 1.01); zb.setAttribute('aria-label', s > 1.01 ? 'Zoom out' : 'Zoom in');
+    lb.classList.toggle('zoomed', s > 1.01); zb.setAttribute('aria-pressed', s > 1.01); zb.setAttribute('aria-label', s > 1.01 ? tx('Zoom out', 'Uitzoomen') : tx('Zoom in', 'Inzoomen'));
   };
   const home = soft => { s = 1; x = y = 0; put(soft); };
   // keep the point under the finger or cursor where it is
@@ -42,7 +43,7 @@ window.photoViewer = src => {
       const b = await src.full(me); if (at !== me) return;
       const n = new Image(); n.src = b; await n.decode(); if (at !== me) return; im.src = b; put();
       if (src.file) { job = jpeg(b); job.catch(() => {}); }
-    } catch { if (at === me) cap.textContent = src.caption(me) + '. Check your connection, the sharp version did not load'; }
+    } catch { if (at === me) cap.textContent = src.caption(me) + tx('. Check your connection, the sharp version did not load', '. Controleer je verbinding, de scherpe versie is niet geladen'); }
     if (at === me) lb.classList.remove('busy');
     for (const d of [1, -1]) Promise.resolve(src.full((me + d + src.count()) % src.count())).then(u => { new Image().src = u; }).catch(() => {});
   };
@@ -59,7 +60,7 @@ window.photoViewer = src => {
   zb.onclick = () => s > 1.01 ? home(true) : zoomAt(2.5, ...middle(), true);
   if (!lb.requestFullscreen || !document.fullscreenEnabled) fb.hidden = true;
   fb.onclick = () => document.fullscreenElement ? document.exitFullscreen() : lb.requestFullscreen().catch(() => { fb.hidden = true; });
-  document.addEventListener('fullscreenchange', () => { fb.setAttribute('aria-label', document.fullscreenElement ? 'Leave full screen' : 'Full screen'); home(); });
+  document.addEventListener('fullscreenchange', () => { fb.setAttribute('aria-label', document.fullscreenElement ? tx('Leave full screen', 'Volledig scherm verlaten') : tx('Full screen', 'Volledig scherm')); home(); });
   addEventListener('resize', () => { if (lb.open) home(); });
   lb.addEventListener('keydown', e => {
     const k = { ArrowRight: () => step(1), ArrowLeft: () => step(-1), '+': () => zoomAt(s * 1.5, ...middle(), true), '=': () => zoomAt(s * 1.5, ...middle(), true), '-': () => zoomAt(s / 1.5, ...middle(), true), 0: () => home(true) }[e.key];
@@ -75,7 +76,7 @@ window.photoViewer = src => {
         if (ios && navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); // iPhone: "Save Image" puts it in Photos
         else { const a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
         if (at === me) dlt.textContent = 'Saved';
-      } catch (e) { if (at === me) dlt.textContent = e.name === 'AbortError' ? 'Download' : 'Try again'; }
+      } catch (e) { if (at === me) dlt.textContent = e.name === 'AbortError' ? 'Download' : tx('Try again', 'Opnieuw'); }
       dl.disabled = false; setTimeout(() => { if (at === me) dlt.textContent = 'Download'; }, 2200);
     };
   }

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Builds alsametstudios.com. Run from the repo root:  python3 _build/build.py
 All words and picture choices live in this file. /h20/ and /h2o/ are separate and never touched."""
-import json, html, os, pathlib, urllib.parse
+import json, html, os, pathlib, sys, urllib.parse
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
+import i18n
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '17'
+V = '18'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -22,10 +24,23 @@ def img(n, alt, sizes='100vw', eager=False, cls=''):
     return f'<img{c} src="/assets/img/{n}.webp" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {load}>'
 
 NAV = [('/projects/', 'Projects'), ('/photography/', 'Photography'), ('/identity/', 'Identity'), ('/360/', '360°'), ('/studio/', 'About')]
+# Language bar, on top of every page. The English address is the page itself, the Dutch one sits under /nl/.
+GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.700 2.600 4 5.600 4 9s-1.300 6.400-4 9c-2.700-2.600-4-5.600-4-9s1.300-6.400 4-9Z"/></svg>'
+def lang(path, cur, cls='lang'):
+    a = lambda l, h, n: f'<a href="{h}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == cur else ""}>{n}</a>'
+    return f'<div class="{cls}" role="navigation" aria-label="Language, taal">{GLOBE}<span>{a("en", path, "English")}{a("nl", "/nl" + path, "Nederlands")}</span></div>'
+def both(path, doc):
+    """Fills in the language bar and returns the English and the Dutch page."""
+    alt = f'<link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="nl" href="{SITE}/nl{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{path}">'
+    fill = lambda d, l: d.replace('<!--lang-->', lang(path, l)).replace('<!--lang2-->', lang(path, l, 'lang in')).replace('<!--alt-->', alt)
+    nl = i18n.dutch(doc.replace(f'{SITE}{path}"', f'{SITE}/nl{path}"'))
+    return fill(doc, 'en'), fill(nl, 'nl')
+
 def header(path):
     cur = lambda p: ' aria-current="page"' if path.startswith(p) else ''
     links = ''.join(f'<a href="{p}"{cur(p)}>{t}</a>' for p, t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
+<!--lang-->
 <header class="top">
   <a class="home" href="/"><img src="/assets/logo/alsamet.svg" width="206" height="51" alt="Alsamet Studio, home"></a>
   <nav aria-label="Main">{links}
@@ -33,9 +48,10 @@ def header(path):
   <a class="btn" href="{wa(HELLO + 'a project.')}">{WA}WhatsApp</a>
   <button class="menu-btn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
 </header>
-<dialog class="menu" aria-label="Menu">
+<dialog class="menu" aria-label="Site menu">
   <div class="row"><img src="/assets/logo/alsamet-light.svg" width="150" height="37" alt=""><button class="menu-btn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="big">{links}</div>
+  <!--lang2-->
   <p class="later"><a href="/yamanat/">Yamanat</a><span>Tiala, soon</span><span>Dot, soon</span></p>
   <a class="btn" href="{wa(HELLO + 'a project.')}">{WA}Message me on WhatsApp</a>
 </dialog>'''
@@ -67,7 +83,7 @@ def page(path, title, desc, body, foot=None, lb=False, style='', cls='', og='og.
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE}{path}">
+<link rel="canonical" href="{SITE}{path}"><!--alt-->
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Alsamet Studio">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
@@ -88,9 +104,8 @@ def page(path, title, desc, body, foot=None, lb=False, style='', cls='', og='og.
 </body>
 </html>
 '''
-    d = ROOT/path.strip('/')
-    d.mkdir(parents=True, exist_ok=True)
-    (d/'index.html').write_text(doc)
+    for d, text in zip((ROOT/path.strip('/'), ROOT/'nl'/path.strip('/')), both(path, doc)):
+        d.mkdir(parents=True, exist_ok=True); (d/'index.html').write_text(text)
 
 # ------------------------------------------------------------------ photography
 # Photos live in /assets/photo/<album>/. Sizes are in _build/photos.json. The private galleries are sealed
@@ -481,12 +496,13 @@ page('/yamanat/', 'Yamanat, cultural design house | Alsamet Studio', 'Qamariya w
 # ------------------------------------------------------------------ 404, sitemap, robots
 nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Alsamet Studio</title><meta name="robots" content="noindex">
-<script>if(/^\\/h2[o0](\\/|$)/i.test(location.pathname))location.replace('/h20/')</script>
+<script>if(/^\\/h2[o0](\\/|$)/i.test(location.pathname))location.replace('/h20/');else if(/^\\/nl\\/(?!404)/.test(location.pathname))location.replace('/nl/404/')</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={V}"><script defer src="/assets/site.js?v={V}"></script></head>
 <body>{header('/404')}<main id="main"><div class="page"><h1>This page has moved out</h1><p class="lead">The address may be from our old website. The projects are all still here.</p><p style="margin-top:28px"><a class="btn" href="/projects/">See the projects</a></p></div></main>{footer()}</body></html>'''
-(ROOT/'404.html').write_text(nf)
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in sorted(PAGES)) + '</urlset>\n')
+en, nl = both('/', nf); (ROOT/'404.html').write_text(en); (ROOT/'nl/404').mkdir(parents=True, exist_ok=True); (ROOT/'nl/404/index.html').write_text(nl)
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{l}{p}</loc></url>\n' for p in sorted(PAGES) for l in ('', '/nl')) + '</urlset>\n')
 (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /_build/\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n')
 (ROOT/'workshop').mkdir(exist_ok=True)
 (ROOT/'workshop/index.html').write_text('<!doctype html><meta charset="utf-8"><title>Alsamet Studio</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/">')
-print(len(PAGES), 'pages')
+print(len(PAGES), 'pages in 2 languages')
+if i18n.missing: print('NOT TRANSLATED:', *sorted(i18n.missing), sep='\n  ')

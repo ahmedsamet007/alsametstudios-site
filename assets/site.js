@@ -6,6 +6,7 @@ window.photoSetup = async () => {
 };
 (() => {
   'use strict';
+  const NL = document.documentElement.lang === 'nl';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -62,7 +63,7 @@ window.photoSetup = async () => {
   // Photo viewer (assets/viewer.js)
   if ($('.shot[data-full]') && window.photoViewer) {
     const live = () => $$('.shot[data-full]').filter(s => !s.hidden); let L = live();
-    const v = photoViewer({ count: () => L.length, small: i => $('img', L[i]).currentSrc || L[i].dataset.full, full: i => L[i].dataset.full, caption: i => `${L[i].dataset.cap}, ${i + 1} of ${L.length}` });
+    const v = photoViewer({ count: () => L.length, small: i => $('img', L[i]).currentSrc || L[i].dataset.full, full: i => L[i].dataset.full, caption: i => `${L[i].dataset.cap}, ${i + 1} ${NL ? 'van' : 'of'} ${L.length}` });
     $$('.shot[data-full]').forEach(s => s.addEventListener('click', () => { L = live(); v.open(L.indexOf(s)); }));
   }
 
@@ -76,7 +77,7 @@ window.photoSetup = async () => {
       this.el = el; this.yaw = +el.dataset.yaw || 0; this.pit = 0; this.vy = 0; this.used = false; this.need = true;
       const cv = this.cv = document.createElement('canvas');
       const gl = this.gl = cv.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
-      if (!gl) { $('.hint', el).textContent = 'Your browser shows this view as a flat picture'; return; }
+      if (!gl) { $('.hint', el).textContent = NL ? 'Je browser toont dit als een gewone foto' : 'Your browser shows this view as a flat picture'; return; }
       el.insertBefore(cv, el.children[1]);
       const pr = gl.createProgram();
       for (const [k, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(k); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); }
@@ -131,7 +132,7 @@ window.photoSetup = async () => {
     const chips = $$('.chip', document.getElementById(el.dataset.chips) || document.createElement('i'));
     chips.forEach(c => c.onclick = () => {
       chips.forEach(x => x.setAttribute('aria-pressed', x === c)); start();
-      el.setAttribute('aria-label', '360 degree view: ' + c.textContent); $('img', el).src = c.dataset.src.replace('.jpg', '-s.jpg');
+      el.setAttribute('aria-label', (NL ? '360 graden rondkijken: ' : '360 degree view: ') + c.textContent); $('img', el).src = c.dataset.src.replace('.jpg', '-s.jpg');
       p.yaw = +c.dataset.yaw || 0; p.pit = 0; p.vy = 0; p.load(c.dataset.src);
     });
   });
