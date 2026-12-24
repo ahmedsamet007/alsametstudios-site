@@ -18,12 +18,6 @@ window.photoSetup = async () => {
   $('.menu .menu-btn').onclick = () => menu.close();
   $$('.menu a').forEach(a => a.addEventListener('click', () => menu.close()));
 
-  // Ahmed's link to his colleagues ends in #party-…; keep that key so the private page can open from anywhere on the site.
-  const party = location.hash.match(/^#party-([a-z0-9]{10})$/);
-  if (party) try { localStorage.setItem('zara-link', party[1]); } catch { /* private mode: the links below still carry it */ }
-  let pk = party && party[1]; if (!pk) try { pk = localStorage.getItem('zara-link'); } catch { /* none */ }
-  if (pk) $$('.zlink').forEach(a => { a.hash = 'party-' + pk; });
-
   // Workshop chooser
   const ch = $('.chooser');
   if (ch) {

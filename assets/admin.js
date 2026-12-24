@@ -34,7 +34,7 @@
   };
   addEventListener('beforeunload', e => { if (waiting) e.preventDefault(); });
 
-  // ---------- Zara photos (encrypted, opened here with the link and the store code)
+  // ---------- Zara photos (encrypted, opened here with the store code)
   const un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), Z = '/photography/zara/';
   const open = (k, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
   const bin = async u => { const r = await fetch(u); if (!r.ok) throw new Error('net'); return new Uint8Array(await r.arrayBuffer()); };
@@ -45,12 +45,10 @@
     zara = { key, years, full: {} }; for (const y in years) for (const [s, f] of years[y]) zara.full['z/' + s] = f;
   };
   $('#gate').addEventListener('submit', async e => {
-    e.preventDefault(); const msg = $('#gate-msg'), btn = $('#gate button'), code = $('#code').value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, ''); let link = null;
-    try { link = localStorage.getItem('zara-link'); } catch { /* private mode */ }
-    if (!link) { msg.textContent = 'افتح رابط زارا اللي ترسله للشباب مرة وحدة على هذا الجهاز، وبعدها ارجع هنا واكتب الكود.'; return; }
+    e.preventDefault(); const msg = $('#gate-msg'), btn = $('#gate button'), code = $('#code').value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
     btn.disabled = true; msg.textContent = '';
     try {
-      const c = await (await fetch(Z + 'lock.json', { cache: 'no-cache' })).json(), base = await crypto.subtle.importKey('raw', new TextEncoder().encode(link + ':' + code), 'PBKDF2', false, ['deriveKey']);
+      const c = await (await fetch(Z + 'lock.json', { cache: 'no-cache' })).json(), base = await crypto.subtle.importKey('raw', new TextEncoder().encode('zara:' + code), 'PBKDF2', false, ['deriveKey']);
       const kek = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: un(c.s), iterations: c.n }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']), raw = await open(kek, un(c.k));
       await unlock(raw); try { sessionStorage.setItem('zara-open', btoa(String.fromCharCode(...new Uint8Array(raw)))); } catch { /* private mode */ } $('#code').value = ''; draw();
     } catch (err) { msg.textContent = err.name === 'OperationError' ? 'الكود غلط، جرب مرة ثانية.' : 'الصور ما تحملت. تأكد من النت وجرب مرة ثانية.'; }

@@ -1,5 +1,5 @@
 // Private galleries. Every photo on the server is encrypted; it is opened here, in the visitor's browser,
-// with the key from Ahmed's link plus the store code.
+// with the store code.
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
@@ -58,13 +58,12 @@
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const code = field.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, ''), link = keep(localStorage, 'zara-link') || (location.hash.match(/^#party-([a-z0-9]{10})$/) || [])[1];
-    if (!link) { msg.textContent = 'Open this page from the link Ahmed sent you, then type the code again.'; return; }
+    const code = field.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
     if (code.length < 4) { msg.textContent = 'Type the 4 digits of the store code.'; field.focus(); return; }
     btn.disabled = true; msg.textContent = 'Opening…';
     try {
       const c = await (await fetch('lock.json', { cache: 'no-cache' })).json();
-      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(link + ':' + code), 'PBKDF2', false, ['deriveKey']);
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('zara:' + code), 'PBKDF2', false, ['deriveKey']);
       const kek = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: un(c.s), iterations: c.n }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       const raw = await open(kek, un(c.k)); await enter(raw);
       keep(sessionStorage, 'zara-open', btoa(String.fromCharCode(...new Uint8Array(raw))));

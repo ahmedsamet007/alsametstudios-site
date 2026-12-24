@@ -5,7 +5,7 @@ import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '6'
+V = '7'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -168,13 +168,14 @@ for i, c in enumerate(CATS):
 
 body = f'''<div class="gatewrap" id="lock"><img class="gpic" src="/assets/photo/glasses.webp" width="1600" height="1067" alt=""><div class="gbox">
 <h1>Zara Christmas</h1><p class="yrs">2024, 2025 and 2026</p>
+<div class="note">{LOCK}<p><b>These photos are private.</b> They are only for us. If I ever want to use one for my portfolio or marketing, I will contact you personally first.</p></div>
 <form id="gate" novalidate><label for="code">Password</label><input id="code" name="code" type="text" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="hint gate-msg" required><p id="hint">(store code)</p>
 <button class="btn" type="submit">Open the photos</button><p id="gate-msg" role="status"></p></form>
-<div class="note">{LOCK}<p><b>These photos are private.</b> They are only for us. If I ever want to use one for my portfolio or marketing, I will contact you personally first.</p></div><p class="sig">Ahmed</p>
+
 </div></div>
 <div id="room" hidden><div class="page"><h1>Zara Christmas</h1><div class="zbar"><div id="years" class="yearset" role="group" aria-label="Choose a year"></div><p id="count" role="status"></p><button type="button" class="link" id="leave">Lock again</button></div></div>
-<div class="jg" id="grid"></div>
 <div class="note wide">{LOCK}<p><b>These photos are private.</b> They are only for us. If I ever want to use one for my portfolio or marketing, I will contact you personally first.</p></div>
+<div class="jg" id="grid"></div>
 <div class="nextp"><a class="n" href="/photography/"><span class="lab">More of my work</span>All photography</a></div></div>
 <noscript><p class="page">This page needs JavaScript to unlock the photos.</p></noscript>
 <script defer src="/assets/zara.js?v={V}"></script>'''
