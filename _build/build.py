@@ -163,7 +163,7 @@ bands = ''.join(f'''<section class="band" id="{x['id']}" style="--bg:{x['bg']};-
 body = f'''<div class="page sheet"><h1>Photography</h1><p class="lead" style="margin:0">People, streets, food and products, photographed by Ahmed Alsamet in the Netherlands, Egypt and Malaysia.</p></div>
 {CATGRID}
 <div class="bands">{bands}</div>'''
-page('/photography/', 'Photography by Ahmed Alsamet | Alsamet Studio', 'Portrait, studio, event, street, food, product and aerial photography by Ahmed Alsamet.', body, footer(*SHOOT), cls='photo', og='/assets/photo/og.jpg')
+page('/photography/', 'Photography by Ahmed Alsamet | Alsamet Studio', 'Portrait, studio, event, street, food, product and aerial photography by Ahmed Alsamet.', body, footer(*SHOOT), cls='photo', og='/assets/photo/share-photography.jpg')
 
 for i, c in enumerate(CATS):
     nx, k0, out = CATS[(i+1) % len(CATS)], 0, ''
@@ -193,7 +193,7 @@ body = f'''<div class="gatewrap" id="lock"><img class="gpic" src="/assets/photo/
 <div class="nextp"><a class="n" href="/photography/"><span class="lab">More of my work</span>All photography</a></div></div>
 <noscript><p class="page">This page needs JavaScript to unlock the photos.</p></noscript>
 <script defer src="/assets/zara.js?v={V}"></script>'''
-page('/photography/zara/', 'Zara, private | Alsamet Studio', 'Private photos. You need the store code.', body, footer(*SHOOT), lb=True, cls='photo zara', og='/assets/photo/og.jpg', hide=True)
+page('/photography/zara/', 'Zara, private | Alsamet Studio', 'Private photos. You need the store code.', body, footer(*SHOOT), lb=True, cls='photo zara', og='/assets/photo/share-photography.jpg', hide=True)
 
 # ------------------------------------------------------------------ projects
 P = [
