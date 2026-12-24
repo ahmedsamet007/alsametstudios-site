@@ -446,3 +446,10 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 .zara .note{display:flex;align-items:flex-start;gap:14px;margin-top:26px;padding:18px 20px;border:0;border-radius:14px;background:#FFD84A;color:#1D2533;max-width:60ch}
 .zara .note p,.zara .note b{color:#1D2533}.zara .note b{display:block}.zara .note svg{flex:none;width:26px;height:26px;stroke:#1D2533;color:#1D2533;margin-top:2px}
 .zara .note.wide{margin:0 var(--pad) 22px;max-width:none;width:fit-content}
+.gsec{padding-top:clamp(44px,5vw,88px)}.gsec>h2{font-size:clamp(1.7rem,2.7vw,2.8rem);margin-bottom:clamp(20px,2vw,34px)}
+.gg{columns:2;column-gap:clamp(16px,2vw,34px)}
+.gi{break-inside:avoid;padding-bottom:clamp(34px,3.4vw,60px)}
+.gi .shot{aspect-ratio:var(--ar)}.gi .more{display:flex;gap:8px;margin-top:8px}.gi .more .shot{flex:calc(var(--ar)*100) 1 0;width:auto;min-width:0}
+.gi figcaption{padding-top:16px}.gi figcaption p{color:var(--muted);margin-top:4px;max-width:58ch}
+@media (max-width:760px){.gg{columns:1}}
+.gi.side{display:flex;flex-wrap:wrap;gap:8px}.gi.side>.shot{flex:var(--ar) 1 0;width:auto;min-width:0}.gi.side .more{margin:0;flex:.62 1 0}.gi.side figcaption{flex-basis:100%;padding-top:8px}

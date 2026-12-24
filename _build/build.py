@@ -5,7 +5,7 @@ import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '8'
+V = '10'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -241,13 +241,33 @@ P = [
   text=['White panelled walls and carved seating for guests, a raspberry sofa for the family, and a slatted screen that gives the study its own corner without closing it off.'],
   list=['Guest living room', 'Family living room', 'Study corner'],
   cover='apartment-2', pano='apartment-living', shots=[('apartment-2','Guest living room'),('apartment-1','Guest living room and study screen'),('apartment-3','Family living room')]),
+ dict(id='grasse', name='Grasse', what='Cosmetics shop', place='Saudi Arabia', status='Built', kind='shop',
+  scope=['Interior design', 'Furniture design', '360° view'],
+  text=['A cosmetics shop abroad on a tight deadline, with every piece of furniture designed in detail.', 'The client walked through the shop in a 360° view before construction began. It was then built exactly as planned.'],
+  list=['Shopfront and logo wall', 'Display walls', 'Counter and testers', 'Furniture drawings'],
+  cover='grasse-1', pano='grasse', shots=[('grasse-1','Shop floor, design render'),('grasse-2','Front view, design render'),('grasse-3','Display wall, design render')]),
+ dict(id='shisha-shop', name='Shisha shop', what='Tobacco and shisha flavours', place='Iraq', status='Design', kind='shop',
+  scope=['Interior design', '3D renders'],
+  text=['A client in Iraq wanted one shop for cigarettes, shisha flavours and hookahs, on a limited budget.', 'I worked with designer Rawaa from his mood board. The hookahs hang in lit frames along the wall, so the products become the decoration.'],
+  list=['Flavour wall', 'Framed hookah wall', 'Glass counters'],
+  cover='shisha-1', shots=[('shisha-1','Shop floor, design render'),('shisha-2','Flavour wall, design render'),('shisha-3','Framed hookah wall, design render')]),
+ dict(id='gym', name="Women's gym", what='Gym', place='Saudi Arabia', year='2019', status='Design', kind='other',
+  scope=['Interior design', '3D renders'],
+  text=['A gym on a budget, designed together with Malek Studios.', 'The client brought a mood board full of ideas, and we turned them into one design: dark walls, open ceilings and yellow lines that lead from the reception to the training floor.'],
+  list=['Reception', 'Class studio', 'Cardio floor', 'Stretching corner'],
+  cover='gym-1', shots=[('gym-1','Reception, design render'),('gym-2','Class studio, design render'),('gym-3','Cardio floor, design render'),('gym-4','Stretching corner, design render')]),
+ dict(id='kampung-furniture', name='Kampung furniture', what='Restaurant furniture', place='Malaysia', status='Design', kind='food',
+  scope=['Furniture design', 'Drawings'],
+  text=['Food serving tables and cashier stations for restaurants in Malaysia.', 'The theme was "Kampung", which means village in Malay, so the counters use corrugated metal, rough wood and old photographs.'],
+  list=['Cashier station', 'Serving tables', 'Shelving', 'Photo wall'],
+  cover='kampung-1', shots=[('kampung-1','Cashier station, design render'),('kampung-2','Photo wall'),('kampung-3','Serving table, design render'),('kampung-4','Shelving, design render')]),
 ]
 BY = {p['id']: p for p in P}
 def where(p): return f"{p['what']}, {p['place']}" if p['id'] != 'family-apartment' else 'Private home in classic style'
 
 PANOS = {
  'apartment-living': ('Guest living room', 0.0), 'majlis-villa': ('Villa majlis', 0.4), 'suite-bungalow': ('Master suite', -.3),
- 'apartment-family': ('Family living room', 0.3), 'bedroom': ('Bedroom', 0.0), 'kuala-lumpur': ('Above Kuala Lumpur', 0.0)}
+ 'apartment-family': ('Family living room', 0.3), 'bedroom': ('Bedroom', 0.0), 'grasse': ('Cosmetics shop', 0.0), 'kuala-lumpur': ('Above Kuala Lumpur', 0.0)}
 def pano(first, others=(), cid='rooms'):
     t, y = PANOS[first]
     chips = ''
@@ -291,12 +311,73 @@ for i, p in enumerate(P):
 def pj(p, w, sizes='50vw'):
     return f'<a class="pj {w}" data-kind="{p["kind"]}{" built" if p.get("built") else ""}" href="/projects/{p["id"]}/"><div class="ph"{' style="--pos:' + p["pos"] + '"' if p.get("pos") else ""}>{img(p["cover"], p["name"] + ", " + where(p), f"(max-width:760px) 100vw, {sizes}")}</div><h3>{p["name"]}</h3><p>{where(p)}</p></a>'
 
+# ---- collections: smaller work without a page of its own, each picture with the description from the old website
+GEN = [('Shops and restaurants', [
+  ('Fashion store', 'Retail shop with fully customised displays.', '2019', ['g-retail-1','g-retail-2']),
+  ('Flower shop', 'Interior design and renders for a flower shop.', '2019', ['g-flower-1']),
+  ('Rose Bar sign', 'Shopfront sign in acrylic with LED light behind the letters.', '', ['g-rosebar','g-rosebar-2']),
+  ('Small café', 'Proposals for a small café with outdoor seating, Saudi Arabia.', '2019', ['g-cafe-1','g-cafe-2']),
+  ('Fast food restaurant', 'Two floors, designed to the client\'s requirements, Saudi Arabia.', '2018', ['g-fast-2','g-fast-3','g-fast-1']),
+  ('Dates, perfume, baklava and honey shop', 'Designed to the client\'s needs and preferences, Malaysia.', '2018', ['g-dates']),
+  ('Syrian arches', 'Islamic Syrian arches and light boxes for a restaurant, Malaysia.', '2018', ['g-arch-1','g-arch-2']),
+  ('Organic shop and café', 'Shelves on one side, tables on the other.', '', ['g-organic']),
+  ('Taiba', 'Counter and logo wall for a restaurant.', '', ['g-taiba']),
+  ('Cosmetics and medical supplies', 'Shop with display columns, wall shelving and low gondolas.', '', ['g-supply-2','g-supply-1'])]),
+ ('Homes and rooms', [
+  ('Dark bedroom', 'Dark theme, masculine with a classic touch.', '2018', ['g-dark']),
+  ('Hotel room', 'High-class hotel room design.', '2018', ['g-hotel']),
+  ('Kitchen and living room', 'Designed by K Interior Design, rendered by me.', '2018', ['g-k-1','g-k-2']),
+  ('French country bedroom', 'French country style. My own design.', '2018', ['g-french-1','g-french-2']),
+  ('Room for a newborn', 'The parents\' bedroom divided into two sections for the new baby.', '2018', ['g-divide']),
+  ('Bed for a newborn', 'Bed designed at the client\'s request, together with the wallpaper.', '2018', ['g-bed']),
+  ('Urban industrial bedroom', 'Masculine, urban and industrial.', '2018', ['g-urban']),
+  ('Blue living room', 'Masculine living room in leather and deep blue.', '2018', ['g-blue']),
+  ('Dining room', 'Realistic rendering of a dining table.', '2018', ['g-dining-1','g-dining-2']),
+  ('Kitchen on a tight budget', 'Relocating a kitchen with a very small budget, Malaysia.', '2018', ['g-budget-2','g-budget-1']),
+  ('Kitchen and balcony', 'Proposals to relocate the kitchen and cover the balcony, Malaysia.', '2018', ['g-balcony-1','g-balcony-2']),
+  ('Small apartment', 'Living room and kitchen in one space.', '', ['g-flat'])]),
+ ('Outdoors', [
+  ('Covering a pool', 'Three ideas to cover a pool. The client chose the middle one.', '2018', ['g-pool-1']),
+  ('Palace fountain', 'The palace pool was not used for swimming, so I proposed a fountain to make the best of it.', '2018', ['g-fountain-1','g-fountain-2']),
+  ('Brick facade', 'Render of an apartment building.', '', ['g-brick'])]),
+ ('My own studies', [
+  ('Cosy corner', 'A cosy atmosphere that shows the beauty of imperfection.', '2019', ['g-cosy']),
+  ('Colours and materials', 'The joy of colours and materials. A study of natural light.', '2019', ['g-colour']),
+  ('Modern meets classic', 'Mixing colours, and modern with classic, in one living room.', '2018', ['g-classic']),
+  ('Modern kitchen', 'Exploring a new kind of lighting with the mood of a photograph.', '2018', ['g-kitchen']),
+  ('Forest house', 'Exploring outdoor rendering.', '2018', ['g-forest']),
+  ('Destroyed city', 'City scene, designed and rendered in 3D.', '2018', ['g-city']),
+  ('Yellow sofa', 'Evening light on a dark slatted wall.', '', ['g-lounge']),
+  ('Reading corner', 'One chair, one lamp and a concrete wall.', '', ['g-green']),
+  ('Light and mood', 'The same kind of room by day, by night and by lamplight.', '', ['g-mood-1','g-mood-3','g-mood-2'])])]
+KIO = [('Kiosks', [
+  ('Zaitoun Food', 'Food kiosk in blue and gold with patterned tiles. The first picture shows it built.', '', ['k-zaitoun-1','k-zaitoun-2','k-zaitoun-3']),
+  ('Berakat Madinah', 'Two kiosks for honey, dates and olive oil.', '', ['k-honey-1','k-honey-2']),
+  ('Mr. Shawarma', 'Food kiosk with a kitchen, a counter and bar seats.', '', ['k-shawarma-1','k-shawarma-2']),
+  ('Jewellery and perfume kiosk', 'Glass showcases on all sides.', '', ['k-jewel'])]),
+ ('Display units and furniture', [
+  ('NUR displays', 'A family of shelves and a counter for one brand.', '', ['k-nur-1','k-nur-3','k-nur-2','k-nur-4','k-nur-5']),
+  ('Workstation', 'Desk for four people with shelves and screens.', '', ['k-desk'])])]
+COLS = [('general', 'General projects', 'Shops, homes and studies', 'g-flower-1', 'food shop home', 'Smaller projects and studies from earlier years. Some were made for clients and design companies, others I made for myself to experiment with 3ds Max.', GEN),
+ ('kiosks', 'Kiosks and display units', 'Shopping malls, Malaysia', 'k-honey-2', 'shop food', 'Kiosks are everywhere in Malaysian shopping malls. These are some I designed for different clients, along with displays that present a brand or its products.', KIO)]
+COLCARD = []
+for (cid, name, sub, cov, kind, lead, groups), w in zip(COLS, ('w7', 'w5')):
+    n = sum(len(g) for _, g in groups)
+    COLCARD.append(f'<a class="pj {w}" data-kind="{kind}" href="/projects/{cid}/"><div class="ph">{img(cov, name, f"(max-width:760px) 100vw, 50vw")}</div><h3>{name}</h3><p>{sub}</p></a>')
+    item = lambda t, d, y, ims: item0(t, d, y, ims) if len(ims) != 2 or META[ims[1]][0] >= META[ims[1]][1] else item0(t, d, y, ims).replace('class="gi"', 'class="gi side"')
+    item0 = lambda t, d, y, ims: f'<figure class="gi">{"".join(shot(k, f"{t}. {d}", False, "(max-width:760px) 100vw, 46vw", f" style=\"--ar:{META[k][0]/META[k][1]:.3f}\"") if j == 0 else "" for j, k in enumerate(ims))}' + (f'<div class="more">{"".join(shot(k, f"{t}. {d}", False, "(max-width:760px) 50vw, 23vw", f" style=\"--ar:{META[k][0]/META[k][1]:.3f}\"") for k in ims[1:])}</div>' if len(ims) > 1 else '') + f'<figcaption><h3>{t}</h3><p>{d}{f" {y}." if y else ""}</p></figcaption></figure>'
+    other = COLS[1] if cid == 'general' else COLS[0]
+    body = f'''<div class="page"><h1>{name}</h1><p class="lead">{lead}</p></div>
+{''.join(f'<section class="gsec"><h2>{t}</h2><div class="gg">{"".join(item(*g) for g in gs)}</div></section>' for t, gs in groups)}
+<div class="nextp"><a class="n" href="/projects/{other[0]}/"><span class="lab">Next</span>{other[1]}</a><a class="link" href="/projects/">All projects</a></div>'''
+    page(f'/projects/{cid}/', f'{name} | Alsamet Studio', lead, body, footer('a project.', 'Planning something like this?'), lb=True, og=f'{cov}.webp')
+
 KINDS = [('all','All'),('food','Restaurants and cafés'),('shop','Shops'),('office','Offices'),('home','Homes'),('built','Built')]
-W = ['w7','w5','w5','w7','w7','w5','w5','w7','w4','w4','w4']
+W = ['w7','w5','w5','w7','w7','w5','w5','w7','w4','w4','w4','w7','w5','w5','w7']
 page('/projects/', 'Projects | Alsamet Studio', 'Restaurants, cafés, shops, offices and homes designed by Ahmed Alsamet in the Netherlands, Malaysia and Saudi Arabia.',
  f'''<div class="page"><h1>Projects</h1><p class="lead">Restaurants, shops, offices and homes in the Netherlands, Malaysia and Saudi Arabia. The newest work comes first.</p>
 <div class="filters" role="group" aria-label="Filter projects">{''.join(f'<button type="button" class="chip" aria-pressed="{str(k=="all").lower()}" data-f="{k}">{t}</button>' for k,t in KINDS)}</div></div>
-<section class="list"><div class="pair">{''.join(pj(p, W[i], '58vw' if W[i] in ('w7','w8') else '42vw') for i,p in enumerate(P))}</div></section>''')
+<section class="list"><div class="pair">{''.join(pj(p, W[i], '58vw' if W[i] in ('w7','w8') else '42vw') for i,p in enumerate(P))}{''.join(COLCARD)}</div></section>''')
 
 # ------------------------------------------------------------------ home
 ld = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Person","name":"Ahmed Alsamet","url":SITE,"image":SITE+"/assets/img/og.jpg","email":"info@alsametstudios.com","jobTitle":"Interior designer and photographer"}) + '</script>'
