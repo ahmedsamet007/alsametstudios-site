@@ -5,7 +5,7 @@ import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '10'
+V = '11'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -137,7 +137,7 @@ HOME_STRIP = [x for x in [('people-portraits', 0), ('streets-world', 0), ('studi
 SHOOT = ('a photo shoot.', 'Want to be in the next one?')
 
 LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
-DOOR = f'''<div class="door"><a class="zlink" href="/photography/zara/">{LOCK}<span><b>Zara Christmas 2024, 2025 and 2026</b>Private, for my colleagues. You need the store code.</span><i>Open</i></a></div>'''
+DOOR = f'''<div class="door"><a class="zlink" href="/photography/zara/">{LOCK}<span><b>Zara Christmas 2024, 2025 and 2026</b>Private photos. You need the store code.</span><i>Open</i></a></div>'''
 THUMB = {'people':('people-portraits',0),'studio':('studio',1),'events':('kings-day',23),'streets':('streets-world',0),'food':('food-restaurants',2),'products':('products',1),'aerial':('aerial',1)}
 for c in CATS:
     if THUMB[c['id']][1] not in PH[THUMB[c['id']][0]]: THUMB[c['id']] = c['lead'][0]
@@ -166,13 +166,13 @@ for i, c in enumerate(CATS):
 
 body = f'''<div class="gatewrap" id="lock"><img class="gpic" src="/assets/photo/glasses.webp" width="1600" height="1067" alt=""><div class="gbox">
 <h1>Zara Christmas</h1><p class="yrs">2024, 2025 and 2026</p>
-<div class="note">{LOCK}<p><b>These photos are private.</b> They are only for us. If I ever want to use one for my portfolio or marketing, I will contact you personally first.</p></div>
+<div class="note">{LOCK}<p><b>These photos are private.</b> Please do not share or publish them. If I ever want to use one for my portfolio or marketing, I will ask the people in it first.</p></div>
 <form id="gate" novalidate><label for="code">Password</label><input id="code" name="code" type="text" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="hint gate-msg" required><p id="hint">(store code)</p>
 <button class="btn" type="submit">Open the photos</button><p id="gate-msg" role="status"></p></form>
 
 </div></div>
 <div id="room" hidden><div class="page"><h1>Zara Christmas</h1><div class="zbar"><div id="years" class="yearset" role="group" aria-label="Choose a year"></div><p id="count" role="status"></p><button type="button" class="link" id="leave">Lock again</button></div></div>
-<div class="note wide">{LOCK}<p><b>These photos are private.</b> They are only for us. If I ever want to use one for my portfolio or marketing, I will contact you personally first.</p></div>
+<div class="note wide">{LOCK}<p><b>These photos are private.</b> Please do not share or publish them. If I ever want to use one for my portfolio or marketing, I will ask the people in it first.</p></div>
 <div class="jg" id="grid"></div>
 <div class="nextp"><a class="n" href="/photography/"><span class="lab">More of my work</span>All photography</a></div></div>
 <noscript><p class="page">This page needs JavaScript to unlock the photos.</p></noscript>
