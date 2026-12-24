@@ -494,9 +494,9 @@ page('/yamanat/', 'Yamanat, cultural design house | Alsamet Studio', 'Qamariya w
 # ------------------------------------------------------------------ digital solutions
 DLD = f'\n<link rel="stylesheet" href="/assets/digital.css?v={V}"><script defer src="/assets/lines.js?v={V}"></script>'
 DASK = ('an app or a system.', 'What should your system do?')
-page('/digital/', 'Digital solutions | Alsamet Studio', 'Stockroom management with RFID, ordering and delivery apps, restaurant dashboards and more. Systems designed and built by Ahmed Alsamet.', digital.index(), footer(*DASK), og='/assets/digital/share.jpg', ld=DLD)
+page('/digital/', 'Digital solutions | Alsamet Studio', 'Stockroom management with RFID, ordering and delivery apps, restaurant dashboards and more. Systems designed and built by Ahmed Alsamet.', digital.index(), footer(*DASK), og='/assets/digital/cover-digital.jpg', ld=DLD)
 for k, x in enumerate(digital.SOL):
-    page(f'/digital/{x[1]}/', f'{x[2]} | Alsamet Studio', x[4], digital.solution(k), footer(*DASK), og='/assets/digital/share.jpg', ld=DLD + f'<script defer src="/assets/digital.js?v={V}"></script>')
+    page(f'/digital/{x[1]}/', f'{x[2]} | Alsamet Studio', x[4], digital.solution(k), footer(*DASK), og='/assets/digital/cover-digital.jpg', ld=DLD + f'<script defer src="/assets/digital.js?v={V}"></script>')
 
 # ------------------------------------------------------------------ admin (Arabic, only for Ahmed's Google account)
 (ROOT/'admin').mkdir(exist_ok=True)
