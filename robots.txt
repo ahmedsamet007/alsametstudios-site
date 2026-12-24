@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /_build/
-Sitemap: https://alsametstudios.com/sitemap.xml
+Sitemap: https://www.alsametstudios.com/sitemap.xml

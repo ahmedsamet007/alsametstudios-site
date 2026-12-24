@@ -4,7 +4,7 @@ All words and picture choices live in this file. /h20/ and /h2o/ are separate an
 import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
-SITE = 'https://alsametstudios.com'
+SITE = 'https://www.alsametstudios.com'
 V = '3'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
