@@ -8,6 +8,7 @@
   const I = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const TRASH = 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', STAR = 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.500 9h.01', UP = 'M5 4h14M12 20V9m-5 5 5-5 5 5', HOME = 'm4 11 8-7 8 7v9h-5v-6H9v6H4z', BACK = 'M9 7 4 12l5 5M4 12h10a5 5 0 0 1 5 5v1', X = 'm6 6 12 12M18 6 6 18', EYE = 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5', LOCK = 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3';
   const many = n => n === 1 ? 'صورة وحدة' : n === 2 ? 'صورتين' : n < 11 ? `${n} صور` : `${n} صورة`;
+  const COVER = { z2026: 'z/7b52ce786ca43c1978', z2025: 'z/5fbecd139ec920f4b9', z2024: 'z/debdc52b1bf1a32e37' };
   let cats = [], home = '', st = {}, sec = 'people', sel = new Set(), order = [], last = null, zara = null;
 
   // ---------- saved settings
@@ -60,6 +61,7 @@
   const src = (id, big) => isZ(id) ? secret(big ? zara.full[id] : id.slice(2)) : Promise.resolve(`/assets/photo/${id}${big ? '' : '-s'}.webp`);
   const sorted = ids => [...st.first.filter(x => ids.includes(x)), ...ids.filter(x => !st.first.includes(x))];
   const cover = c => { const id = st.cover[c.id]; return id && !off(id) ? id : !off(c.cover) ? c.cover : c.sets.flatMap(s => s[1]).find(x => !off(x)); };
+  const zcover = k => { const id = st.cover[k]; return id && !off(id) ? id : !off(COVER[k]) ? COVER[k] : (zara.years[k.slice(1)].map(p => 'z/' + p[0]).find(x => !off(x))); };
   const homeNow = () => st.cover.home && !off(st.cover.home) ? st.cover.home : home;
   const sets = () => {
     if (sec === 'trash') return [['', Object.keys(st.hide).filter(id => !(id in st.gone) && (!isZ(id) || (zara && zara.full[id]))).sort((a, b) => st.hide[b] - st.hide[a])]];
@@ -82,7 +84,7 @@
     $('.eye', t).onclick = () => view.open(order.indexOf(id)); see.observe(t); tiles.set(id, t); return t;
   };
   const mark = () => {
-    const c = cats.find(x => x.id === sec), cov = c && cover(c), hm = homeNow();
+    const c = cats.find(x => x.id === sec), cov = c ? cover(c) : sec[0] === 'z' && zara ? zcover(sec) : null, hm = homeNow();
     order.forEach((id, i) => {
       const t = tile(id), b = $('.pick', t), tag = sec === 'trash' ? '' : [id === cov && 'الغلاف', id === hm && 'الرئيسية', st.first.includes(id) && 'في البداية'].filter(Boolean)[0];
       b.setAttribute('aria-pressed', sel.has(id)); b.setAttribute('aria-label', `حدد الصورة ${i + 1}`); $('em', t).hidden = !tag; $('em', t).textContent = tag || '';
@@ -92,7 +94,8 @@
     if (sec === 'trash') B.push(['', BACK, 'رجعها للموقع', restore], ['del', TRASH, 'احذفها نهائياً', forever]);
     else {
       B.push(['del', TRASH, `احذف ${many(n)}`, remove]);
-      if (c && n === 1) B.push(['', STAR, 'غلاف القسم', () => done(s => { s.cover[sec] = ids[0]; }, 'صارت غلاف القسم')], ['', HOME, 'الصفحة الرئيسية', () => done(s => { s.cover.home = ids[0]; }, 'صارت صورة الصفحة الرئيسية')]);
+      if (n === 1) B.push(['', STAR, 'غلاف القسم', () => done(s => { s.cover[sec] = ids[0]; }, 'صارت غلاف القسم')]);
+      if (c && n === 1) B.push(['', HOME, 'الصفحة الرئيسية', () => done(s => { s.cover.home = ids[0]; }, 'صارت صورة الصفحة الرئيسية')]);
       B.push(['', UP, pinned ? 'رجع ترتيبها' : 'خليها أول الصور', () => done(s => { s.first = s.first.filter(x => !ids.includes(x)); if (!pinned) s.first.unshift(...order.filter(x => ids.includes(x))); }, pinned ? 'رجعت لترتيبها' : 'صارت أول الصور')]);
     }
     B.push(['', X, 'إلغاء', () => { sel.clear(); mark(); }]);

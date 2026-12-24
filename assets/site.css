@@ -412,7 +412,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 @media(max-width:760px){
   .two,.ahead,.band .bt{grid-template-columns:minmax(0,1fr)}
   .two .ph img{height:auto;aspect-ratio:4/3}
-  .two a+a{margin-top:22px}.two a+a .ph img{aspect-ratio:4/5}
+  .two a+a{margin-top:22px}
   .strip{overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
   .strip::-webkit-scrollbar{display:none}
   .strip a{flex:none;height:58vw;scroll-snap-align:center}
@@ -453,3 +453,16 @@ footer .fine{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(36px,4vw,
 .gi figcaption{padding-top:16px}.gi figcaption p{color:var(--muted);margin-top:4px;max-width:58ch}
 @media (max-width:760px){.gg{columns:1}}
 .gi.side{display:flex;flex-wrap:wrap;gap:8px}.gi.side>.shot{flex:var(--ar) 1 0;width:auto;min-width:0}.gi.side .more{margin:0;flex:.62 1 0}.gi.side figcaption{flex-basis:100%;padding-top:8px}
+@font-face{font-family:Leah;src:url(fonts/fleur-de-leah.woff2) format("woff2");font-display:swap}
+.two a+a .ph img{object-position:62% 50%}
+#albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);padding:0 var(--pad) clamp(50px,6vw,100px)}
+.album{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#ffffff12;color:#fff;text-align:center}
+.album img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);-webkit-touch-callout:none}.album img:not([src]){visibility:hidden}
+.album:hover img{transform:scale(1.025)}
+.album::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b122200 34%,#0b1222b8 78%,#0b1222e6 100%)}
+.album .art,.album small{position:absolute;left:0;right:0;z-index:1}
+.album .art{bottom:clamp(44px,3.6vw,62px);font-family:Leah,cursive;line-height:.82;text-shadow:0 2px 18px #0b1222a6}
+.album b{display:block;font-weight:400;font-size:clamp(5rem,8.6vw,9.4rem)}.album i{display:block;font-style:normal;font-size:clamp(2.8rem,4.6vw,5rem);line-height:1.05;color:#FFE08A}
+.album small{bottom:clamp(16px,1.5vw,26px);font-size:1rem;color:#E3E8EF}
+@media (max-width:1000px){#albums{grid-template-columns:minmax(0,1fr)}.album{aspect-ratio:1/1}.album b{font-size:clamp(5rem,23vw,11rem)}.album i{font-size:clamp(2.7rem,12.5vw,6rem)}.album .art{bottom:40px}.album small{bottom:14px}}
+.zbar #leave{margin-left:auto}

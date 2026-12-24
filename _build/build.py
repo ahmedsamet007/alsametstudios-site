@@ -5,7 +5,7 @@ import json, html, os, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT/'_build/images.json').read_text())
 SITE = 'https://www.alsametstudios.com'
-V = '11'
+V = '13'
 e = lambda s: html.escape(s, quote=True)
 def wa(msg): return 'https://wa.me/31681977222?text=' + urllib.parse.quote(msg)
 HELLO = "Hi Alsamet Studio! I'd like to talk about "
@@ -50,7 +50,7 @@ def footer(msg='a project.', line='What are you planning?', btn='Message me on W
   <div class="cols"><a href="/"><img src="/assets/logo/alsamet-light.svg" width="200" height="50" alt="Alsamet Studio, home"></a>
   <ul>{''.join(f'<li><a href="{p}">{t}</a></li>' for p, t in NAV)}</ul>
   <ul><li><a href="/yamanat/">Yamanat</a></li><li><a href="/tiala/">Tiala, soon</a></li><li><a href="/dot/">Dot, soon</a></li></ul></div>
-  <div class="fine"><span>Ahmed Alsamet, interior design and photography</span><span>Interior images are design renders unless marked as built.</span></div>
+  <div class="fine"><span>Ahmed Alsamet, interior design and photography</span><span>KVK 91637740</span><span>Interior images are design renders unless marked as built.</span></div>
 </footer>'''
 
 LB = '''<dialog class="lb" aria-label="Photo viewer"><div class="bar"><p role="status"></p><div><button type="button" class="zoom" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button><button type="button" class="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="stage"><img alt=""></div><div class="tools"><button type="button" class="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="dl" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></button><button type="button" class="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></dialog>'''
@@ -132,7 +132,7 @@ def far(album, i): return PH[album][i][1] / PH[album][i][2]
 def strip(items):
     tot = sum(far(*x) for x in items)
     return '<div class="strip">' + ''.join(f'<a href="/photography/{HOME_OF[a]}/" data-id="{pid(a,i)}" style="--ar:{far(a,i):.3f}" aria-label="{e(CN[HOME_OF[a]])}">{ph(a, i, "", f"(max-width:760px) 60vw, {round(100*far(a,i)/tot)}vw")}</a>' for a, i in items) + '</div>'
-HOME_PHOTO = next(x for x in [('dream', 0), ('people-portraits', 0)] + CATS[0]['lead'] if x[1] in PH[x[0]])
+HOME_PHOTO = next(x for x in [('kings-day', 28), ('people-portraits', 0)] + CATS[0]['lead'] if x[1] in PH[x[0]])
 HOME_STRIP = [x for x in [('people-portraits', 0), ('streets-world', 0), ('studio', 3), ('food-restaurants', 2), ('products', 5)] if x[1] in PH[x[0]]]
 SHOOT = ('a photo shoot.', 'Want to be in the next one?')
 
@@ -171,9 +171,10 @@ body = f'''<div class="gatewrap" id="lock"><img class="gpic" src="/assets/photo/
 <button class="btn" type="submit">Open the photos</button><p id="gate-msg" role="status"></p></form>
 
 </div></div>
-<div id="room" hidden><div class="page"><h1>Zara Christmas</h1><div class="zbar"><div id="years" class="yearset" role="group" aria-label="Choose a year"></div><p id="count" role="status"></p><button type="button" class="link" id="leave">Lock again</button></div></div>
+<div id="room" hidden><div class="page"><h1 id="album">Zara Christmas</h1><div class="zbar"><div id="years" class="yearset" role="group" aria-label="Choose a year"></div><p id="count" role="status"></p><button type="button" class="link" id="leave">Lock again</button></div></div>
 <div class="note wide">{LOCK}<p><b>These photos are private.</b> Please do not share or publish them. If I ever want to use one for my portfolio or marketing, I will ask the people in it first.</p></div>
-<div class="jg" id="grid"></div>
+<div id="albums"></div>
+<div class="jg" id="grid" hidden></div>
 <div class="nextp"><a class="n" href="/photography/"><span class="lab">More of my work</span>All photography</a></div></div>
 <noscript><p class="page">This page needs JavaScript to unlock the photos.</p></noscript>
 <script defer src="/assets/zara.js?v={V}"></script>'''
@@ -211,27 +212,27 @@ P = [
         'My set covers the floor, ceiling, lighting, power, data, air and signs, plus factory drawings for the bread and pastry displays.'],
   list=['Nuts, spices, honey and coffee', 'Bread and pastry displays', 'Cheese and meat counters', 'Grocery aisles and cashiers', 'Ceiling and lighting', 'Signs'],
   cover='nurmart-1', pos='100% 100%', shots=[('nurmart-1','First concept for the spice hall'),('nurmart-2','First concept, entrance and roaster'),('nurmart-4','Perfume and beauty aisle, 3D model'),('nurmart-3','The whole market from above')]),
- dict(id='aldar-lounge', name='Aldar Lounge', what='Restaurant and lounge', place='Malaysia', status='Built and open', kind='food', built=True,
+ dict(id='aldar-lounge', name='Aldar Lounge - Malaysia', sub='Restaurant and lounge', what='Restaurant and lounge', place='Malaysia', status='Built and open', kind='food', built=True,
   scope=['Interior design', 'Logo', 'Menu'],
   text=['Arabian arches with carved borders, stained-glass ceiling lights and timber majlis seating.', 'The logo and the menu were designed together with the room.'],
   list=['Dining hall', 'Majlis seating', 'Ceiling lights', 'Logo and printed menu'],
   cover='aldar-1', shots=[('aldar-1','Dining hall, as built'),('aldar-3','Majlis seating'),('aldar-5','View from the coffee counter'),('aldar-2','The arches at night'),('aldar-7','Window corner'),('id-aldar','Logo')]),
- dict(id='nur-mart-store', name='NUR Mart store', what='Nuts, chocolate and dates', place='Malaysia', status='Built and open', kind='shop', built=True,
+ dict(id='nur-mart-store', name='Nur Market - Malaysia', sub='Nuts, chocolate and dates', what='Nuts, chocolate and dates', place='Malaysia', status='Built and open', kind='shop', built=True,
   scope=['Shop design', 'Display units', 'Shopfront and signs'],
   text=['A shop drawn from the front to the shelf: timber display walls, a curved counter and a shopfront you can read from across the mall.'],
   list=['Shopfront', 'Display walls', 'Service counter', 'Illuminated signs'],
   cover='nurstore-1', shots=[('nurstore-1','The store as built'),('nurstore-4','Shopfront, design render'),('nurstore-5','Display wall, design render'),('nurstore-2','Service counter, design render'),('nurstore-3','Counter and shelving, design render')]),
- dict(id='kheir-hadramawt', name='Kheir Hadramawt', what='Hadrami restaurant', place='Malaysia', status='Designed, sign installed', kind='food',
+ dict(id='kheir-hadramawt', name='Kheir Hadramawt - Restaurant - Malaysia', sub='Hadrami restaurant', what='Hadrami restaurant', place='Malaysia', status='Designed, sign installed', kind='food',
   scope=['Interior design', 'Counter and furniture', 'Signs', 'Menu'],
   text=['Sage green seats, brass details and open screens that divide the floor and keep it bright.', 'I carried the same green through the sign on the street and the menu on the table.'],
   list=['Dining room', 'Service counter', 'Street sign', 'Printed menu'],
   cover='kheir-1', shots=[('kheir-1','Dining room, design render'),('id-kheir-menu','Menu cover'),('id-kheir-menu2','Menu, appetizers')]),
- dict(id='bungalow', name='Bungalow', what='Private home', place='Malaysia', status='Design', kind='home',
+ dict(id='bungalow', name='Bungalow Design - Malaysia', sub='Private home', what='Private home', place='Malaysia', status='Design', kind='home',
   scope=['Interior design', '3D renders', '360° view'],
   text=['A master suite in deep green with copper curtains and a lounge of its own, and guest rooms in charcoal and oak.'],
   list=['Master suite and lounge', 'Guest bedrooms', 'Bathroom'],
   cover='bungalow-1', pano='suite-bungalow', shots=[('bungalow-1','Master bedroom'),('bungalow-2','Master suite lounge'),('bungalow-3','Guest bedroom with dressing area'),('bungalow-4','Guest bedroom')]),
- dict(id='villa', name='Villa', what='Family home', place='Saudi Arabia', status='Design', kind='home',
+ dict(id='villa', name='Villa Design - Saudi Arabia', sub='Family home', what='Family home', place='Saudi Arabia', status='Design', kind='home',
   scope=['Interior design', '3D renders', '360° view'],
   text=['A majlis in navy velvet for guests, and a quiet bedroom behind a ribbed oak wall for the family.'],
   list=['Majlis', 'Master bedroom'],
@@ -241,29 +242,29 @@ P = [
   text=['White panelled walls and carved seating for guests, a raspberry sofa for the family, and a slatted screen that gives the study its own corner without closing it off.'],
   list=['Guest living room', 'Family living room', 'Study corner'],
   cover='apartment-2', pano='apartment-living', shots=[('apartment-2','Guest living room'),('apartment-1','Guest living room and study screen'),('apartment-3','Family living room')]),
- dict(id='grasse', name='Grasse', what='Cosmetics shop', place='Saudi Arabia', status='Built', kind='shop',
+ dict(id='grasse', name='Cosmetics shop - Saudi Arabia', sub='Grasse', what='Cosmetics shop', place='Saudi Arabia', status='Built', kind='shop',
   scope=['Interior design', 'Furniture design', '360° view'],
   text=['A cosmetics shop abroad on a tight deadline, with every piece of furniture designed in detail.', 'The client walked through the shop in a 360° view before construction began. It was then built exactly as planned.'],
   list=['Shopfront and logo wall', 'Display walls', 'Counter and testers', 'Furniture drawings'],
   cover='grasse-1', pano='grasse', shots=[('grasse-1','Shop floor, design render'),('grasse-2','Front view, design render'),('grasse-3','Display wall, design render')]),
- dict(id='shisha-shop', name='Shisha shop', what='Tobacco and shisha flavours', place='Iraq', status='Design', kind='shop',
+ dict(id='shisha-shop', name='Shisha Shop - Iraq', sub='Cigarettes and shisha flavours', what='Tobacco and shisha flavours', place='Iraq', status='Design', kind='shop',
   scope=['Interior design', '3D renders'],
   text=['A client in Iraq wanted one shop for cigarettes, shisha flavours and hookahs, on a limited budget.', 'I worked with designer Rawaa from his mood board. The hookahs hang in lit frames along the wall, so the products become the decoration.'],
   list=['Flavour wall', 'Framed hookah wall', 'Glass counters'],
   cover='shisha-1', shots=[('shisha-1','Shop floor, design render'),('shisha-2','Flavour wall, design render'),('shisha-3','Framed hookah wall, design render')]),
- dict(id='gym', name="Women's gym", what='Gym', place='Saudi Arabia', year='2019', status='Design', kind='other',
+ dict(id='gym', name='Gym - Saudi Arabia', sub="Women's gym", what='Gym', place='Saudi Arabia', year='2019', status='Design', kind='other',
   scope=['Interior design', '3D renders'],
   text=['A gym on a budget, designed together with Malek Studios.', 'The client brought a mood board full of ideas, and we turned them into one design: dark walls, open ceilings and yellow lines that lead from the reception to the training floor.'],
   list=['Reception', 'Class studio', 'Cardio floor', 'Stretching corner'],
   cover='gym-1', shots=[('gym-1','Reception, design render'),('gym-2','Class studio, design render'),('gym-3','Cardio floor, design render'),('gym-4','Stretching corner, design render')]),
- dict(id='kampung-furniture', name='Kampung furniture', what='Restaurant furniture', place='Malaysia', status='Design', kind='food',
+ dict(id='kampung-furniture', name='Restaurant Furniture Design - Malaysia', sub='Serving tables and cashier stations', what='Restaurant furniture', place='Malaysia', status='Design', kind='food',
   scope=['Furniture design', 'Drawings'],
   text=['Food serving tables and cashier stations for restaurants in Malaysia.', 'The theme was "Kampung", which means village in Malay, so the counters use corrugated metal, rough wood and old photographs.'],
   list=['Cashier station', 'Serving tables', 'Shelving', 'Photo wall'],
   cover='kampung-1', shots=[('kampung-1','Cashier station, design render'),('kampung-2','Photo wall'),('kampung-3','Serving table, design render'),('kampung-4','Shelving, design render')]),
 ]
 BY = {p['id']: p for p in P}
-def where(p): return f"{p['what']}, {p['place']}" if p['id'] != 'family-apartment' else 'Private home in classic style'
+def where(p): return p['sub'] if p.get('sub') else f"{p['what']}, {p['place']}" if p['id'] != 'family-apartment' else 'Private home in classic style'
 
 PANOS = {
  'apartment-living': ('Guest living room', 0.0), 'majlis-villa': ('Villa majlis', 0.4), 'suite-bungalow': ('Master suite', -.3),
@@ -301,7 +302,7 @@ for i, p in enumerate(P):
     vid = ''
     if p.get('video'): vid = f'<div class="rows" style="padding-top:var(--gap)"><div class="shot" style="cursor:default"><video src="/assets/img/{p["video"]}" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Walkthrough of the 3D model"></video></div></div>'
     pn = f'<section><div class="head"><h2>Look around</h2></div>{pano(p["pano"])}</section>' if p.get('pano') else ''
-    body = f'''<div class="page sheet"><h1>{p['name']}</h1>{facts}</div>
+    body = f'''<div class="page sheet"><h1>{p['name'].replace(' - ', '&nbsp;- ')}</h1>{facts}</div>
 <div class="cover">{shot(p['shots'][0][0], p['shots'][0][1], True)}</div>
 <div class="about"><div class="txt">{''.join(f'<p>{t}</p>' for t in p['text'])}</div><ul>{''.join(f'<li>{t}</li>' for t in p['list'])}</ul></div>
 {rows(p['shots'][1:])}{vid}{pn}
@@ -359,7 +360,7 @@ KIO = [('Kiosks', [
   ('NUR displays', 'A family of shelves and a counter for one brand.', '', ['k-nur-1','k-nur-3','k-nur-2','k-nur-4','k-nur-5']),
   ('Workstation', 'Desk for four people with shelves and screens.', '', ['k-desk'])])]
 COLS = [('general', 'General projects', 'Shops, homes and studies', 'g-flower-1', 'food shop home', 'Smaller projects and studies from earlier years. Some were made for clients and design companies, others I made for myself to experiment with 3ds Max.', GEN),
- ('kiosks', 'Kiosks and display units', 'Shopping malls, Malaysia', 'k-honey-2', 'shop food', 'Kiosks are everywhere in Malaysian shopping malls. These are some I designed for different clients, along with displays that present a brand or its products.', KIO)]
+ ('kiosks', 'Kiosks and Display Units', 'Shopping malls, Malaysia', 'k-honey-2', 'shop food', 'Kiosks are everywhere in Malaysian shopping malls. These are some I designed for different clients, along with displays that present a brand or its products.', KIO)]
 COLCARD = []
 for (cid, name, sub, cov, kind, lead, groups), w in zip(COLS, ('w7', 'w5')):
     n = sum(len(g) for _, g in groups)
@@ -387,8 +388,7 @@ SIX = [('/projects/', 'qleven-10', 'Interior', 'Layout, 3D and construction draw
  ('/identity/', 'id-aldar-menu', 'Menu', 'Designed and laid out, ready for print. Shown: Aldar Lounge.', ''),
  ('/projects/qleven/', 'dot-emblem', 'Signs and wall pieces', 'Drawn and made for one spot. Shown: the bar front of Qleven.', ''),
  ('https://yemenpalace.nl/', 'food-2', 'Website and QR menu', 'Your dishes on every phone at the table. See yemenpalace.nl.', ''),
- ('/identity/#photos', 'food-1', 'Food photography', 'Dishes shot for the menu, the site and the shopfront.', '')]
-SIX[-1] = ('/photography/food/',) + SIX[-1][1:]
+ ('/projects/kiosks/', 'k-zaitoun-1', 'Kiosks and displays', 'From the drawing to opening day. Shown: Zaitoun Food, Malaysia.', '')]
 
 home = f'''<div class="hero">
   <div class="say"><h1>I design the room, and photograph the life in it.</h1>
@@ -402,9 +402,6 @@ home = f'''<div class="hero">
 <section><div class="head"><h2>On the drawing board now</h2><p class="lead">Work in progress in the Netherlands and Malaysia. <a class="link" href="/projects/">See all projects</a></p></div>
 <div class="pair">{pj(BY['qleven'],'w7','58vw')}{pj(BY['jamrah'],'w5','42vw')}{pj(BY['nur-mart-market'],'w5','42vw')}{pj(BY['nur-food-office'],'w7','58vw')}</div></section>
 
-<section><div class="head"><h2>Through the lens</h2><p class="lead">Portraits, events, streets, food and products. <a class="link" href="/photography/">See all photography</a></p></div>
-{strip(HOME_STRIP)}</section>
-
 <section><div class="head"><h2>Built and open</h2><p class="lead">Photographs of finished projects in Malaysia.</p></div>
 <div class="pair">{pj(BY['aldar-lounge'],'w7','58vw')}{pj(BY['nur-mart-store'],'w5','42vw')}</div></section>
 
@@ -413,6 +410,9 @@ home = f'''<div class="hero">
 
 <section><div class="head"><h2>Stand in the room before it exists</h2><p class="lead">A 360° view lets you look around the design in your browser, before anything is built.</p></div>
 {pano('apartment-living', ['apartment-living','majlis-villa','suite-bungalow','apartment-family'])}</section>
+<section class="tint photos"><div class="head"><h2>Through the lens</h2><p class="lead">Portraits, events, streets, food and products. <a class="link" href="/photography/">See all photography</a></p></div>
+{strip(HOME_STRIP)}</section>
+
 <section class="soon"><p>Side projects</p><a href="/yamanat/"><img src="/assets/logo/yamanat-latin.svg" width="108" height="16" alt="Yamanat"></a><span><img src="/assets/logo/tiala.svg" width="80" height="23" alt="Tiala">soon</span><span><img src="/assets/logo/dot.svg" width="49" height="25" alt="Dot">soon</span></section>'''
 page('/', 'Alsamet Studio | Interior design and photography', 'Interior design for restaurants, shops, offices and homes, and photography of people, places and food. By Ahmed Alsamet.', home, ld=ld)
 
@@ -430,9 +430,7 @@ def rows2(sh):
     return '<div class="rw{}">'.format(' duo' if all(ar(s)<1.15 for s in sh) else '') + ''.join(shot(s[0], s[1], False, '(max-width:760px) 100vw, 50vw', f' style="--ar:{ar(s):.3f}{";background:#FBF6EE;padding:0" if s[0]!="id-yemen-palace" else ";--ar:2.9"}"') for s in sh) + '</div>'
 FOOD = [('food-1','Mixed grill, for Babel'),('food-3','Burger and fries, for Babel'),('food-4','Turkish coffee'),('food-5','Mocktail'),('food-6','Kunafa'),('food-7','Fresh juice')]
 body = f'''<div class="page"><h1>Brand identity and menus</h1><p class="lead">Logos, menus, packaging and websites, often for the same restaurants whose rooms I design. When the brand comes first, it tells the room what to be.</p></div>
-{''.join(idblock(*x) for x in ID)}
-<section class="tint" id="photos"><div class="head"><h2>Food photography</h2><p class="lead">Shot for menus, websites and shopfront posters.</p></div>
-<div style="display:grid;gap:var(--gap)"><div class="rw">{''.join(shot(n,c,False,'(max-width:760px) 100vw, 50vw',f' style="--ar:{META[n][0]/META[n][1]:.3f}"') for n,c in FOOD[:2])}</div><div class="rw duo">{''.join(shot(n,c,False,'(max-width:760px) 50vw, 25vw',f' style="--ar:.8"') for n,c in FOOD[2:4])}{''.join(shot(n,c,False,'(max-width:760px) 50vw, 25vw',f' style="--ar:.8"') for n,c in FOOD[4:])}</div></div></section>'''
+{''.join(idblock(*x) for x in ID)}'''
 page('/identity/', 'Brand identity and menus | Alsamet Studio', 'Logos, menus, packaging, websites and food photography for restaurants, cafés and shops.', body, footer('a logo or menu.', 'Need a name, a logo or a menu?'), lb=True, og='id-aldar.webp')
 
 # ------------------------------------------------------------------ 360
