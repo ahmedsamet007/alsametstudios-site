@@ -510,3 +510,28 @@ html[lang=nl] :is(h1,h2,h3){overflow-wrap:break-word}
 .g-match{--nt:#12040D;--gl:232 40 146;--hi:255 204 232;--lt:255 78 176}.g-editor{--nt:#130506;--gl:235 62 56;--hi:255 210 170;--lt:255 98 84}.g-nova{--nt:#030817;--gl:36 104 255;--hi:190 226 255;--lt:84 158 255}
 @media(max-width:900px){.band2{grid-template-columns:minmax(0,1fr) auto;align-items:end;align-content:space-between;min-height:350px;padding:26px 20px 22px;border-radius:22px}.band2 h2,.band2 h3{grid-column:1/-1;font-size:min(11.6vw,3.6rem);align-self:start}.dw{grid-column:1/-1;max-width:330px;margin:12px auto 16px}.band2>div{grid-column:1/-1}.band2 .go2{position:absolute;right:18px;bottom:20px}.band2 .parts{padding-right:58px}.parts{gap:11px 18px}.go2{width:48px;height:48px}.go2 svg{width:22px;height:22px}.band2 p{font-size:1.05rem}
 .band2::before,.sol::before{background:linear-gradient(180deg,rgb(from var(--nt) r g b/.12) 0%,rgb(from var(--nt) r g b/.72) 30%,rgb(from var(--nt) r g b/.84) 60%,rgb(from var(--nt) r g b/.9) 100%)}:lang(nl) .band2 :is(h2,h3){font-size:min(10vw,3.6rem)}}
+
+/* before and after on a project page */
+.basec{padding-top:clamp(56px,6vw,110px)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.4vw,38px) var(--gap)}
+.ba .shot{aspect-ratio:var(--ar)}
+.ba figcaption{margin-top:10px;font-weight:560}
+.ba figure:nth-child(odd) figcaption{color:var(--muted);font-weight:400}
+
+/* history on the About page: every row keeps one height */
+.past{display:flex;gap:var(--gap)}
+.past+.past{margin-top:clamp(34px,3.6vw,60px)}
+.past figure{flex:var(--ar) 1 0;min-width:0}
+.past .shot{aspect-ratio:var(--ar)}
+.past video{display:block;width:100%;height:100%;object-fit:cover}
+.past figcaption{padding-top:14px}
+.past figcaption p{color:var(--muted);max-width:34ch;text-wrap:pretty}
+.more-past{padding-top:clamp(56px,6vw,100px)}
+.more-past h2{font-size:clamp(1.7rem,2.7vw,2.8rem);margin-bottom:clamp(20px,2vw,34px)}
+@media (max-width:760px){
+  .ba{grid-template-columns:1fr}
+  .past{flex-wrap:wrap;row-gap:28px}
+  .past figure{flex:0 0 100%}
+  .past .half{flex:var(--ar) 1 0}
+  .past+.past{margin-top:28px}
+}
